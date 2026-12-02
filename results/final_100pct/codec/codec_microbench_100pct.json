@@ -1,0 +1,130 @@
+{
+  "slice": "100pct",
+  "n_entries_sampled": 500,
+  "python_reference_codecs": [
+    {
+      "codec": "raw_float64",
+      "n_atoms": 8039096,
+      "raw_bytes": 192938304,
+      "compressed_bytes": 192938304,
+      "bytes_per_atom_xyz": 24.0,
+      "compression_ratio": 1.0,
+      "decode_gbps": 13.125,
+      "max_abs_err": 0.0,
+      "max_ulp_err": 0,
+      "bit_exact_lossless": true
+    },
+    {
+      "codec": "zstd_l3_float64",
+      "n_atoms": 8039096,
+      "raw_bytes": 192938304,
+      "compressed_bytes": 92157268,
+      "bytes_per_atom_xyz": 11.464,
+      "compression_ratio": 2.094,
+      "encode_gbps": 0.268,
+      "decode_gbps": 1.17,
+      "max_abs_err": 0.0,
+      "max_ulp_err": 0,
+      "bit_exact_lossless": true
+    },
+    {
+      "codec": "binarycif_fixed1000_delta",
+      "n_atoms": 8039096,
+      "raw_bytes": 192938304,
+      "compressed_bytes": 51674562,
+      "bytes_per_atom_xyz": 6.428,
+      "compression_ratio": 3.734,
+      "decode_gbps": 1.403,
+      "max_abs_err": 0.0005000000001018634,
+      "lossy_coords_count": 5682517,
+      "lossy_coords_pct": 23.562,
+      "bit_exact_lossless": false
+    }
+  ],
+  "native_molstore_codecs": [
+    {
+      "codec": "Raw_float64",
+      "raw_bytes": 173030880,
+      "compressed_bytes": 173030880,
+      "compression_ratio": 1.0,
+      "bytes_per_atom_xyz": 24.0,
+      "encode_gbps": 33.52536256440226,
+      "decode_f64_gbps": 33.52536256440226,
+      "decode_f32_gbps": 33.52536256440226,
+      "max_abs_err": 0.0,
+      "ulp_mismatches": 0,
+      "gt_1e4_mismatches": 0,
+      "bit_exact_lossless": true
+    },
+    {
+      "codec": "Zstd_L3_float64",
+      "raw_bytes": 173030880,
+      "compressed_bytes": 77588118,
+      "compression_ratio": 2.230120854329783,
+      "bytes_per_atom_xyz": 10.76174860810972,
+      "encode_gbps": 0.2671933180830032,
+      "decode_f64_gbps": 1.1039935954583833,
+      "decode_f32_gbps": 1.1039935954583833,
+      "max_abs_err": 0.0,
+      "ulp_mismatches": 0,
+      "gt_1e4_mismatches": 0,
+      "bit_exact_lossless": true
+    },
+    {
+      "codec": "BinaryCIF_x1000_Zstd",
+      "raw_bytes": 173030880,
+      "compressed_bytes": 37938538,
+      "compression_ratio": 4.560820978394054,
+      "bytes_per_atom_xyz": 5.2622104909828815,
+      "encode_gbps": 1.7326260834290212,
+      "decode_f64_gbps": 4.217606936193852,
+      "decode_f32_gbps": 4.217606936193852,
+      "max_abs_err": 0.0005000000001018634,
+      "ulp_mismatches": 4908133,
+      "gt_1e4_mismatches": 3888076,
+      "bit_exact_lossless": false
+    },
+    {
+      "codec": "ALP_Adaptive_FOR",
+      "raw_bytes": 173030880,
+      "compressed_bytes": 46828564,
+      "compression_ratio": 3.694985821047171,
+      "bytes_per_atom_xyz": 6.4952887946937565,
+      "encode_gbps": 0.30566671083969515,
+      "decode_f64_gbps": 35.376594744777655,
+      "decode_f32_gbps": 35.376594744777655,
+      "max_abs_err": 0.0,
+      "ulp_mismatches": 0,
+      "gt_1e4_mismatches": 0,
+      "bit_exact_lossless": true
+    },
+    {
+      "codec": "CA_StarDelta_Scalar",
+      "raw_bytes": 173030880,
+      "compressed_bytes": 42920700,
+      "compression_ratio": 4.031408621015035,
+      "bytes_per_atom_xyz": 5.95325412435052,
+      "encode_gbps": 0.2768563134609129,
+      "decode_f64_gbps": 11.887458907991686,
+      "decode_f32_gbps": 12.340472408540004,
+      "max_abs_err": 0.0,
+      "ulp_mismatches": 0,
+      "gt_1e4_mismatches": 0,
+      "bit_exact_lossless": true
+    },
+    {
+      "codec": "CA_StarDelta_AVX512",
+      "raw_bytes": 173030880,
+      "compressed_bytes": 42920700,
+      "compression_ratio": 4.031408621015035,
+      "bytes_per_atom_xyz": 5.95325412435052,
+      "encode_gbps": 0.2768563134609129,
+      "decode_f64_gbps": 12.096324197232992,
+      "decode_f32_gbps": 13.987294850886073,
+      "max_abs_err": 0.0,
+      "ulp_mismatches": 0,
+      "gt_1e4_mismatches": 0,
+      "bit_exact_lossless": true
+    }
+  ]
+}

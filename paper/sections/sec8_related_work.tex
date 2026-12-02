@@ -1,0 +1,12 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Next-Generation Columnar \& Scientific Storage}
+Zeng~\etal~\cite{zeng2023empirical} exposed Parquet/ORC NVMe/SIMD bottlenecks, spurring BtrBlocks~\cite{kuschewski2023btrblocks}, FastLanes~\cite{afroozeh2023fastlanes,afroozeh2025fastlanesfile}, ALP~\cite{afroozeh2024alp}, Vortex~\cite{vortex2025lfai}, Lance~\cite{pace2025lance}, F3~\cite{zeng2025f3}, AnyBlox~\cite{gienieczko2025anyblox}, FlatStor~\cite{zhang2026flatstor}, Eureka~\cite{yan2026eureka}, TileDB~\cite{papadopoulos2016tiledb}, Zarr~v3~\cite{zarrv3spec2025}, and ClickHouse~\cite{schulze2024clickhouse}.
+While \sys{} reuses FastLanes bit-packing and ALP exponents, none exploit residue star-deltas, cold anisotropic isolation, skew tiers, or $\se$ pushdown.
+
+\para{Biomolecular Formats, Databases \& Benchmarks}
+RCSB PDB~\cite{burley2021rcsb} pairs MongoDB/Elasticsearch with BinaryCIF~\cite{sehnal2020binarycif} (MMTF~\cite{bradley2017mmtf} deprecated 2024), yet BinaryCIF corrupts all \CorpusHighPrecEntries{} 5--6 dec entries without columnar/3D indexes.
+ProteStAr~\cite{deorowicz2024protestar} archives predicted protein files (AlphaFoldDB/ESMAtlas) compactly, but lacks columnar/3D/symmetry/SQL/ML indexing and full archival wwPDB round-trip coverage (\S\ref{sec:eval_storage}).
+Foldcomp~\cite{kim2023foldcomp} is lossy ($\approx 0.1\ang$) and protein-only (omitting ligands/nucleic acids in \CorpusHetAtmEntriesPct{}\% of entries); \texttt{duckdb-mmcif}~\cite{duckdbmmcif2024} parses raw CIFs without persistence.
+Search tools (Foldseek~\cite{vankempen2024foldseek}, Folddisco~\cite{kim2026folddisco}, \texttt{strucmotif-search}~\cite{bittrich2020strucmotif}, FGWAlign~\cite{tang2025fgwalign}) and curated sets (PLINDER~\cite{durairaj2024plinder}, BioLiP2~\cite{zhang2024biolip2}) target narrow lookups; ScienceBenchmark~\cite{zhang2024sciencebenchmark} and SpatialBench~\cite{spatialbench2025} target NL-to-SQL and 2D GIS, whereas \bench{} evaluates 3D macromolecular storage, symmetry, spatial joins, and AI training.

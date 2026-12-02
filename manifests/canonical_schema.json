@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "project": "MolStore + PDBBench (PVLDB Vol. 20)",
+  "conventions": {
+    "pdb_id_case": "lowercase 4-char (e.g. '1abc', '9fqr', '6ncl')",
+    "entry_id_mapping": "0-based int32 index in lexicographically sorted pdb_id order across all 253,119 asym entries (matches row index in q11_embeddings_253k.npy)",
+    "mmcif_null_representation": "mmCIF '?' and '.' tokens map to SQL/Arrow NULL in nullable string/int columns (label_alt_id, pdbx_PDB_ins_code, pdbx_formal_charge, label_seq_id)",
+    "coord_precision": "IEEE-754 float64 bit-exact lossless (preserving all 3-, 5-, and 6-decimal values)",
+    "morton3d_formula": "63-bit Z-order curve in uint64: q(v) = clamp(floor((v + 4096.0) / 8192.0 * ((1 << 21) - 1)), 0, (1 << 21) - 1); interleave bits of (qx, qy, qz) with x at bit 3*i, y at 3*i+1, z at 3*i+2 for i=0..20",
+    "method_normalization": {
+      "X-RAY": "contains 'X-RAY'",
+      "EM": "contains 'ELECTRON MICROSCOPY'",
+      "NMR": "contains 'NMR'",
+      "ELECTRON_CRYST": "contains 'ELECTRON CRYSTALLOGRAPHY'",
+      "NEUTRON": "contains 'NEUTRON'",
+      "OTHER": "all other values"
+    },
+    "modality_bitmask": {
+      "PL": 1,
+      "PP": 2,
+      "ABAG": 4,
+      "PEPP": 8,
+      "PDNA": 16,
+      "PRNA": 32,
+      "RNA_SM": 64,
+      "DNA_SM": 128
+    },
+    "atom_role_tiers": {
+      "0": "Tier-0 backbone anchor: CA (protein) or P/C4' (nucleic)",
+      "1": "Tier-1 backbone non-anchor: N, C, O (protein) or O5', C5', C3', O3' (nucleic)",
+      "2": "Tier-2 polymer sidechain heavy/H atoms (ATOM not in Tier-0/1)",
+      "3": "Tier-3 non-water HETATM (ligands, cofactors, ions, buffers)",
+      "4": "Tier-4 water (HOH/DOD/WAT)"
+    },
+    "symmetry_transform_convention": "x_asm = R * x_asym + t, where R = [[r00,r01,r02],[r10,r11,r12],[r20,r21,r22]], t = [t0,t1,t2]"
+  },
+  "tables": {
+    "entries": {
+      "description": "One row per asymmetric PDB entry (253,119 rows at 100% scale). Powers Q1, Q2, Q11 metadata filtering without touching _atom_site.",
+      "primary_key": ["pdb_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "method", "type": "string", "nullable": false},
+        {"name": "raw_method", "type": "string", "nullable": false},
+        {"name": "resolution", "type": "float32", "nullable": true},
+        {"name": "release_date", "type": "string", "nullable": false},
+        {"name": "release_year", "type": "int16", "nullable": false},
+        {"name": "deposition_date", "type": "string", "nullable": true},
+        {"name": "n_models", "type": "int32", "nullable": false},
+        {"name": "n_entities", "type": "int32", "nullable": false},
+        {"name": "n_chains", "type": "int32", "nullable": false},
+        {"name": "n_residues", "type": "int32", "nullable": false},
+        {"name": "n_atoms", "type": "int32", "nullable": false},
+        {"name": "n_hetatms", "type": "int32", "nullable": false},
+        {"name": "n_waters", "type": "int32", "nullable": false},
+        {"name": "n_anisotrop", "type": "int32", "nullable": false},
+        {"name": "n_assemblies", "type": "int16", "nullable": false},
+        {"name": "max_coord_decimals", "type": "int8", "nullable": false},
+        {"name": "modality", "type": "string", "nullable": false},
+        {"name": "modality_mask", "type": "uint16", "nullable": false},
+        {"name": "has_protein", "type": "bool", "nullable": false},
+        {"name": "has_dna", "type": "bool", "nullable": false},
+        {"name": "has_rna", "type": "bool", "nullable": false},
+        {"name": "has_ligand", "type": "bool", "nullable": false},
+        {"name": "has_antibody", "type": "bool", "nullable": false},
+        {"name": "xmin", "type": "float32", "nullable": true},
+        {"name": "ymin", "type": "float32", "nullable": true},
+        {"name": "zmin", "type": "float32", "nullable": true},
+        {"name": "xmax", "type": "float32", "nullable": true},
+        {"name": "ymax", "type": "float32", "nullable": true},
+        {"name": "zmax", "type": "float32", "nullable": true}
+      ]
+    },
+    "entities": {
+      "description": "One row per _entity / _entity_poly record per PDB entry. Powers Q2 modality classification and Q3 SEQRES lookup.",
+      "primary_key": ["pdb_id", "entity_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "entity_id", "type": "string", "nullable": false},
+        {"name": "entity_type", "type": "string", "nullable": false},
+        {"name": "poly_type", "type": "string", "nullable": true},
+        {"name": "pdbx_seq_one_letter_code_can", "type": "string", "nullable": true},
+        {"name": "seq_len", "type": "int32", "nullable": false},
+        {"name": "description", "type": "string", "nullable": true}
+      ]
+    },
+    "chains": {
+      "description": "Per-chain summary across _atom_site model 1 + _entity_poly. Powers Q3 missing-loop audit and chain-level AABB pruning.",
+      "primary_key": ["pdb_id", "label_asym_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "label_asym_id", "type": "string", "nullable": false},
+        {"name": "auth_asym_id", "type": "string", "nullable": false},
+        {"name": "entity_id", "type": "string", "nullable": false},
+        {"name": "poly_type", "type": "string", "nullable": true},
+        {"name": "seqres_len", "type": "int32", "nullable": false},
+        {"name": "resolved_res_count", "type": "int32", "nullable": false},
+        {"name": "resolved_backbone_res_count", "type": "int32", "nullable": false},
+        {"name": "atom_count", "type": "int32", "nullable": false},
+        {"name": "xmin", "type": "float32", "nullable": true},
+        {"name": "ymin", "type": "float32", "nullable": true},
+        {"name": "zmin", "type": "float32", "nullable": true},
+        {"name": "xmax", "type": "float32", "nullable": true},
+        {"name": "ymax", "type": "float32", "nullable": true},
+        {"name": "zmax", "type": "float32", "nullable": true}
+      ]
+    },
+    "mod_residues": {
+      "description": "Modified polymer residues from _pdbx_struct_mod_residue (e.g. MSE->MET). Powers Q3.",
+      "primary_key": ["pdb_id", "mod_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "mod_id", "type": "string", "nullable": false},
+        {"name": "label_asym_id", "type": "string", "nullable": true},
+        {"name": "auth_asym_id", "type": "string", "nullable": true},
+        {"name": "label_seq_id", "type": "int32", "nullable": true},
+        {"name": "auth_seq_id", "type": "int32", "nullable": true},
+        {"name": "pdbx_PDB_ins_code", "type": "string", "nullable": true},
+        {"name": "label_comp_id", "type": "string", "nullable": false},
+        {"name": "parent_comp_id", "type": "string", "nullable": true},
+        {"name": "details", "type": "string", "nullable": true}
+      ]
+    },
+    "symmetry_ops": {
+      "description": "Expanded biological assembly operators from _pdbx_struct_assembly_gen + _pdbx_struct_oper_list. Powers Q9, Q10, ML1, and virtual assembly views.",
+      "primary_key": ["pdb_id", "assembly_id", "instance_idx", "label_asym_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "assembly_id", "type": "string", "nullable": false},
+        {"name": "assembly_idx", "type": "int16", "nullable": false},
+        {"name": "instance_idx", "type": "int32", "nullable": false},
+        {"name": "label_asym_id", "type": "string", "nullable": false},
+        {"name": "oper_id", "type": "string", "nullable": false},
+        {"name": "is_identity", "type": "bool", "nullable": false},
+        {"name": "r00", "type": "float64", "nullable": false},
+        {"name": "r01", "type": "float64", "nullable": false},
+        {"name": "r02", "type": "float64", "nullable": false},
+        {"name": "r10", "type": "float64", "nullable": false},
+        {"name": "r11", "type": "float64", "nullable": false},
+        {"name": "r12", "type": "float64", "nullable": false},
+        {"name": "r20", "type": "float64", "nullable": false},
+        {"name": "r21", "type": "float64", "nullable": false},
+        {"name": "r22", "type": "float64", "nullable": false},
+        {"name": "t0", "type": "float64", "nullable": false},
+        {"name": "t1", "type": "float64", "nullable": false},
+        {"name": "t2", "type": "float64", "nullable": false}
+      ]
+    },
+    "atoms": {
+      "description": "Full lossless 21-column _atom_site coordinate table (~2.99B rows asym at 100%). Powers Q3-Q11 and ML1-ML3.",
+      "primary_key": ["pdb_id", "atom_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "atom_id", "type": "int32", "nullable": false},
+        {"name": "group_PDB", "type": "string", "nullable": false},
+        {"name": "type_symbol", "type": "string", "nullable": false},
+        {"name": "label_atom_id", "type": "string", "nullable": false},
+        {"name": "label_alt_id", "type": "string", "nullable": true},
+        {"name": "label_comp_id", "type": "string", "nullable": false},
+        {"name": "label_asym_id", "type": "string", "nullable": false},
+        {"name": "label_entity_id", "type": "string", "nullable": false},
+        {"name": "label_seq_id", "type": "int32", "nullable": true},
+        {"name": "pdbx_PDB_ins_code", "type": "string", "nullable": true},
+        {"name": "Cartn_x", "type": "float64", "nullable": false},
+        {"name": "Cartn_y", "type": "float64", "nullable": false},
+        {"name": "Cartn_z", "type": "float64", "nullable": false},
+        {"name": "occupancy", "type": "float64", "nullable": false},
+        {"name": "B_iso_or_equiv", "type": "float64", "nullable": false},
+        {"name": "pdbx_formal_charge", "type": "int16", "nullable": true},
+        {"name": "auth_seq_id", "type": "int32", "nullable": false},
+        {"name": "auth_comp_id", "type": "string", "nullable": false},
+        {"name": "auth_asym_id", "type": "string", "nullable": false},
+        {"name": "auth_atom_id", "type": "string", "nullable": false},
+        {"name": "pdbx_PDB_model_num", "type": "int16", "nullable": false},
+        {"name": "atom_role", "type": "uint8", "nullable": false},
+        {"name": "morton3d", "type": "uint64", "nullable": false}
+      ]
+    },
+    "assembly_atoms": {
+      "description": "Materialized biological assembly coordinates (~4.11B rows at 100%) for baselines that materialize assemblies (parquet_naive, vortex, clickhouse).",
+      "primary_key": ["pdb_id", "assembly_id", "atom_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "assembly_id", "type": "string", "nullable": false},
+        {"name": "atom_id", "type": "int32", "nullable": false},
+        {"name": "group_PDB", "type": "string", "nullable": false},
+        {"name": "type_symbol", "type": "string", "nullable": false},
+        {"name": "label_atom_id", "type": "string", "nullable": false},
+        {"name": "label_alt_id", "type": "string", "nullable": true},
+        {"name": "label_comp_id", "type": "string", "nullable": false},
+        {"name": "label_asym_id", "type": "string", "nullable": false},
+        {"name": "label_entity_id", "type": "string", "nullable": false},
+        {"name": "label_seq_id", "type": "int32", "nullable": true},
+        {"name": "pdbx_PDB_ins_code", "type": "string", "nullable": true},
+        {"name": "Cartn_x", "type": "float64", "nullable": false},
+        {"name": "Cartn_y", "type": "float64", "nullable": false},
+        {"name": "Cartn_z", "type": "float64", "nullable": false},
+        {"name": "occupancy", "type": "float64", "nullable": false},
+        {"name": "B_iso_or_equiv", "type": "float64", "nullable": false},
+        {"name": "pdbx_formal_charge", "type": "int16", "nullable": true},
+        {"name": "auth_seq_id", "type": "int32", "nullable": false},
+        {"name": "auth_comp_id", "type": "string", "nullable": false},
+        {"name": "auth_asym_id", "type": "string", "nullable": false},
+        {"name": "auth_atom_id", "type": "string", "nullable": false},
+        {"name": "pdbx_PDB_model_num", "type": "int16", "nullable": false},
+        {"name": "atom_role", "type": "uint8", "nullable": false},
+        {"name": "morton3d", "type": "uint64", "nullable": false}
+      ]
+    },
+    "anisotrop": {
+      "description": "Decoupled cold _atom_site_anisotrop table (118.8 GB raw corpus dead weight). Loaded on-demand only in Q5.",
+      "primary_key": ["pdb_id", "atom_id"],
+      "columns": [
+        {"name": "entry_id", "type": "int32", "nullable": false},
+        {"name": "pdb_id", "type": "string", "nullable": false},
+        {"name": "atom_id", "type": "int32", "nullable": false},
+        {"name": "u11", "type": "float64", "nullable": false},
+        {"name": "u22", "type": "float64", "nullable": false},
+        {"name": "u33", "type": "float64", "nullable": false},
+        {"name": "u12", "type": "float64", "nullable": false},
+        {"name": "u13", "type": "float64", "nullable": false},
+        {"name": "u23", "type": "float64", "nullable": false}
+      ]
+    }
+  }
+}

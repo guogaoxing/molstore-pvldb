@@ -1,0 +1,35 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# C++ build outputs
+build/
+*.o
+*.so
+*.a
+*.dylib
+*.exe
+
+# LaTeX build auxiliaries (keep .tex, .bib, .sty, .cls, figures/*.pdf, main.pdf)
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/figures/*.aux
+paper/figures/*.log
+paper/figures/*.fls
+paper/figures/*.fdb_latexmk
+paper/_rendered_pages/
+paper/_audit_tmp/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp

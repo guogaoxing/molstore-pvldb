@@ -1,0 +1,100 @@
+\section{Symmetry Algebra \& 3D Spatial Execution}
+\label{sec:symmetry}
+
+Eliminating the \CorpusAsmGB{}~GB materialized assembly corpus is only useful if queries over biological assemblies execute \emph{faster} than scanning pre-materialized coordinates while preserving exact numerical equivalence.
+We formalize \sys{}'s Virtual Assembly Algebra and spatial pushdown operators.
+
+\subsection{Virtual Assembly Algebra}
+\label{sec:virt_asm}
+
+Each biological assembly $A$ of an entry $E$ is represented in \texttt{catalog.mstr} as a finite set of instances $\mathcal{I}(A) = \{(c_k, T_k)\}_{k=1}^{M}$, where $c_k$ indexes a chain in the asymmetric unit $E_{\text{asym}}$ (with model policy $\pi \in \{\text{model-1}, \text{all}\}$) and $T_k(x) = R_k x + t_k$ is an affine rigid transform pre-composed at ingest from mmCIF's Cartesian operator expressions (\eg, \texttt{(X0)(1-60)}).
+The virtual assembly view is defined algebraically as:
+\begin{equation}
+  V(A) = \bigsqcup_{k=1}^{M} \{ (T_k(x), \text{meta}(a), k) \mid a = (x, \text{meta}) \in E_{\text{asym}}[c_k] \}.
+\end{equation}
+Materializing $V(A)$ on demand applies $T_k$ in vectorized batches (8-wide AVX-512 FMA in \texttt{float64} or 16-wide in \texttt{float32}), skipping computation entirely when $T_k = I$.
+An optional \texttt{AssemblyExceptionDir} supports per-atom delta patches should any wwPDB assembly deviate from rigid generation; empirically, our 100\% audit finds \textbf{0 exception patches} across all \AuditAsmSpecsTotal{} assemblies (\S\ref{sec:eval}).
+
+\subsection{Perturbation-Bounded Exact \texorpdfstring{$\se$}{SE(3)} Pushdown}
+\label{sec:se3_theorem}
+
+Consider a 3D spherical range query $\mathcal{B}(q, r) = \{y \in V(A) \mid \|y - q\|_2 \le r\}$ (as in Q8 mega-complex crops and Q10 symmetry-mate binding pockets).
+For an exact orthogonal transform $R_k \in \so$, Euclidean distance is invariant: $\|R_k x + t_k - q\|_2 = \|x - R_k^\top (q - t_k)\|_2$, allowing us to push $q$ into the asymmetric frame via $T_k^{-1}(q)$ and prune entire chains and Tier-B spatial tiles via their stored asymmetric 3D AABBs \emph{without ever materializing or even reading from disk} non-intersecting symmetry mates.
+
+\para{Real-World Non-Orthonormality Catch (\texttt{9c1g})}
+In real wwPDB files, however, rotation matrices in \texttt{\_pdbx\_struct\_oper\_list} are serialized to 6 decimal digits.
+During full-scale parity verification, we discovered that entries such as \texttt{9c1g} exhibit $\|R_k^\top R_k - I\|_{\max} \approx 7 \times 10^{-6}$ (where $\|E\|_{\max} := \max_{i,j}|E_{ij}|$) at coordinate radii $\|x\|_2 \approx 1{,}400\ang$.
+Under naive transpose inversion $q_k^{\text{naive}} = R_k^\top(q - t_k)$, the discrepancy $\|R_k q_k^{\text{naive}} + t_k - q\|_2$ exceeds $0.01\ang$, causing silent false negatives on sphere-boundary atoms!
+
+To make $\se$ pushdown mathematically airtight on real crystallographic data, \sys{} computes the \textbf{exact $3\times 3$ cofactor inverse} $R_k^{-1} = \mathrm{adj}(R_k)/\det(R_k)$ and applies a two-stage filter-and-refine predicate with a conservative slack radius $r_{\mathrm{safe}}$:
+
+\begin{theorem}[Perturbation-Bounded Exact $\se$ Inverse Pushdown]
+\label{thm:se3_pushdown}
+Let $T_k(x) = R_k x + t_k$ be a nonsingular affine operator satisfying the catalog orthogonality check $\varepsilon_k := \|R_k^\top R_k - I\|_{\max} < 10^{-5}$, and let $q_k = T_k^{-1}(q) = R_k^{-1}(q - t_k)$ be computed via the exact $3\times 3$ cofactor inverse.
+Let $B \subset \R^3$ be an exact axis-aligned bounding box enclosing asymmetric atoms ($|x_i| < 10^4\ang$) and let $\tilde{B}$ denote its round-to-nearest IEEE-754 \textup{\texttt{float32}} stored box, so every $x \in B$ satisfies $\mathrm{dist}(x, \tilde{B}) \le \sqrt{3}\,\delta_{\mathrm{box}}$ with $\delta_{\mathrm{box}} = \frac{1}{2}\mathrm{ulp}_{\text{f32}}(\|x\|_\infty) < 10^{-3}\ang$.
+Define the filter slack radius
+\begin{equation}
+  r_{\mathrm{safe}} = 1.001\,r + 0.05\ang.
+  \label{eq:rsafe}
+\end{equation}
+Then for every atom $x \in B$ satisfying $\|T_k(x) - q\|_2 \le r$:
+\begin{enumerate}
+  \item $\mathrm{dist}(q_k, \tilde{B}) \le \|x - q_k\|_2 + \mathrm{dist}(x, \tilde{B}) < r_{\mathrm{safe}}$, so pruning any chain or Tier-B tile $\tilde{B}$ with $\mathrm{dist}(q_k, \tilde{B}) > r_{\mathrm{safe}}$ incurs \textbf{zero false negatives};
+  \item evaluating the exact forward predicate $\|R_k x + t_k - q\|_2 \le r$ in \textup{\texttt{float64}} on surviving candidates incurs \textbf{zero false positives}.
+\end{enumerate}
+For operators with $\varepsilon_k \ge 10^{-5}$ (\textup{\texttt{is\_orthogonal = 0}}), bypassing inverse pruning preserves exactness trivially.
+\end{theorem}
+
+\begin{proof}
+Since $q = R_k q_k + t_k$, we have $T_k(x) - q = R_k(x - q_k)$ and hence $x - q_k = R_k^{-1}(T_k(x) - q)$.
+Taking Euclidean norms yields
+\[
+  \|x - q_k\|_2 \le \|R_k^{-1}\|_2 \, \|T_k(x) - q\|_2 \le \frac{r}{\sigma_{\min}(R_k)},
+\]
+where $\sigma_{\min}(R_k) = \sqrt{\lambda_{\min}(R_k^\top R_k)}$ is the smallest singular value of $R_k$.
+Let $E = R_k^\top R_k - I$. Since $\varepsilon_k = \|E\|_{\max} < 10^{-5}$, by Gershgorin's circle theorem every eigenvalue $\lambda$ of $R_k^\top R_k$ satisfies $|\lambda - 1| \le \sum_{j=1}^3 |E_{ij}| \le 3\varepsilon_k < 3\times 10^{-5}$.
+Thus $\sigma_{\min}(R_k) > \sqrt{1 - 3\times 10^{-5}} > 0.999984$, so $1/\sigma_{\min}(R_k) < 1.000016 < 1.001$.
+By the triangle inequality, $\mathrm{dist}(q_k, \tilde{B}) \le \|x - q_k\|_2 + \mathrm{dist}(x, \tilde{B}) < 1.000016\,r + \sqrt{3}\cdot 10^{-3}\ang < 1.001\,r + 0.05\ang = r_{\mathrm{safe}}$ (absorbing cofactor \texttt{float64} rounding $<10^{-11}\ang$ and \texttt{float32} box quantization).
+Hence every true hit survives chain-level, tile-level, and atom-level pre-filtering, and exact forward verification eliminates all candidates in the $(r, r_{\mathrm{safe}}]$ annulus.
+\end{proof}
+
+For box queries (such as Q10 ligand AABB pushdown), \sys{} analogously transforms the query AABB $Q$ via Arvo's tight method~\cite{arvo1990transforming} under $T_k^{-1}$ with $+10^{-4}\ang$ outward padding and checks $\mathrm{dist}(B, T_k^{-1}(Q)) \le r_{\mathrm{safe}}$.
+On Tier-B mega-complexes, surviving instances further intersect each tile's \texttt{chain\_bitmap} and 3D AABB before reading a single tile byte from NVMe.
+
+\subsection{Point-Group Orbit Deduplication \& Coarse-to-Fine Contact Pruning}
+\label{sec:orbit_spatial}
+
+Assembly interface queries (Q9, Q10) examine inter-instance pairs $(i,j)$ across $M$ instances, naively scaling as $O(M^2)$---up to $60 \times 59 / 2 = 1{,}770$ pairs for an icosahedral capsid.
+\sys{} accelerates pairwise assembly joins via three cascaded stages (Algorithm~\ref{alg:q9}):
+
+\begin{algorithm}[t]
+\caption{Symmetry-Aware Coarse-to-Fine Assembly Contact Join (Q9)}
+\label{alg:q9}
+\DontPrintSemicolon
+\scriptsize
+\KwIn{Entry $E$, primary assembly $A=\{(c_k,T_k)\}_{k=1}^M$, cutoffs $(r_{\mathrm{CA}}, r_{\mathrm{h}})$, min contacts $K$}
+\KwOut{Qualification boolean \texttt{qualified}}
+Filter $A$ to polymer chains using \texttt{ChainMeta} in RAM; check $M \in [2, 351]$ and $\sum \text{res} \le 10^4$\;
+Compute tight transformed AABBs $B_k \leftarrow T_k(\mathrm{AABB}(c_k))$ via Arvo's method~\cite{arvo1990transforming}\;
+$\mathcal{O} \leftarrow \emptyset$ \tcp*{Canonical point-group orbit map}
+\For{$1 \le i < j \le M$}{
+  \If{$\mathrm{dist}(B_i, B_j) > r_{\mathrm{CA}} + 0.01\ang$}{\textbf{continue} \tcp*{In-RAM 3D AABB prune}}
+  $T_{ij} \leftarrow T_i^{-1} \circ T_j$; canonicalize $(c_i, c_j, T_{ij})$ under $(i,j) \leftrightarrow (j,i)$\;
+  Insert $(c_i, c_j, T_{ij})$ into $\mathcal{O}$ deduplicating within $(10^{-6}, 10^{-5}\ang)$\;
+}
+\lIf{$\mathcal{O} = \emptyset$}{\Return \texttt{false} \tcp*[f]{Zero disk I/O!}}
+\textbf{Coarse Stage:} Partial \texttt{pread} of \textbf{Tier-0 (\texttt{CA}) only} (\texttt{COL\_TIER0\_COORDS})\;
+Build \texttt{SpatialHashGrid3D} per $c_i$; test each orbit $(c_i,c_j,T_{ij}) \in \mathcal{O}$ via AVX-512 batch $T_{ij}(c_j)$ with early exit at $K$ pairs $< r_{\mathrm{CA}}$\;
+\lIf{no orbit reaches $K$ \texttt{CA} contacts}{\Return \texttt{false}}
+\textbf{Fine Stage:} Decode Tier-1/2 heavy atoms only for passing orbits; return \texttt{true} on first heavy pair $< r_{\mathrm{h}}$\;
+\end{algorithm}
+
+Algorithm~\ref{alg:q9} executes three cascaded pruning stages before decoding full coordinates:
+(1)~in-RAM 3D AABB rejection over transformed boxes $B_k$ (lines~2--6);
+(2)~\emph{Point-Group Orbit Deduplication} (lines~7--8), exploiting the invariant that any two pairs $(i,j)$ and $(i',j')$ sharing chains $(c_i,c_j)$ and canonical relative motion $T_{ij}=T_i^{-1}\circ T_j$ (swapping when $c_i>c_j$ or $T_{ij}^{-1}<_{\text{lex}}T_{ij}$) have identical inter-atom distance matrices---collapsing a 60-copy capsid's 1,770 pairs into 3--5 exact orbit representatives with zero approximation; and
+(3)~\emph{Coarse-to-Fine Tier-0 $\to$ Tier-1/2 Materialization} (lines~10--13), partial-\texttt{pread}ing only Tier-0 \texttt{CA} atoms (\MolStoreTierZeroSharePct{}\% of atoms) and decoding heavy atoms solely for orbits passing $\ge 3$ \texttt{CA}--$\mathrm{CA}<8\ang$.
+
+\para{Vectorized 3D Uniform Spatial Hash Grid (\texttt{SpatialHashGrid3D})}
+Rather than pointer-chasing KD-trees (\eg, \texttt{scipy.spatial.cKDTree}) that suffer L2/L3 cache misses, \sys{} indexes candidate point sets in an $O(N)$ flat CSR spatial hash grid with cell edge equal to query radius $r$.
+3D integer cell coordinates $(c_x, c_y, c_z)$ are biased and bit-packed into a 63-bit key mapped via an open-addressing hash table ($\text{load} \le 0.5$) to contiguous SoA point buckets storing both \texttt{float32} and \texttt{float64} coordinates.
+Range queries inspect the $3\times 3\times 3$ neighborhood using 16-wide AVX-512 \texttt{float32} fused multiply-add distance checks against a loose $(r + 10^{-3}\ang)^2$ filter, refining only masked hit lanes (\texttt{countr\_\allowbreak zero} bit scan) with exact IEEE-754 \texttt{float64} checks to guarantee 100\% boundary parity with DuckDB and PostGIS.

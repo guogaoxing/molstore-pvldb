@@ -1,0 +1,323 @@
+{
+  "status": "PASS",
+  "results_dir": "c:\\Users\\guo\\Desktop\\Geminicoding\\molstore_pvldb\\results\\final_100pct",
+  "n_records_audited": 1370,
+  "cold_records_audited": 920,
+  "cold_records_verified": 857,
+  "placeholder_hits": 0,
+  "n_failures": 0,
+  "n_warnings": 21,
+  "baseline_tuning_audit": {
+    "slice_1pct/raw_mmcif": {
+      "disk_gb": 0.0,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/parquet_naive": {
+      "disk_gb": 12.309,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/parquet_expert": {
+      "disk_gb": 2.755,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/zstd_sharded": {
+      "disk_gb": 10.333,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/bcif": {
+      "disk_gb": 3.069,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/vortex": {
+      "disk_gb": 8.564,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/lance": {
+      "disk_gb": 4.86,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/clickhouse": {
+      "disk_gb": 9.627,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/zarr_v3": {
+      "disk_gb": 1.851,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/webdataset": {
+      "disk_gb": 0.217,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/postgis": {
+      "disk_gb": 23.484,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/raw_mmcif": {
+      "disk_gb": 0.0,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/parquet_naive": {
+      "disk_gb": 36.149,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/parquet_expert": {
+      "disk_gb": 12.888,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/zstd_sharded": {
+      "disk_gb": 33.298,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/bcif": {
+      "disk_gb": 10.495,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/vortex": {
+      "disk_gb": 27.807,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/lance": {
+      "disk_gb": 24.689,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/clickhouse": {
+      "disk_gb": 29.95,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/zarr_v3": {
+      "disk_gb": 9.048,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/webdataset": {
+      "disk_gb": 1.311,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/postgis": {
+      "disk_gb": 109.037,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/raw_mmcif": {
+      "disk_gb": 0.0,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/parquet_naive": {
+      "disk_gb": 207.778,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/parquet_expert": {
+      "disk_gb": 101.477,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/zstd_sharded": {
+      "disk_gb": 210.441,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/bcif": {
+      "disk_gb": 31.029,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/vortex": {
+      "disk_gb": 173.244,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/clickhouse": {
+      "disk_gb": 228.362,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/lance": {
+      "disk_gb": 204.102,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/zarr_v3": {
+      "disk_gb": 72.326,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/webdataset": {
+      "disk_gb": 11.445,
+      "missing_tuning_flags": []
+    },
+    "slice_5pct/postgis": {
+      "disk_gb": 66.547,
+      "missing_tuning_flags": []
+    },
+    "_total_ssd3_baselines_gib": 1563.22
+  },
+  "failures": [],
+  "warnings": [
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "lance",
+      "query_id": "Q8",
+      "cache_mode": "cold",
+      "cv": 0.542,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "vortex",
+      "query_id": "Q10",
+      "cache_mode": "cold",
+      "cv": 0.312,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "webdataset",
+      "query_id": "ML1",
+      "cache_mode": "cold",
+      "cv": 0.345,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "parquet_expert",
+      "query_id": "Q1",
+      "cache_mode": "cold",
+      "cv": 0.491,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "parquet_expert",
+      "query_id": "Q1",
+      "cache_mode": "warm",
+      "cv": 0.301,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "parquet_naive",
+      "query_id": "Q1",
+      "cache_mode": "cold",
+      "cv": 0.684,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "vortex",
+      "query_id": "Q1",
+      "cache_mode": "cold",
+      "cv": 1.176,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "vortex",
+      "query_id": "Q1",
+      "cache_mode": "warm",
+      "cv": 0.43,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "lance",
+      "query_id": "Q1",
+      "cache_mode": "cold",
+      "cv": 0.383,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "zstd_sharded",
+      "query_id": "Q4b",
+      "cache_mode": "warm",
+      "cv": 0.304,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "clickhouse",
+      "query_id": "Q1",
+      "cache_mode": "cold",
+      "cv": 0.363,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "parquet_naive",
+      "query_id": "Q1",
+      "cache_mode": "cold",
+      "cv": 0.328,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "step0_parquet_naive",
+      "query_id": "Q10",
+      "cache_mode": "cold",
+      "cv": 0.577,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "HIGH_TRIAL_VARIANCE",
+      "engine": "step1_plus_virtual_sym",
+      "query_id": "Q9",
+      "cache_mode": "cold",
+      "cv": 0.85,
+      "detail": "CV > 0.30 across trials; check noisy-neighbor contention on zp-nc01"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "clickhouse",
+      "query_id": "Q1",
+      "slice": "100pct",
+      "cold_ms": 362.8,
+      "warm_ms": 535.31,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "clickhouse",
+      "query_id": "Q4a",
+      "slice": "100pct",
+      "cold_ms": 567.52,
+      "warm_ms": 1732.63,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "clickhouse",
+      "query_id": "Q8",
+      "slice": "100pct",
+      "cold_ms": 1971.19,
+      "warm_ms": 2835.87,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "webdataset",
+      "query_id": "ML1",
+      "slice": "100pct",
+      "cold_ms": 441.01,
+      "warm_ms": 556.93,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "molstore",
+      "query_id": "ML3",
+      "slice": "100pct",
+      "cold_ms": 494.41,
+      "warm_ms": 613.83,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "pt_files",
+      "query_id": "ML1",
+      "slice": "100pct",
+      "cold_ms": 7989.75,
+      "warm_ms": 9513.72,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    },
+    {
+      "code": "COLD_FASTER_THAN_WARM",
+      "engine": "parquet_expert",
+      "query_id": "Q1",
+      "slice": "100pct",
+      "cold_ms": 47.16,
+      "warm_ms": 66.99,
+      "detail": "Cold median is >15% faster than warm median; verify cache eviction & system load"
+    }
+  ]
+}

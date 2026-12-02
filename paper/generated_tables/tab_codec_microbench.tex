@@ -1,0 +1,15 @@
+% AUTO-GENERATED — DO NOT EDIT BY HAND
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Coordinate Codec} & \textbf{Ratio} & \textbf{B/At.} & \textbf{f64} & \textbf{f32} & \textbf{ULP Err.} \\
+ & ($\times$) & ($x,y,z$) & (GB/s) & (GB/s) & (max \AA) \\
+\midrule
+Raw IEEE-754 f64 & 1.00$\times$ & 24.00 & 27.20 & 27.20 & 0 (0.0) \\
+Zstd-L3 (float64) & 2.35$\times$ & 10.20 & 1.00 & 1.00 & 0 (0.0) \\
+BinaryCIF ($\times 10^3$+Zstd) & 4.57$\times$ & 5.25 & 3.64 & 3.64 & \textcolor{red!70!black}{\textbf{1.80M (5.0e-04)}} \\
+ALP Adaptive FOR & 3.87$\times$ & 6.19 & 33.97 & 33.97 & 0 (0.0) \\
+\texttt{CA-StarDelta} (Scalar) & 4.36$\times$ & 5.51 & 9.45 & 10.32 & 0 (0.0) \\
+\textbf{\texttt{CA-StarDelta} (AVX-512)} & \textbf{4.36$\times$} & \textbf{5.51} & \textbf{9.92} & \textbf{11.33} & \textbf{0 (0.0)} \\
+\bottomrule
+\end{tabular}

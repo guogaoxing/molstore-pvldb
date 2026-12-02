@@ -1,0 +1,102 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q1",
+      "ref_row_count": 53,
+      "ref_sha256": "e34f1d9efcff6f9c29f54a1bc201ad96cc994161a0594ff68790e85fe9a96288",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q11",
+      "ref_row_count": 50,
+      "ref_sha256": "09bb36786725ea86587836dd52785ba3a98db12c3062ad59000deca363d976b6",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q2",
+      "ref_row_count": 8,
+      "ref_sha256": "809385162f42da2559b98ce2917670137404cd3455dc37025ac024151d937e52",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q3",
+      "ref_row_count": 87562,
+      "ref_sha256": "f88b533c5c9822e5cd8460849beefc35e85511042e37300d3290cdcd4ce9628d",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4a",
+      "ref_row_count": 38,
+      "ref_sha256": "cd47546b569b03dbaf986eb268dd2e50795fd60754b813bb4d647e9aeba0edde",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4b",
+      "ref_row_count": 36,
+      "ref_sha256": "bb09d067b9883a2a76b7882130425f0e78e3792f32936993ace74a417ffbd955",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q5",
+      "ref_row_count": 500,
+      "ref_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    },
+    {
+      "engines_checked": [
+        "postgis"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q8",
+      "ref_row_count": 82,
+      "ref_sha256": "81f3f84f1a2bc9e25e452cebbfba7d96f63bf5136cf1aff413520888f6d050a1",
+      "reference_engine": "postgis",
+      "slice": "5pct"
+    }
+  ],
+  "reference_engine": "parquet_naive"
+}

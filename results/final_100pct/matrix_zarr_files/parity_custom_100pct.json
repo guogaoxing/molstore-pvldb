@@ -1,0 +1,136 @@
+{
+  "all_passed": false,
+  "checks": [
+    {
+      "engines_checked": [
+        "bcif",
+        "zarr_v3",
+        "zstd_sharded"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4a",
+      "ref_row_count": 1000,
+      "ref_sha256": "ce91d76849bf0b92f73bd20278d0d1f945b95add3d2031c2ed7d4a5de1b48903",
+      "reference_engine": "bcif",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "bcif",
+        "zarr_v3",
+        "zstd_sharded"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4b",
+      "ref_row_count": 983,
+      "ref_sha256": "99b8b319658e3a0cdc20b24ae52f7f7a8c1c4e865564ee1b7b8a36f6ecd44bb0",
+      "reference_engine": "bcif",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "bcif",
+        "zarr_v3",
+        "zstd_sharded"
+      ],
+      "mismatches": [
+        {
+          "aggregates": {
+            "n_entries": 500,
+            "total_anisotrop": 1611595,
+            "total_atoms": 8039096
+          },
+          "engine": "zarr_v3",
+          "ref_aggregates": {
+            "n_entries": 500,
+            "total_anisotrop": 1611595,
+            "total_atoms": 8039096
+          },
+          "ref_row_count": 500,
+          "ref_sample_rows": [],
+          "ref_sha256": "39edfb69aa9a21747ce3b9ae9b68f699056b70260fc8ac68fb93f8965f537fc4",
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "row_count": 500,
+          "sample_rows": []
+        },
+        {
+          "aggregates": {
+            "n_entries": 500,
+            "total_anisotrop": 1611595,
+            "total_atoms": 8039096
+          },
+          "engine": "zstd_sharded",
+          "ref_aggregates": {
+            "n_entries": 500,
+            "total_anisotrop": 1611595,
+            "total_atoms": 8039096
+          },
+          "ref_row_count": 500,
+          "ref_sample_rows": [],
+          "ref_sha256": "39edfb69aa9a21747ce3b9ae9b68f699056b70260fc8ac68fb93f8965f537fc4",
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "row_count": 500,
+          "sample_rows": []
+        }
+      ],
+      "passed": false,
+      "query_id": "Q5",
+      "ref_row_count": 500,
+      "ref_sha256": "39edfb69aa9a21747ce3b9ae9b68f699056b70260fc8ac68fb93f8965f537fc4",
+      "reference_engine": "bcif",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "bcif",
+        "zarr_v3",
+        "zstd_sharded"
+      ],
+      "mismatches": [
+        {
+          "aggregates": {
+            "n_mega": 82,
+            "total_cropped_atoms": 147691
+          },
+          "engine": "zarr_v3",
+          "ref_aggregates": {
+            "n_mega": 82,
+            "total_cropped_atoms": 147689
+          },
+          "ref_row_count": 82,
+          "ref_sample_rows": [],
+          "ref_sha256": "83d8eaba2618cc1cdb108e162a905b6f9d83ef9fac226e412478ee1128b8f1be",
+          "result_sha256": "81f3f84f1a2bc9e25e452cebbfba7d96f63bf5136cf1aff413520888f6d050a1",
+          "row_count": 82,
+          "sample_rows": []
+        },
+        {
+          "aggregates": {
+            "n_mega": 82,
+            "total_cropped_atoms": 147691
+          },
+          "engine": "zstd_sharded",
+          "ref_aggregates": {
+            "n_mega": 82,
+            "total_cropped_atoms": 147689
+          },
+          "ref_row_count": 82,
+          "ref_sample_rows": [],
+          "ref_sha256": "83d8eaba2618cc1cdb108e162a905b6f9d83ef9fac226e412478ee1128b8f1be",
+          "result_sha256": "81f3f84f1a2bc9e25e452cebbfba7d96f63bf5136cf1aff413520888f6d050a1",
+          "row_count": 82,
+          "sample_rows": []
+        }
+      ],
+      "passed": false,
+      "query_id": "Q8",
+      "ref_row_count": 82,
+      "ref_sha256": "83d8eaba2618cc1cdb108e162a905b6f9d83ef9fac226e412478ee1128b8f1be",
+      "reference_engine": "bcif",
+      "slice": "100pct"
+    }
+  ],
+  "reference_engine": "parquet_naive"
+}

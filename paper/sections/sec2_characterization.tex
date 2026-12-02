@@ -1,0 +1,66 @@
+\section{Empirical Characterization of Full-Scale PDB}
+\label{sec:characterization}
+
+To understand why general-purpose data systems struggle on 3D macromolecular repositories, we profiled the entire wwPDB snapshot (\texttt{cif\_all\_260510}) stored on local PCIe Gen4 NVMe (Samsung PM9A3) on a dual-socket AMD EPYC 9575F (128 cores, 1.5~TiB RAM) server, combining an exact full-corpus scan across all \CorpusTotalFiles{} mmCIF files with a Horvitz--Thompson stratified deep profile of 3,030 files (11.80M detailed \texttt{\_atom\_site} rows) and production traces from ProteinMPNN~\cite{dauparas2022proteinmpnn}, interface-cropping generative models, and ligand-binding pipelines~\cite{durairaj2024plinder}.
+Figure~\ref{fig:census} summarizes our five empirical findings.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_census.pdf}
+  \Description{Vector scientific chart.}
+  \caption{Empirical census of the full \CorpusTotalGB{}~GB (\CorpusTotalFiles{}-file) 2026 PDB corpus. (a)~Heavy-tailed file-size CDF spanning \CorpusSkewRatio{}$\times$ from 9.3~KB to \CorpusMaxAsmMB{}~MB (\texttt{6ncl-asm1}). (b)~mmCIF category byte breakdown revealing the \CorpusAsmSharePct{}\% materialized assembly tax and \CorpusAnisoGB{}~GB of cold \texttt{\_atom\_site\_anisotrop} tensors. (c)~Precision and biochemical modality pathologies invalidating fixed-scale ($\times 10^3$) and protein-only lossy formats.}
+  \label{fig:census}
+\end{figure*}
+
+\para{Pathology 1: The \CorpusAsmSharePct{}\% Materialized Assembly Tax}
+Each PDB entry's \emph{asymmetric unit} (\CorpusAsymFiles{} files, \CorpusAsymGB{}~GB, \CorpusAsymAtomsB{}B atoms) holds the minimal non-redundant coordinates, while pre-materialized \emph{biological assemblies} (\CorpusAsmFiles{} files, \CorpusAsmGB{}~GB, \CorpusAsmAtomsB{}B atoms) consume \CorpusAsmSharePct{}\% of corpus bytes (Figure~\ref{fig:census}b).
+Yet \CorpusAsmIdenticalPct{}\% of primary assemblies (\texttt{assembly1}, \CorpusAsmOneSharePct{}\% of assembly bytes) verbatim-duplicate asymmetric atoms, \CorpusAsmSmallerPct{}\% are strictly smaller (\eg, NMR model~1), and only \CorpusAsmExpandedPct{}\% expand via symmetry---up to \CorpusMaxAsmExp{}$\times$ for icosahedral capsids (\texttt{6ncl-asm1}: \CorpusMaxAsmMB{}~MB, \CorpusMaxAsmAtomsM{}M atoms).
+Crucially, 100\% of asymmetric files carry \texttt{\_pdbx\_struct\_assembly\_gen} and \texttt{\_pdbx\_struct\_oper\_list} rigid affine operators totaling just \textbf{\CorpusSymMetaGB{}~GB} (\CorpusSymMetaPct{}\% of asymmetric bytes)---a \textbf{\CorpusSymMetaRatio{}$\times$} reduction over the \CorpusAsmGB{}~GB they generate.
+
+\para{Pathology 2: The \CorpusHighPrecPct{}\%-Coordinate Precision Trap \& \CorpusAnisoGB{}~GB Dead Weight}
+Bioinformatics tools routinely assume 3-decimal coordinates ($0.001\ang$) and 2-decimal B-factors, hard-coded into BinaryCIF's default $\times 10^3$/$\times 10^2$ quantizers~\cite{sehnal2020binarycif}.
+Our census refutes this assumption: \textbf{\CorpusHighPrecPct{}\%} of PDB coordinates (\CorpusFiveDecPct{}\% at 5 dec, \CorpusSixDecPct{}\% at 6 dec), spanning \textbf{\CorpusHighPrecEntries{}} entries (\CorpusHighPrecEntriesPct{}\% of PDB), exceed $0.001\ang$ (Figure~\ref{fig:census}c).
+Table~\ref{tab:bcif_audit} proves that official RCSB gzip-6 BinaryCIF silently corrupts \emph{every} 5--6 decimal entry (\BcifFullLossyCoordsM{}M/\BcifFullCheckedCoordsM{}M = \BcifFullLossyCoordsPct{}\% of scalar coords, max \BcifMaxCoordErr{}$\ang$, RMSE \BcifRmseCoordErr{}$\ang$, worst \texttt{8g4l}) and \BcifFullLossyBfacM{}M B-factors (max \BcifMaxBfacErr{}).
+Meanwhile, \CorpusHetAtmEntriesPct{}\% of entries contain non-water HETATMs, \CorpusNucleicRowsPct{}\% of rows are DNA/RNA, and \CorpusMultiModelRowsPct{}\% belong to \CorpusMultiModelEntries{} multi-model NMR ensembles---disqualifying protein-only lossy formats~\cite{kim2023foldcomp}.
+Simultaneously, \texttt{\_atom\_site\_anisotrop} ($U_{ij}$ tensors in \CorpusAnisoEntries{} X-ray entries, \CorpusAnisoRowsM{}M rows) consumes \textbf{\CorpusAnisoGB{}~GB} (\CorpusAnisoAsymGB{}~GB asym + \CorpusAnisoAsmGB{}~GB asm) despite 0\% median file share, taxing unseparated scans.
+
+\begin{table}[t]
+  \centering
+  \caption{Full-Scale Precision Audit: Official RCSB Gzip-6 BinaryCIF vs.\ \sys{} Across (A) All \CorpusHighPrecEntries{} 5--6 Decimal Entries and (B) Our \AuditLosslessEntries{}-Entry Stratified+High-Precision Audit (\AuditLosslessAtomsM{}M Atoms).}
+  \label{tab:bcif_audit}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Audit Scope \& Fidelity Metric} & \textbf{RCSB BinaryCIF} & \textbf{\sys{}} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{A. Full 5--6 Dec Population (\CorpusHighPrecEntries{} entries, \BcifFullCheckedCoordsM{}M scalar coords)}} \\
+    Corrupted entries / scalar xyz & \textcolor{red!70!black}{\textbf{\CorpusHighPrecEntries{}}} / \BcifFullLossyCoordsM{}M (\BcifFullLossyCoordsPct{}\%) & \textbf{0 / 0} \\
+    Max / RMSE coord err (\AA) & \BcifMaxCoordErr{} / \BcifRmseCoordErr{} (\texttt{8g4l}) & \textbf{0.0 / 0.0} \\
+    Corrupted B-factors (max abs) & \BcifFullLossyBfacM{}M (\BcifMaxBfacErr{}) & \textbf{0 (0.0)} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{B. Stratified + High-Prec Audit (\AuditLosslessEntries{} entries, \AuditLosslessAtomsM{}M atoms)}} \\
+    Corrupted entries (coords / B-fac) & \textcolor{red!70!black}{\textbf{\AuditBcifCorruptEntries{}}} / \AuditBcifCorruptBfacEntries{} & \textbf{0 / 0} \\
+    Corrupted atoms / max ULP ($x,B,\text{occ},U_{ij}$) & \AuditBcifCorruptAtomsM{}M / lossy & \textbf{0 / 0-ULP} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\para{Pathology 3: \CorpusSkewRatio{}$\times$ Heavy-Tailed Object Skew}
+Structure sizes span five orders of magnitude, from \CorpusMinAsmKB{}~KB small peptides to \CorpusMaxAsymMB{}~MB (\texttt{9fqr}, \CorpusMaxAsymAtomsM{}M atoms) in asymmetric units and \CorpusMaxAsmMB{}~MB (\texttt{6ncl-asm1}) in assemblies (Figure~\ref{fig:census}a).
+While the median asymmetric entry is just \CorpusMedAsymKB{}~KB ($\approx$\CorpusMedAsymAtomsK{}K atoms), the top 1\% of assembly files hold \CorpusAsmTopOnePctShare{}\% (\CorpusAsmTopOnePctGB{}~GB) of all bytes and the top 0.1\% hold \CorpusAsmTopZeroOnePctShare{}\%.
+This distribution breaks uniform physical layouts: large Parquet row groups ($\ge$128K rows) pack dozens of small structures per row group, causing catastrophic read amplification during shuffled ML lookups, whereas small fixed blocks fragment mega-complexes and explode metadata.
+Worse, unsorted parallel ingestion over this heavy tail suffered \CurationSkewStallSec{}~s head-of-line straggler stalls in a 128-worker production ProteinMPNN curation run (\CurationWallSec{}~s wall time).
+
+\para{Pathology 4: 95\% CPU Parse Wall \& 2D Spatial Blind Spot}
+Micro-probing 200 stratified mmCIF files (250.8~MB) on local NVMe confirms that single-core cold raw file reads reach \ProbeColdRawMBS{}~MB/s (\ProbeWarmRawMBS{}~MB/s warm), whereas parsing into C++ Gemmi structures collapses to \textbf{\ProbeColdGemmiMBS{}~MB/s}---\ProbeParseSlowdownCold{}$\times$ slower than cold NVMe and \ProbeParseSlowdownWarm{}$\times$ slower than RAM (95\% CPU-bound ASCII tokenization and float parsing).
+In full-PDB curation, \CurationWastedFiles{} of \CorpusAsymFiles{} entries (\textbf{\CurationWastedPct{}\%}) are discarded \emph{after} paying full ASCII parse cost because header metadata (method, resolution, release date) is interleaved inside each file.
+Even after ETL into relational OLAP engines, DuckDB (v2.0) maintains R-tree and row-group spatial statistics over \emph{2D MBRs only}, failing Z-axis pruning on 3D spherical pocket/interface predicates (\texttt{ST\_3DDWithin}), while PostGIS's true 3D GiST index incurs prohibitive tuple and index storage bloat (\S\ref{sec:eval}).
+
+\para{Pathology 5: The OLAP-vs-ML-Epoch Duality}
+Production structural-AI workloads require both corpus-wide SQL/spatial curation and high-IOPS random-access tensor streaming.
+Because neither raw mmCIF nor Parquet satisfies shuffled cluster-stratified training, pipelines like ProteinMPNN pre-materialize \LegacyPtFilesK{}K tiny \texttt{.pt} files, duplicating storage and still stalling 8-GPU training at \LegacyPtEpochSec{}~s/epoch due to random small-file \texttt{torch.load}, Python-level $\se$ transforms, and discarding 10 of 14 heavy atoms per residue when only 4 backbone atoms (\texttt{N,CA,C,O}) are consumed.
+
+\para{Biochemical Locality Opportunity}
+Our stratified delta analysis reveals a powerful domain-specific invariant: consecutive bonded atoms exhibit a median 3D separation of $\CorpusDeltaThreeDPFifty{}\ang$ (exact covalent bond length) and median 1D axis delta of $\CorpusDeltaOneDPFifty{}\ang$, with \CorpusDeltaFitThirteenPct{}\% fitting in 13 bits and \CorpusDeltaFitSixteenPct{}\% in 16 bits at $10^{-3}\ang$ resolution; occupancy equals $1.00$ on \CorpusOccOnePct{}\% of rows.
+However, naive sequential delta chains impose serial prefix-sum dependencies that impede SIMD decoding and random residue slicing---motivating our residue-anchored star-delta design.

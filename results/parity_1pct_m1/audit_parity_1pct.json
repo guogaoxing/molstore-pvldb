@@ -1,0 +1,910 @@
+{
+  "status": "FAIL",
+  "slice": "1pct",
+  "n_queries_checked": 12,
+  "n_failures": 3,
+  "n_warnings": 0,
+  "parity_matrix": {
+    "Q1": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 43,
+      "reference_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+      "engines": {
+        "bcif": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "clickhouse": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "raw_mmcif": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zstd_sharded": {
+          "ok": true,
+          "row_count": 43,
+          "result_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q10": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 222,
+      "reference_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 222,
+          "result_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 222,
+          "result_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 222,
+          "result_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 222,
+          "result_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 222,
+          "result_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 222,
+          "result_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q11": {
+      "reference_engine": "molstore",
+      "reference_row_count": 50,
+      "reference_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 50,
+          "result_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 50,
+          "result_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 50,
+          "result_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 50,
+          "result_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q2": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 8,
+      "reference_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 8,
+          "result_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q3": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 32020,
+      "reference_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 32020,
+          "result_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q4a": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 1000,
+      "reference_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+      "engines": {
+        "bcif": {
+          "ok": false,
+          "row_count": 1000,
+          "result_sha256": "29432b6abf37e4d96b69746256b08d6deb97f5138d46b73bb13f080569151e22",
+          "hash_match": false,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "clickhouse": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "raw_mmcif": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zarr_v3": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zstd_sharded": {
+          "ok": true,
+          "row_count": 1000,
+          "result_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q4b": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 976,
+      "reference_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+      "engines": {
+        "bcif": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "clickhouse": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "raw_mmcif": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zarr_v3": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zstd_sharded": {
+          "ok": true,
+          "row_count": 976,
+          "result_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q5": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 500,
+      "reference_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+      "engines": {
+        "bcif": {
+          "ok": false,
+          "row_count": 500,
+          "result_sha256": "39edfb69aa9a21747ce3b9ae9b68f699056b70260fc8ac68fb93f8965f537fc4",
+          "hash_match": false,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "clickhouse": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "raw_mmcif": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zarr_v3": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zstd_sharded": {
+          "ok": true,
+          "row_count": 500,
+          "result_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q6": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 19942,
+      "reference_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 19942,
+          "result_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 19942,
+          "result_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 19942,
+          "result_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 19942,
+          "result_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 19942,
+          "result_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 19942,
+          "result_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q7": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 1470,
+      "reference_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 1470,
+          "result_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 1470,
+          "result_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 1470,
+          "result_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 1470,
+          "result_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 1470,
+          "result_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 1470,
+          "result_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q8": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 32,
+      "reference_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+      "engines": {
+        "bcif": {
+          "ok": false,
+          "row_count": 32,
+          "result_sha256": "bbecfe3eb9ab3b61f20ee2a780ff6066f539bfc558ac9c31f475898aaad72b70",
+          "hash_match": false,
+          "checksum_diffs": {
+            "total_cropped_atoms": {
+              "engine": 53251,
+              "ref": 53252
+            }
+          },
+          "recall_at_50": null
+        },
+        "clickhouse": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "postgis": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "raw_mmcif": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zarr_v3": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "zstd_sharded": {
+          "ok": true,
+          "row_count": 32,
+          "result_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    },
+    "Q9": {
+      "reference_engine": "parquet_naive",
+      "reference_row_count": 1529,
+      "reference_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+      "engines": {
+        "clickhouse": {
+          "ok": true,
+          "row_count": 1529,
+          "result_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "lance": {
+          "ok": true,
+          "row_count": 1529,
+          "result_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "molstore": {
+          "ok": true,
+          "row_count": 1529,
+          "result_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_expert": {
+          "ok": true,
+          "row_count": 1529,
+          "result_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "parquet_naive": {
+          "ok": true,
+          "row_count": 1529,
+          "result_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        },
+        "vortex": {
+          "ok": true,
+          "row_count": 1529,
+          "result_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+          "hash_match": true,
+          "checksum_diffs": {},
+          "recall_at_50": null
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "code": "CROSS_ENGINE_PARITY_MISMATCH",
+      "query_id": "Q4a",
+      "slice": "1pct",
+      "engine": "bcif",
+      "reference_engine": "parquet_naive",
+      "row_count": 1000,
+      "ref_row_count": 1000,
+      "result_sha256": "29432b6abf37e4d96b69746256b08d6deb97f5138d46b73bb13f080569151e22",
+      "ref_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+      "checksum_diffs": {}
+    },
+    {
+      "code": "CROSS_ENGINE_PARITY_MISMATCH",
+      "query_id": "Q5",
+      "slice": "1pct",
+      "engine": "bcif",
+      "reference_engine": "parquet_naive",
+      "row_count": 500,
+      "ref_row_count": 500,
+      "result_sha256": "39edfb69aa9a21747ce3b9ae9b68f699056b70260fc8ac68fb93f8965f537fc4",
+      "ref_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+      "checksum_diffs": {}
+    },
+    {
+      "code": "CROSS_ENGINE_PARITY_MISMATCH",
+      "query_id": "Q8",
+      "slice": "1pct",
+      "engine": "bcif",
+      "reference_engine": "parquet_naive",
+      "row_count": 32,
+      "ref_row_count": 32,
+      "result_sha256": "bbecfe3eb9ab3b61f20ee2a780ff6066f539bfc558ac9c31f475898aaad72b70",
+      "ref_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+      "checksum_diffs": {
+        "total_cropped_atoms": {
+          "engine": 53251,
+          "ref": 53252
+        }
+      }
+    }
+  ],
+  "warnings": []
+}

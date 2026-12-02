@@ -1,0 +1,19 @@
+\section{Unified Execution Bridge \& Ingestion}
+\label{sec:bridge}
+
+To serve SQL curation, 3D analytics, and multi-GPU deep learning from one store without format conversion, \sys{} integrates three interfaces around its C++20 core.
+
+\para{Zero-Copy Apache Arrow C Interface \& DuckDB Pushdown}
+\sys{} implements the official Apache Arrow C Data/Stream ABI (\texttt{ArrowSchema}, \texttt{ArrowArray}, \texttt{ArrowArrayStream}) in \texttt{arrow\_bridge.cpp} with zero external ABI dependencies.
+Catalog tables (\texttt{entries}, \texttt{chains}, \texttt{entities}, \texttt{mod\_residues}, \texttt{symmetry\_ops}) and decoded coordinate/anisotrop batches export zero-copy via \texttt{pyarrow.RecordBatchReader.from\_stream} and register in DuckDB via \texttt{register\_duckdb(con)}.
+Projection masks (\texttt{COL\_BACKBONE\_ONLY}, \texttt{COL\_ALL\_HEAVY}, \texttt{COL\_FULL\_ATOM\_SITE}) and virtual-assembly indices push down into partial-\texttt{pread} and \codec{} decoders so DuckDB skips unused tiers and cold streams---capabilities unattainable by DuckDB UDFs over flat Parquet row groups.
+
+\para{LPT-Scheduled Parallel In-Process Gemmi Ingestor}
+Naive parallel ingestion suffers the \CurationSkewStallSec{}~s head-of-line skew stalls seen in production (\S\ref{sec:characterization}): a late 533~MB cryo-EM structure leaves 127 cores idle.
+\sys{} links C++ Gemmi~0.7.5~\cite{wojdyr2022gemmi} in-process and dispatches jobs in \textbf{Longest Processing Time (LPT)} order~\cite{graham1969bounds} (descending mmCIF bytes) via a lock-free queue across $W$ threads.
+Workers write thread-local 256~MB-capped Tier-A, Tier-B, and cold \texttt{anisotrop} containers lock-free; a deterministic merge sorts \texttt{EntryDir} by \texttt{pdb\_id}, builds the $O(1)$ hash index, and flushes \texttt{catalog.mstr}.
+LPT cuts 10\% ingest wall time by \AblLptSpeedupPct{}\% vs.\ unsorted dispatch; on 100\% PDB (\CorpusAsymFiles{} entries, \CorpusAsymGB{}~GB), 128-thread ingestion finishes in \textbf{\MolStoreIngestWallSec{}~s} (\MolStoreIngestGBS{}~GB/s, \MolStoreIngestCoreHrs{} core-hrs, \MolStorePeakRSSGB{}~GB peak RSS, 0 failures; memory scales linearly with $W$, $<15$~GB on 16 cores).
+
+\para{Cluster-Stratified Zero-\texttt{.pt} PyTorch DataLoader}
+\texttt{MolStoreDataset} embeds a per-worker \texttt{mmap} handle inside standard PyTorch \texttt{DataLoader} workers, eliminating ProteinMPNN's~\cite{dauparas2022proteinmpnn} \LegacyPtFilesK{}K \texttt{.pt} files.
+Per sample, a worker performs cluster-stratified sampling, picks a biological assembly, issues one \texttt{tier01\_prefix\_len} \texttt{pread}, decodes \texttt{float32} via AVX-512 \codec{}, applies 16-wide SIMD $\se$ transforms, and zero-copy hands \texttt{torch.from\_numpy} tensors for \texttt{[L,4,3]} backbones (ML1), 512-residue interface crops via \texttt{SpatialHashGrid3D} (ML2), or $<8\ang$ ligand pockets (ML3).

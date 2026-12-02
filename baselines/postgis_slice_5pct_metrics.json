@@ -1,0 +1,21 @@
+{
+  "engine": "postgis",
+  "slice": "slice_5pct",
+  "dbname": "pdb_5pct",
+  "pg_socket": "/n1_ssd3/users/gaoxing.guo/pdb_pvldb/pgdata/sock",
+  "pg_port": 55432,
+  "entries_rows": 12656,
+  "atoms_rows": 233424766,
+  "ingest_wall_sec": 201.707,
+  "pointz_update_sec": 0.0,
+  "btree_hnsw_wall_sec": 34.399,
+  "gist_3d_vacuum_wall_sec": 1198.413,
+  "total_wall_sec": 1434.913,
+  "cpu_core_hrs": 0.4648,
+  "db_total_bytes": 66546827791,
+  "atoms_heap_bytes": 44582084608,
+  "atoms_gist_3d_index_bytes": 17277886464,
+  "atoms_all_indexes_bytes": 18901041152,
+  "entries_total_bytes": 35700736,
+  "bytes_per_atom_total": 285.09
+}

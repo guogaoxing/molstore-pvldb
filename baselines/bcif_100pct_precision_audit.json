@@ -1,0 +1,11 @@
+{
+  "audited_high_prec_entries": 17141,
+  "lossy_entries": 17141,
+  "total_coords_checked": 587715525,
+  "lossy_coords": 532022688,
+  "lossy_bfactors": 167452341,
+  "max_coord_abs_err_angstrom": 0.0005000000001018634,
+  "max_bfac_abs_err": 0.005000000000109139,
+  "worst_pdb_id": "8g4l",
+  "rmse_on_lossy_coords_angstrom": 0.00028456862045624017
+}

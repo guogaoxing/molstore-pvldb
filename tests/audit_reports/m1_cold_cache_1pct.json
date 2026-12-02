@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "results_dir": "c:\\Users\\guo\\Desktop\\Geminicoding\\molstore_pvldb\\results\\parity_1pct_m1",
+  "n_records_audited": 198,
+  "cold_records_audited": 198,
+  "cold_records_verified": 198,
+  "placeholder_hits": 0,
+  "n_failures": 0,
+  "n_warnings": 0,
+  "baseline_tuning_audit": {
+    "slice_1pct/raw_mmcif": {
+      "disk_gb": 0.0,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/parquet_naive": {
+      "disk_gb": 12.309,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/parquet_expert": {
+      "disk_gb": 2.755,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/zstd_sharded": {
+      "disk_gb": 10.333,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/bcif": {
+      "disk_gb": 3.069,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/vortex": {
+      "disk_gb": 8.564,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/lance": {
+      "disk_gb": 4.86,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/clickhouse": {
+      "disk_gb": 9.627,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/zarr_v3": {
+      "disk_gb": 1.851,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/webdataset": {
+      "disk_gb": 0.217,
+      "missing_tuning_flags": []
+    },
+    "slice_1pct/postgis": {
+      "disk_gb": 23.484,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/raw_mmcif": {
+      "disk_gb": 0.0,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/parquet_naive": {
+      "disk_gb": 36.149,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/parquet_expert": {
+      "disk_gb": 12.888,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/zstd_sharded": {
+      "disk_gb": 33.298,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/bcif": {
+      "disk_gb": 10.495,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/vortex": {
+      "disk_gb": 27.807,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/lance": {
+      "disk_gb": 24.689,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/clickhouse": {
+      "disk_gb": 29.95,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/zarr_v3": {
+      "disk_gb": 9.048,
+      "missing_tuning_flags": []
+    },
+    "slice_10pct/webdataset": {
+      "disk_gb": 1.311,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/raw_mmcif": {
+      "disk_gb": 0.0,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/parquet_naive": {
+      "disk_gb": 207.778,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/parquet_expert": {
+      "disk_gb": 101.477,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/zstd_sharded": {
+      "disk_gb": 210.441,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/bcif": {
+      "disk_gb": 31.029,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/vortex": {
+      "disk_gb": 173.244,
+      "missing_tuning_flags": []
+    },
+    "slice_100pct/clickhouse": {
+      "disk_gb": 228.362,
+      "missing_tuning_flags": []
+    },
+    "_total_ssd3_baselines_gib": 1131.59
+  },
+  "failures": [],
+  "warnings": []
+}

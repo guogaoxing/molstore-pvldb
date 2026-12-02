@@ -1,0 +1,211 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q1",
+      "ref_row_count": 43,
+      "ref_sha256": "47e34ba8542d8127085725d8ce9f33aaa538539bf6d9e5d4fc4b5271d6f4d2be",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q10",
+      "ref_row_count": 222,
+      "ref_sha256": "21301446672c21b19af9125ebfebe5dd918bb212a2383b1a6492573f5d0ceb60",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q11",
+      "ref_row_count": 50,
+      "ref_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+      "reference_engine": "clickhouse",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q2",
+      "ref_row_count": 8,
+      "ref_sha256": "2776f9c0d212807d715a52029176f64ec4e607a830f1a37d7eafe990d97799a7",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q3",
+      "ref_row_count": 32020,
+      "ref_sha256": "f90435c7ed0388e4cf8867186aacbe8734653ad3e230289f5642137a6347e571",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex",
+        "zarr_v3"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4a",
+      "ref_row_count": 1000,
+      "ref_sha256": "3cdfe7dacba4fa53bff9044f40c36d9515c39c0d2f460cbbdf2070869b682a94",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex",
+        "zarr_v3"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4b",
+      "ref_row_count": 976,
+      "ref_sha256": "54cc18245032a7fe05122b4001ed4505a3b52ec65b6022113c65dbfa83cba791",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex",
+        "zarr_v3"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q5",
+      "ref_row_count": 500,
+      "ref_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q6",
+      "ref_row_count": 19942,
+      "ref_sha256": "7126c5000d0b1644430202d6d5f4d4fef17c87041eebf17bcde503a71c5a96a0",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q7",
+      "ref_row_count": 1470,
+      "ref_sha256": "f8c23acce030aaff6413ddec35465255b854d40917bebde6fdace32cd46808d7",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex",
+        "zarr_v3"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q8",
+      "ref_row_count": 32,
+      "ref_sha256": "cd23c5f0f9f545c034a0f40e925fa8514afa8b2a80294456b8fbc654667577da",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "lance",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q9",
+      "ref_row_count": 1529,
+      "ref_sha256": "615d7770e0dffe85b73ecdaa961763c93ee344686ff190baa9aa850c3b47b432",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    }
+  ],
+  "reference_engine": "parquet_naive"
+}

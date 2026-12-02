@@ -1,0 +1,19 @@
+{
+  "description": "Canonical wwPDB crystallization buffer, solvent, cryoprotectant, detergent, and common inorganic ion CCD exclusion list for PDBBench Q2 (modality classification) and Q6 (drug-like non-buffer HETATM ligand pocket extraction).",
+  "version": "1.0",
+  "count": 120,
+  "buffer_ccds": [
+    "HOH", "DOD", "WAT", "SO4", "PO4", "SUL", "PI", "POP", "PYR", "NO3",
+    "CO3", "HCO", "BCT", "BO3", "CLO", "PER", "SCN", "AZI", "CN", "CYN",
+    "GOL", "EDO", "PEG", "PGE", "1PE", "2PE", "P6G", "PG4", "PG0", "1PG",
+    "P33", "P4G", "PE4", "PE5", "PE8", "PEU", "7PE", "MPD", "MRD", "DMS",
+    "DMSO", "EOH", "MOH", "IPA", "FMT", "ACT", "ACY", "ACE", "NH2", "NH4",
+    "CIT", "FLC", "TAR", "TLA", "MLA", "SIN", "SUC", "GLC", "BGC", "GAL",
+    "MAN", "FUC", "NAG", "NDG", "TRS", "EPE", "MES", "MOPS", "MPO", "BES",
+    "BIS", "BTB", "CAC", "CAPS", "CHES", "HEPES", "IMD", "TAPS", "TES", "TRIS",
+    "URE", "GAI", "GDM", "NA", "K", "LI", "RB", "CS", "MG", "CA",
+    "SR", "BA", "ZN", "FE", "FE2", "MN", "MN3", "CU", "CU1", "NI",
+    "CO", "3CO", "CD", "HG", "PB", "PT", "AU", "AG", "AL", "GA",
+    "CL", "BR", "IOD", "F", "BOG", "LMT", "LDA", "SDS", "C8E", "OLC"
+  ]
+}

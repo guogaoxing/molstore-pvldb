@@ -1,0 +1,20 @@
+% AUTO-GENERATED — DO NOT EDIT BY HAND
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+\textbf{System / Format} & \textbf{Scope} & \textbf{GB} & \textbf{B/At.} & \textbf{Ratio} & \textbf{E2E (s)} & \textbf{Lossless} \\
+\midrule
+Raw mmCIF (Gemmi) & Asym+Asm & 924.54 & 309.9 & 1.00$\times$ & 0.0 & Yes \\
+Zstd-Sharded mmCIF & Asym+Asm & 210.44 & 70.5 & 4.39$\times$ & 92.0 & Yes \\
+BinaryCIF (RCSB gz-6) & Asym only & 31.03 & 10.4 & 12.02$\times^\dagger$ & 386.8 & \textcolor{red!70!black}{\textbf{No (17.1K)}} \\
+Parquet-Naive (Zstd) & Asym+Asm & 207.78 & 69.6 & 4.45$\times$ & 216.5 & Yes \\
+Parquet-Expert (Morton) & Asym+Virt. & 101.48 & 34.0 & 9.11$\times$ & 352.9 & Yes \\
+Vortex (LF AI 0.95) & Asym+Asm & 173.24 & 58.1 & 5.34$\times$ & 444.9 & Yes \\
+ClickHouse (MergeTree) & Asym+Asm & 228.36 & 76.5 & 4.05$\times$ & 340.4 & Yes \\
+Lance v2 (BTREE+IVF) & Asym+Idx & 204.10 & 68.4 & 4.53$\times$ & 5,301.6 & Yes \\
+Zarr v3 (Sharded CSR) & Asym+Aniso & 72.33 & 24.2 & 12.78$\times$ & 945.5 & Yes \\
+PostGIS 3D GiST$^{\ddagger}$ & Asym (1--10\%) & $\approx$856 & 286.8 & 1.08$\times$ & 2,071$^*$ & Yes \\
+\midrule
+\textbf{MolStore (Ours)} & Asym+Virt. & \textbf{48.25} & \textbf{16.2} & \textbf{19.16$\times$} & \textbf{186.6} & \textbf{0-ULP} \\
+\bottomrule
+\end{tabular}

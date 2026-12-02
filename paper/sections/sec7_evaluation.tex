@@ -1,0 +1,141 @@
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+We evaluate \sys{} across the full 100\% PDB corpus (\AuditUniqueConfigs{} unique 5-trial configurations, \AuditTotalTrials{} measured trials, 100\% of cold NVMe/ML/NFSv4.2 runs programmatically verified, 0 failures, 0 placeholders) along six axes: storage/ingest/fidelity (\S\ref{sec:eval_storage}), codec Pareto (\S\ref{sec:eval_codec}), cold/warm queries Q1--Q11 (\S\ref{sec:eval_queries}), 5-step waterfall ablation (\S\ref{sec:eval_ablation}), scaling/skew/NFSv4.2 (\S\ref{sec:eval_scaling}), and RTX~6000D AI training (\S\ref{sec:eval_ml}).
+
+\subsection{Full-100\% Storage, Ingestion \& Fidelity (RQ1)}
+\label{sec:eval_storage}
+
+Table~\ref{tab:storage_ingest} and Figure~\ref{fig:storage_ingest} present full-100\% footprints and fair E2E build times from raw mmCIF.
+\sys{} stores the canonical 8-table schema (\CorpusAsymAtomsB{}B asym \texttt{\_atom\_site} atoms, \CorpusAnisoRowsM{}M cold anisotrop rows, and \CorpusAsmAtomsB{}B virtualized assembly atoms; non-query archival remarks/headers reside outside the relational schema) in \textbf{\MolStoreTotalGB{}~GB} (\MolStoreBytesPerAtom{}~B/asym atom)---\textbf{\MolStoreVsPqExpertSizeX{}$\times$ smaller than Morton Parquet-Expert} (\ParquetExpertGB{}~GB, \ParquetExpertBpa{}~B/atom), \MolStoreRatioAsym{}$\times$ than raw asym mmCIFs (\CorpusAsymGB{}~GB), and \textbf{\MolStoreRatioTotal{}$\times$} vs.\ the \CorpusTotalGB{}~GB corpus: \MolStoreCatalogGB{}~GB \texttt{catalog.mstr}, \MolStoreTierAGB{}~GB Tier-A (\MolStoreTierAEntries{} frames), \MolStoreTierBGB{}~GB Tier-B (\MolStoreTierBEntries{} mega-complexes), and \MolStoreAnisoGB{}~GB isolated \texttt{anisotrop}.
+
+\begin{table}[t]
+  \centering
+  \caption{Full-100\% PDB Footprint, Fair E2E Build Time (incl.\ mmCIF$\to$Parquet ETL), and Fidelity (\CorpusAsymFiles{} Entries). $^{\dagger}$BinaryCIF vs.\ \CorpusAsymGB{}~GB asym only (omits assemblies, corrupts \CorpusHighPrecEntries{} entries). $^{\ddagger}$PostGIS projected from 10\% (\PostgisTenPctGB{}~GB, \PostgisTenPctWallSec{}~s$^*$ incl.\ \PostgisTenPctGistSec{}~s 3D GiST).}
+  \label{tab:storage_ingest}
+  \scriptsize
+  \input{generated_tables/tab_storage_ingest}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_storage_ingest.pdf}
+  \Description{Full-100 percent PDB storage footprint and fair end-to-end ingest wall time.}
+  \caption{Full-100\% PDB storage footprint (a) and fair E2E build time from raw mmCIF (b, log scale separating mmCIF$\to$Parquet ETL from engine build/index). \sys{} achieves both the smallest 100\% lossless footprint (\MolStoreTotalGB{}~GB) and fastest structured ingest (\MolStoreIngestWallSec{}~s), outrunning ClickHouse (\ClickHouseEtoESec{}~s), Parquet-E (\PqExpertEtoESec{}~s), Vortex (\VortexEtoESec{}~s), Zarr~v3 (\ZarrEtoESec{}~s), lossy BinaryCIF (\BcifBuildWallSec{}~s), and Lance~v2 (\LanceEtoESec{}~s; \LanceBtreeSec{}~s BTREE).}
+  \label{fig:storage_ingest}
+\end{figure*}
+
+Among lossless full-corpus stores, \sys{} is \textbf{\MolStoreVsPqNaiveSizeX{}$\times$ smaller than Parquet-Naive} (\ParquetNaiveGB{}~GB), \textbf{\MolStoreVsPqExpertSizeX{}$\times$ smaller than Morton Parquet-Expert} (\ParquetExpertGB{}~GB), \textbf{\MolStoreVsVortexSizeX{}$\times$ smaller than Vortex} (\VortexGB{}~GB), \textbf{\MolStoreVsLanceSizeX{}$\times$ smaller than Lance~v2} (\LanceGB{}~GB), \textbf{\MolStoreVsClickHouseSizeX{}$\times$ smaller than ClickHouse} (\ClickHouseGB{}~GB), and \textbf{\MolStoreVsZarrSizeX{}$\times$ smaller than sharded Zarr~v3} (\ZarrGB{}~GB).
+Two design choices drive this gap: (1)~virtual assemblies eliminate the \CorpusAsmSharePct{}\% assembly tax ($>100$~GB saved immediately vs.\ materialized stores), and (2)~relative to Parquet-Expert (which also virtualizes assemblies), \codec{} plus local dictionaries cut per-atom storage from \ParquetExpertBpa{} to \MolStoreBytesPerAtom{}~B/atom (\AblNoStarDeltaOverheadPct{}\% verified savings in our \texttt{no\_stardelta} physical build).
+Fair E2E build timing (Figure~\ref{fig:storage_ingest}b) exposes a stark indexing bottleneck in general-purpose AI lakehouses: Lance~v2 requires \textbf{\LanceEtoESec{}~s (\LanceVsMolStoreBuildX{}$\times$ slower than \sys{})}, spending \textbf{\LanceBtreeSec{}~s (\LanceBtreeMin{}~min)} spill-sorting a 2.98B-row \texttt{pdb\_id} BTREE scalar index, while Zarr~v3 takes \ZarrEtoESec{}~s, Vortex \VortexEtoESec{}~s, Parquet-E \PqExpertEtoESec{}~s, and ClickHouse \ClickHouseEtoESec{}~s.
+In contrast, \sys{}'s single-pass in-process Gemmi + LPT ingestor finishes in \textbf{\MolStoreIngestWallSec{}~s} (only raw byte-level Zstd-Sharded is faster at \ZstdShardedWallSec{}~s without parsing coordinates).
+Official BinaryCIF takes \BcifAsymGB{}~GB on asym alone (no assemblies/indexes, \BcifBuildWallSec{}~s, \BcifVsMolStoreBuildX{}$\times$ slower) and corrupts 5--6 dec precision.
+We also tested lossless file archiver ProteStAr~v1.1.0~\cite{deorowicz2024protestar} on \ProstProbeN{} stratified 1\% raw wwPDB mmCIFs: built for predicted protein archives, it round-trips \ProstCommonN{}/\ProstProbeN{} (\ProstAcceptPct{}\%) entries cleanly (failing on non-STAR archival loops/syntax); on that \ProstCommonN{}-entry common subset, ProteStAr's sequential entropy coder is \ProstFullSmallerX{}$\times$ (\ProstFullMB{}~MB full) to \ProstMinSmallerX{}$\times$ (\ProstMinMB{}~MB \texttt{-{}-minimal}) smaller than \sys{} (\ProstMolStoreMB{}~MB), whereas \sys{} is \textbf{\ProstMinVsMsFullSpeedupX{}--\ProstVsMsFullSpeedupX{}$\times$ faster} on 100-entry cold random full reads (\ProstMolStoreColdFullMs{}\,ms vs.\ \ProstMinColdMs{}--\ProstFullColdMs{}\,ms extract-only to \texttt{/dev/shm}) and \textbf{\ProstMinVsMsBbSpeedupX{}--\ProstVsMsBbSpeedupX{}$\times$ faster} on backbone reads (\ProstMolStoreColdBbMs{}\,ms) before ASCII parsing, while adding SQL, 3D pruning, and virtual assemblies.
+PostGIS 3D GiST grows from \PostgisOnePctGB{}~GB (\PostgisOnePctWallSec{}~s) at 1\% to \PostgisFivePctGB{}~GB (\PostgisFivePctWallSec{}~s) at 5\% and \PostgisTenPctGB{}~GB (\PostgisTenPctBpa{}~B/atom, \PostgisTenPctWallSec{}~s incl.\ \PostgisTenPctGistSec{}~s GiST) at 10\%, projecting to $\approx$\PostgisTenPctProjFullTB{}~TB at 100\%.
+
+\para{Independent Fidelity, Per-Atom Multiset \& Clean-Slate Audits}
+Independent verifiers confirmed four invariants:
+(1)~\emph{0-ULP Round-Trip}: \textbf{\AuditLosslessEntries{}/\AuditLosslessEntries{} PASS} (\AuditLosslessAtomsM{}M atoms, 100\% of \CorpusHighPrecEntries{} 5--6 dec entries, Top-20, 10K deciles), \texttt{0-ULP} on all structured \texttt{\_atom\_site}/\texttt{anisotrop} floats, strings, and row order;
+(2)~\emph{Virtual Assembly \& Per-Atom Multiset $\se$ Pushdown}: \textbf{\AuditAsmEntries{}/\AuditAsmEntries{} PASS} (\texttt{p50} $0.0\ang$, \texttt{p99} \AuditAsmPnnErr{}$\ang$, max \AuditAsmGlobalMaxErr{}$\ang = \sqrt{3}\cdot 5\times 10^{-4}\ang$ wwPDB bound, 0\% patches across \AuditAsmSpecsTotal{} specs); across \textbf{\AuditAsmSphereQueries{} sphere queries} (\AuditAsmStdQueries{} standard 6/10/25$\ang$ + \AuditAsmBoundaryQueries{} $\pm 10^{-4}\ang$ symmetry-mate boundary probes spanning \AuditAsmBoundaryAtomsOneETwo{} atoms within $10^{-2}\ang$ and \AuditAsmBoundaryAtomsOneEThree{} within $10^{-3}\ang$), \sys{} achieves \textbf{exact per-atom \texttt{(inst,copy,row)} multiset equality} vs.\ brute-force scan (\textbf{0~FN/FP/dup}, max diff $6.5\times 10^{-13}\ang$) and \textbf{0} 1-to-1 bijective raw-mmCIF failures;
+(3)~\emph{Cold Isolation}: \texttt{mincore(2)} verified \textbf{0/\AuditAnisoPagesTotal{}} \texttt{anisotrop} pages touched across \AuditAnisoFiles{} files;
+(4)~\emph{Clean-Slate 1\% Repro}: \texttt{reproduce.sh -{}-scale 1pct} in an empty workspace finishes in \CleanReproTotalSec{}\,s (\CleanReproLosslessN{}/\CleanReproLosslessN{} 0-ULP, \CleanReproAsmQueries{} multiset queries 0~FN/FP/dup).
+
+\subsection{Codec Microbenchmark Pareto Frontier (RQ2)}
+\label{sec:eval_codec}
+
+Table~\ref{tab:codec} and Figure~\ref{fig:codec_pareto} benchmark standalone single-core C++20 coordinate codecs on \CodecBenchEntries{} real PDB entries (\CodecBenchAtomsM{}M atoms, \CodecBenchRawMB{}~MB raw \texttt{float64}) on AMD EPYC 9575F (AVX-512).
+Zstd-L3 on raw \texttt{float64} reaches only \CodecZstdRatio{}$\times$ (\CodecZstdBpa{}~B/atom) at \CodecZstdDecGBS{}~GB/s due to IEEE-754 mantissa entropy.
+BinaryCIF ($\times 10^3$+Zstd) reaches \CodecBcifRatio{}$\times$ (\CodecBcifBpa{}~B/atom) but decodes at just \CodecBcifDecGBS{}~GB/s while injecting \textbf{\CodecBcifUlpErrorsM{}M ULP errors} (max $5.0\times 10^{-4}\ang$).
+ALP~\cite{afroozeh2024alp} decodes at \CodecAlpDecGBS{}~GB/s losslessly, yet absolute entry-wide coordinates waste bits (\CodecAlpRatio{}$\times$, \CodecAlpBpa{}~B/atom).
+\codec{} (AVX-512) advances the 0-ULP Pareto frontier: \textbf{\CodecStarRatio{}$\times$ (\CodecStarBpa{}~B/atom)}---\textbf{\CodecStarVsAlpSizeSavePct{}\% tighter than ALP}---at \textbf{\CodecStarDecDoubleGBS{}~GB/s} (\texttt{f64}) and \textbf{\CodecStarDecSingleGBS{}~GB/s} (\texttt{f32}, \textbf{\CodecStarVsZstdDecX{}$\times$ faster than Zstd} and \textbf{\CodecStarVsBcifDecX{}$\times$ faster than BinaryCIF}), outrunning PCIe Gen4 NVMe bandwidth on a single core with \textbf{0 ULP errors}.
+
+\begin{table}[t]
+  \centering
+  \caption{Single-Core Coordinate Codec Microbenchmark (\CodecBenchEntries{} Real PDB Entries, \CodecBenchAtomsM{}M Atoms, AVX-512 EPYC 9575F).}
+  \label{tab:codec}
+  \scriptsize
+  \input{generated_tables/tab_codec_microbench}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig4_codec_pareto.pdf}
+  \Description{Coordinate codec compression ratio versus single-core decode throughput Pareto frontier.}
+  \caption{Coordinate codec Pareto frontier (compression ratio vs.\ single-core decode GB/s). \codec{} dominates Zstd and BinaryCIF while delivering 0-ULP fidelity and \CodecStarVsAlpSizeSavePct{}\% tighter compression than ALP.}
+  \label{fig:codec_pareto}
+\end{figure}
+
+\subsection{Full-100\% Cold \& Warm Query Latency (RQ3)}
+\label{sec:eval_queries}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_query_latency.pdf}
+  \Description{Full-100 percent PDB cold-cache query latency and physical NVMe read amplification across Q1 through Q11.}
+  \caption{Full-100\% PDB verified cold-cache query latency (top, log ms; speedup badges vs.\ Parquet-E) and physical NVMe read amplification (bottom, log $\times$) across Q1--Q11 (64 threads, 5 trials, 100\% verified cross-engine parity and \texttt{fadvise}+\texttt{/proc/self/io} physical disk accounting).}
+  \label{fig:query_latency}
+\end{figure*}
+
+Figure~\ref{fig:query_latency} reports full-100\% verified cold-cache median latency and physical NVMe read amplification across Q1--Q11 (64 threads, 5 trials).
+Excluding the Python-hashing-bound Q5 verification driver (diagnosed below), \sys{} outperforms expert-tuned Morton Parquet-Expert by \textbf{\HeadlineSpeedupColdMin{}--\HeadlineSpeedupColdMax{}} across all analytical, retrieval, 3D spatial, symmetry, and hybrid workloads, driven by four concrete micro-architectural causes:
+
+\begin{itemize}
+  \item \textbf{Metadata OLAP (Q1--Q3):} Raw mmCIF parses 253K files (\QOneRawGB{}~GB) on Q1 in \QOneRawCold{} vs.\ \sys{}'s \textbf{\QOneMsCold{} cold / \QOneMsWarm{} warm (\HeadlineSpeedupQOneRaw{})}. On Q2 (8-modality classification), Parquet-E (\QTwoPqECold{}), ClickHouse (\QTwoChCold{}), and Lance (\HeadlineSpeedupQTwoLance{} slower) join 2.98B atoms to filter 120 buffers, whereas \sys{} resolves \texttt{HetAtmSummary} in \texttt{mmap} RAM in \textbf{\QTwoMsCold{} / \QTwoMsWarm{}} (\HeadlineSpeedupQTwoCh{} vs.\ ClickHouse, \HeadlineSpeedupQTwoPqE{} vs.\ Parquet-E). Q3 finishes in \QThreeMsCold{} vs.\ ClickHouse's \QThreeChCold{}.
+  \item \textbf{Point, Backbone \& 0-ULP Retrieval (Q4a, Q4b, Q5):} On Q4a, Tier-A micro-frames read \QFourAMsMB{}~MB in \textbf{\QFourAMsCold{} / \QFourAMsWarm{}} (\HeadlineSpeedupQFourA{} vs.\ Parquet-E \QFourAPqECold{}, \HeadlineSpeedupQFourARaw{} vs.\ raw mmCIF, \HeadlineSpeedupQFourAVortex{} vs.\ Vortex reading \QFourAVortexGB{}~GB, \HeadlineSpeedupQFourAZarr{} vs.\ Zarr~v3). On Q4b (1,000 backbones), \texttt{tier01\_prefix\_len} partial \texttt{pread} reads \textbf{\QFourBMsMB{}~MB} in \textbf{\QFourBMsCold{} / \QFourBMsWarm{}}---\textbf{\HeadlineSpeedupQFourB{} (\QFourBIoRedPqE{} less I/O)} vs.\ Parquet-E (\QFourBPqECold{}, \QFourBPqEGB{}~GB) and \HeadlineSpeedupQFourBPqN{} (\QFourBIoRedPqN{} less I/O) vs.\ Parquet-N (\QFourBPqNCold{}, \QFourBPqNGB{}~GB); Parquet-E \emph{regresses} behind Parquet-N because Morton sorting into 65K \texttt{BYTE\_STREAM\_SPLIT} row groups scrambles backbone locality and defeats DuckDB's \texttt{SEMI JOIN + WHERE} pruning. On Q5 (0-ULP + cold \texttt{anisotrop}), \sys{} reads only \textbf{\QFiveMsMB{}~MB} (\QFiveIoRedPqE{} vs.\ Parquet-E \QFivePqEGB{}~GB, \QFiveIoRedVortex{} vs.\ Vortex) and finishes native I/O + \texttt{f64} decode in \textbf{\QFiveMsStorageMs{}~ms}, while total wall time (\QFiveMsCold{}, matching Parquet-E \QFivePqECold{}) is bounded by \QFiveMsPyHashSec{}~s of single-threaded Python SHA-256 verification; BinaryCIF runs faster (\QFiveBcifCold{}) \emph{only} by dropping 5--6 dec precision and failing SHA-256 parity.
+  \item \textbf{3D Spatial Joins \& Lossy-Codec Proof (Q6--Q8):} AVX-512 \texttt{SpatialHashGrid3D} achieves \QSixMsCold{} on Q6 (\HeadlineSpeedupQSixCh{} vs.\ ClickHouse, \HeadlineSpeedupQSixPqE{} vs.\ Parquet-E, \HeadlineSpeedupQSixLance{} vs.\ Lance) and \QSevenMsCold{} on Q7 (\HeadlineSpeedupQSevenVortex{} vs.\ Vortex, \HeadlineSpeedupQSevenPqE{} vs.\ Parquet-E). On Q8 ($25\ang$ mega-complex crops), Tier-B 3D Morton pruning reads just \textbf{\QEightMsMB{}~MB} in \textbf{\QEightMsCold{} / \QEightMsWarm{}}---\HeadlineSpeedupQEightZarr{} vs.\ Zarr~v3 (\QEightZarrCold{}), \HeadlineSpeedupQEightCh{} vs.\ ClickHouse (\QEightChCold{}), \textbf{\HeadlineSpeedupQEight{} (\QEightIoRedPqE{} less I/O)} vs.\ Parquet-E (\QEightPqECold{}, \QEightPqEGB{}~GB), and \HeadlineSpeedupQEightLance{} vs.\ Lance (\QEightLanceCold{}). Crucially, official BinaryCIF (\QEightBcifCold{}) \textbf{silently drops \BcifQEightDropped{} real boundary atoms (\BcifQEightAtoms{} vs.\ \ExactQEightAtoms{} exact)} in Q8 due to FixedPoint$\times 1000$ rounding---direct empirical proof that lossy bio-codecs break 3D spatial query correctness.
+  \item \textbf{Virtual Symmetry \& Hybrid (Q9--Q11):} Coarse Tier-0 \texttt{CA} + orbit dedup completes Q9 in \textbf{\QNineMsCold{} / \QNineMsWarm{}} (\HeadlineSpeedupQNine{} cold / \HeadlineSpeedupQNineWarmPqE{} warm vs.\ Parquet-E \QNinePqECold{}, \HeadlineSpeedupQNineCh{} vs.\ ClickHouse \QNineChCold{}). Theorem~\ref{thm:se3_pushdown} finishes Q10 in \textbf{\QTenMsCold{} / \QTenMsWarm{}} (\QTenMsGB{}~GB)---\textbf{\HeadlineSpeedupQTenCh{}} vs.\ ClickHouse (\QTenChCold{}), \textbf{\HeadlineSpeedupQTen{}} vs.\ Parquet-E (\QTenPqECold{}), \QTenIoRedPqN{} less I/O vs.\ Parquet-N (\QTenPqNGB{}~GB), and \HeadlineSpeedupQTenLance{} vs.\ Lance. On Q11 (SQL + 256-d ANN + 3D crop, Recall@50$=1.000$), \sys{} (\QElevenMsCold{}) beats even Lance's native IVF-PQ (\QElevenLanceCold{}, \HeadlineSpeedupQElevenLance{}), Parquet-E (\HeadlineSpeedupQElevenPqE{}), and Vortex (\HeadlineSpeedupQElevenVortex{}) via catalog pre-filtering + late materialization.
+\end{itemize}
+
+\subsection{Incremental Waterfall Ablation \& Phase Breakdown (RQ4)}
+\label{sec:eval_ablation}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_waterfall_breakdown.pdf}
+  \Description{Five-step incremental waterfall ablation and normalized per-phase execution breakdown inside MolStore.}
+  \caption{(a)~5-step incremental waterfall ablation from \texttt{Parquet-Naive} (\texttt{S0}) to full \sys{} (\texttt{S4}) at 100\% PDB (with \texttt{Q9$^*$} measured across true physical 10\% intermediate databases). (b)~Normalized hardware-instrumented active thread-time phase breakdown inside full \sys{} at 100\% cold scale.}
+  \label{fig:waterfall}
+\end{figure*}
+
+Figure~\ref{fig:waterfall}(a) decomposes \sys{}'s gains across five incremental build steps from \texttt{Parquet-Naive} (\texttt{S0}) $\to$ \texttt{+VirtualSym} (\texttt{S1}) $\to$ \texttt{+\codec{} \& Tiering} (\texttt{S2}) $\to$ \texttt{+Two-Tier Skew} (\texttt{S3}) $\to$ \texttt{+3D Morton, $T_k^{-1}$ \& Orbit Pruning} (\texttt{S4}):
+(1)~virtual symmetry (\texttt{S1}) immediately accelerates assembly-heavy \texttt{Q9$^*$} by \textbf{\WfQNineTenPctVirtSymX{}} and Q10 by \WfQTenVirtSymX{} by eliminating materialized assembly scans;
+(2)~\codec{} plus atom-role tiering (\texttt{S2}) delivers the dominant jump on Q4a/Q4b, Q6, and Q10 (\textbf{\WfQTenStarDeltaX{}} on Q10) by reading compact Tier-0/Tier-2 streams at AVX-512 speed without sidechain/solvent pollution;
+(3)~the two-tier skew layout (\texttt{S3}) trims Q4a random-access latency by \WfQFourATenPctTwoTierPct{}\% on true physical 10\% databases by replacing coarse row groups with 4\,KB micro-frames; and
+(4)~Tier-B 3D Morton AABB tiles and exact $T_k^{-1}$ pushdown (\texttt{S4}) deliver an isolated \textbf{\WfQEightMortonX{}} jump on Q8 (\textbf{\WfQEightTotalX{}} cumulative), \textbf{\WfQNineTenPctTotalX{}} cumulative on \texttt{Q9$^*$}, and \textbf{\WfQTenTotalX{}} cumulative on Q10.
+Figure~\ref{fig:waterfall}(b) confirms that full \sys{} eliminates parser and serialization walls cleanly: point/backbone fetches (Q4a, Q4b) are \PhaseQFourAIoPct{}--\PhaseQFourBIoPct{}\% NVMe I/O-bound, typed NCI joins (Q7) are \PhaseQSevenFilterPct{}\% vectorized spatial-filter compute, Q8 balances I/O (\PhaseQEightIoPct{}\%), AVX-512 decode (\PhaseQEightDecPct{}\%), and spatial filtering (\PhaseQEightFilterPct{}\%), and Q9 spends $<1\%$ of active cycles in $\se$ coordinate transforms thanks to coarse-to-fine orbit pruning.
+
+\subsection{Scaling, Heavy-Tail Skew \& NVMe vs.\ NFS (RQ5)}
+\label{sec:eval_scaling}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_scaling_skew.pdf}
+  \Description{Four-panel scaling, NUMA thread scaling, heavy-tail size-decile skew, and local NVMe versus 50 Gbps NFSv4.2 ablation.}
+  \caption{Robustness ablations: (a)~1\%$\to$100\% corpus scaling on Q8 (incl.\ PostGIS 3D 1--10\%); (b)~dual-NUMA thread scaling ($1\to 128$ cores) on Q6/Q9; (c)~size-decile (\texttt{d0..d9} + Top-20) skew sensitivity on Q4b; (d)~Local NVMe (\texttt{zp-nc01}) vs.\ 50~Gbps NFSv4.2 (\texttt{zp-nc02}).}
+  \label{fig:scaling_skew}
+\end{figure*}
+
+Figure~\ref{fig:scaling_skew} evaluates four orthogonal scalability axes:
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_ml_training.pdf}
+  \Description{End-to-end structural-AI GPU dataloading throughput, RTX 6000D GPU utilization, and NVMe versus 50 Gbps NFS ML1 comparison.}
+  \caption{Shuffled structural-AI training (4,096 complexes, idle RTX~6000D): (a)~cold throughput (log cplx/s), (b)~GPU utilization (\%), (c)~ML1 CPU NVMe vs.\ 50~Gbps NFSv4.2.}
+  \label{fig:ml_training}
+\end{figure*}
+\begin{itemize}
+  \item \textbf{Corpus Scaling + PostGIS 3D (Figure~\ref{fig:scaling_skew}a):} On Q8 (fixed 82 mega-complex crops for slices $\ge 5\%$), \sys{} sustains \textbf{flat $O(1)$ latency} (\ScaleQEightMsOnePct{} at 1\% $\to$ \ScaleQEightMsFull{} at 100\%) via per-entry 3D Morton AABB pruning. Vortex and Parquet-E grow \ScaleQEightVortexGrowthX{}--\ScaleQEightPqEGrowthX{}, while PostGIS 3D GiST explodes from \ScaleQEightPgOnePct{} (1\%) to \ScaleQEightPgFivePct{} (5\%) and \textbf{\ScaleQEightPgTenPct{} at 10\% (\ScaleQEightPgVsMsTenPctX{} slower than \sys{})} due to random misses across its \PostgisTenPctGistGB{}~GB 3D GiST index.
+  \item \textbf{Dual-NUMA Thread Scaling (Figure~\ref{fig:scaling_skew}b):} Lock-free \texttt{pread} + AVX-512 scales \sys{} \textbf{\ThreadQSixMsScaleX{}} (Q6) and \textbf{\ThreadQNineMsScaleX{}} (Q9) across $1\to 128$ cores without dual-socket regression, whereas ClickHouse Q9 degrades past 64T (\ThreadQNineChSixtyFour{} $\to$ \ThreadQNineChOneTwoEight{}).
+  \item \textbf{Heavy-Tail Skew (Figure~\ref{fig:scaling_skew}c):} Across \CorpusSkewRatio{}$\times$ skew on Q4b, \sys{} stays \textbf{flat at \SkewQFourBMsZero{}--\SkewQFourBMsEight{}} across 90\% of PDB (\texttt{d0..d8}, \textbf{\SkewQFourBZeroSpeedupPqE{}} vs.\ Parquet-E \SkewQFourBPqEZero{}, \SkewQFourBZeroSpeedupVortex{} vs.\ Vortex \SkewQFourBVortexZero{} at \texttt{d0}) and finishes Top-20 mega-complexes in \SkewQFourBMsMega{} (vs.\ Lance \SkewQFourBLanceMega{}).
+  \item \textbf{Local NVMe vs.\ 50~Gbps NFSv4.2 (Figure~\ref{fig:scaling_skew}d):} Over NFSv4.2, raw mmCIF issues \NfsQOneRawRpcsM{}M RPCs on Q1 (\NfsQOneRawCold{}) vs.\ \sys{}'s \NfsQOneMsRpcs{} RPCs (\textbf{\NfsQOneMsCold{}, \NfsQOneRawSpeedup{}}). On Q4b, \texttt{tier01\_prefix\_len} widens \sys{}'s lead to \textbf{\NfsQFourBPqESpeedup{}} vs.\ Parquet-E (\NfsQFourBMsCold{}/\NfsQFourBMsRpcs{} RPCs vs.\ \NfsQFourBPqECold{}/\NfsQFourBPqERpcsK{}K RPCs) and \NfsQFourBPqNSpeedup{} vs.\ Parquet-N, while holding \NfsQNinePqESpeedup{} on Q9 (\NfsQNineMsCold{} vs.\ \NfsQNinePqECold{}).
+\end{itemize}
+
+\subsection{End-to-End Structural-AI Training (RQ6)}
+\label{sec:eval_ml}
+
+Figure~\ref{fig:ml_training} evaluates shuffled epochs (4,096 complexes, 5 cold+warm trials, idle RTX~6000D) on ML1 (ProteinMPNN \texttt{[L,4,3]}), ML2 (512-res interface crop), and ML3 (all-atom $<8\ang$ pocket):
+\begin{itemize}
+  \item \textbf{ML1:} \sys{} hits \textbf{\HeadlineMLOneComplexesSec{} cplx/s cold / \MLOneMsWarm{} warm} (\HeadlineGpuUtilPct{}\%/\MLOneGpuWarmPct{}\% GPU util), beating legacy \texttt{.pt} (\MLOnePtCold{}, \textbf{\HeadlineMLOneSpeedup{}}), Lance~v2 (\MLOneLanceCold{}, \textbf{\MLOneVsLanceX{}}), Parquet-E (\MLOnePqECold{}, \MLOnePqEGpuPct{}\% util, \textbf{\MLOneVsPqEX{}}), Vortex (\MLOneVortexCold{}, \MLOneVsVortexX{}), Zarr~v3 (\MLOneZarrCold{}, \textbf{\MLOneVsZarrX{}}), and non-queryable WebDataset (\MLOneWdsCold{}, \WebDatasetGB{}~GB).
+  \item \textbf{ML2 \& ML3:} In-C++ AVX-512 cropping hits \textbf{\MLTwoMsCold{} cold / \MLTwoMsWarm{} warm} on ML2 (\textbf{\MLTwoVsWdsX{}} vs.\ WebDataset \MLTwoWdsCold{}), and Tier-2/3 pockets hit \textbf{\MLThreeMsCold{} cplx/s} (\MLThreeGpuColdPct{}\% util) on ML3---\textbf{\MLThreeVsWdsX{}} vs.\ WebDataset (\MLThreeWdsCold{}), \textbf{\MLThreeVsLanceX{}} vs.\ Lance, and \textbf{\MLThreeVsPqEX{}} vs.\ Parquet-E (\MLThreePqECold{}, \MLThreePqEGpuPct{}\% util). WebDataset's higher cold util on ML1/ML2 (\MLOneWdsColdGpuPct{}\%/\MLTwoWdsColdGpuPct{}\%) reflects \sys{}'s shorter \MLOneMsColdEpochSec{}--\MLTwoMsColdEpochSec{}~s epoch magnifying the fixed cold-NVMe burst; warm ML1 hits \MLOneGpuWarmPct{}\%.
+  \item \textbf{ML1 on 50~Gbps NFSv4.2 (Figure~\ref{fig:ml_training}c):} \sys{} drops just \MLOneMsNfsDropX{}$\times$ (\MLOneCpuNvmeMs{} $\to$ \MLOneCpuNfsMs{}), \textbf{overtaking WebDataset} (\MLOneCpuNvmeWds{} $\to$ \MLOneCpuNfsWds{}, \MLOneWdsNfsDropX{}$\times$) by \textbf{\MLOneNfsVsWdsX{}} cold, while beating \texttt{.pt} (\MLOneNfsVsPtX{}) and Parquet-E (\MLOneNfsVsPqEX{})---eliminating \LegacyPtFilesK{}K \texttt{.pt} files from the same \MolStoreTotalGB{}~GB database.
+\end{itemize}

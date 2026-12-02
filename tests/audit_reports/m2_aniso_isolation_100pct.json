@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "slice": "100pct",
+  "n_anisotrop_files": 128,
+  "n_coord_fetches": 500,
+  "pages_before": {
+    "resident": 0,
+    "total": 1168109
+  },
+  "pages_after": {
+    "resident": 0,
+    "total": 1168109
+  },
+  "engine_stats": {
+    "num_entries": 253119,
+    "total_atoms": 2983760336,
+    "num_chains": 4247798,
+    "num_entities": 1261065,
+    "num_modres": 252077,
+    "num_sym_ops": 455154,
+    "num_asm_specs": 366799,
+    "num_asm_instances": 5989560,
+    "num_anisotrop_entries": 82695,
+    "num_asm_exceptions": 0,
+    "num_tier_a_containers": 128,
+    "num_tier_b_containers": 128,
+    "num_anisotrop_containers": 128
+  }
+}

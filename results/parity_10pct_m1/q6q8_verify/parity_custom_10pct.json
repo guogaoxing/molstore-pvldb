@@ -1,0 +1,59 @@
+{
+  "all_passed": false,
+  "checks": [
+    {
+      "engines_checked": [
+        "clickhouse",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [
+        {
+          "aggregates": {
+            "n_ligands": 93544,
+            "total_burial_atoms": 11172283,
+            "total_pocket_res": 2335498
+          },
+          "engine": "molstore",
+          "ref_aggregates": {
+            "n_ligands": 93542,
+            "total_burial_atoms": 11171916,
+            "total_pocket_res": 2335420
+          },
+          "ref_row_count": 93542,
+          "ref_sample_rows": [],
+          "ref_sha256": "59795266970de6596c5603cc84f7f3e20554155f75d76451f255b2df4e17c6f8",
+          "result_sha256": "d045b1e8f9fff6077c98ada831c8f4f406a3c168b9774599325da1f4d42eddfa",
+          "row_count": 93544,
+          "sample_rows": []
+        }
+      ],
+      "passed": false,
+      "query_id": "Q6",
+      "ref_row_count": 93542,
+      "ref_sha256": "59795266970de6596c5603cc84f7f3e20554155f75d76451f255b2df4e17c6f8",
+      "reference_engine": "parquet_naive",
+      "slice": "10pct"
+    },
+    {
+      "engines_checked": [
+        "clickhouse",
+        "molstore",
+        "parquet_expert",
+        "parquet_naive",
+        "vortex",
+        "zarr_v3"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q8",
+      "ref_row_count": 82,
+      "ref_sha256": "81f3f84f1a2bc9e25e452cebbfba7d96f63bf5136cf1aff413520888f6d050a1",
+      "reference_engine": "parquet_naive",
+      "slice": "10pct"
+    }
+  ],
+  "reference_engine": "parquet_naive"
+}

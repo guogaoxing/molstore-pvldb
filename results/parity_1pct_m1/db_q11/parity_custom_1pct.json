@@ -1,0 +1,20 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "engines_checked": [
+        "parquet_expert",
+        "parquet_naive",
+        "vortex"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q11",
+      "ref_row_count": 50,
+      "ref_sha256": "bc41bacf4281b284ba16f365e5c2704e1dae8f69381bc0d1ea1b5c6b05cfce44",
+      "reference_engine": "parquet_naive",
+      "slice": "1pct"
+    }
+  ],
+  "reference_engine": "parquet_naive"
+}

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "elapsed_sec": 225.6,
+  "slice": "100pct",
+  "tol_angstrom": 0.0001,
+  "n_audited": 2000,
+  "n_passed": 2000,
+  "n_failed": 0,
+  "exception_patch_rate_pct": 0.0,
+  "n_patched_in_sample": 0,
+  "global_exception_stats": {
+    "num_entries": 253119,
+    "total_atoms": 2983760336,
+    "num_chains": 4247798,
+    "num_entities": 1261065,
+    "num_modres": 252077,
+    "num_sym_ops": 455154,
+    "num_asm_specs": 366799,
+    "num_asm_instances": 5989560,
+    "num_anisotrop_entries": 82695,
+    "num_asm_exceptions": 0,
+    "num_tier_a_containers": 128,
+    "num_tier_b_containers": 128,
+    "num_anisotrop_containers": 128
+  },
+  "coord_error_angstrom": {
+    "p50_of_max": 0.0,
+    "p95_of_max": 0.0008315046602352858,
+    "p99_of_max": 0.0008592784119830472,
+    "global_max": 0.0008660254037885737
+  },
+  "se3_sphere_pushdown": {
+    "n_assemblies_checked": 2000,
+    "n_checked": 2000,
+    "n_failed": 0,
+    "identity_multiset_verified_assemblies": 2000,
+    "n_std_queries": 6000,
+    "n_boundary_queries": 4000,
+    "total_queries": 10000,
+    "total_fn": 0,
+    "total_fp": 0,
+    "total_duplicates": 0,
+    "boundary_shell_atoms_1e2": 19433,
+    "boundary_shell_atoms_1e3": 5519,
+    "boundary_shell_fn": 0,
+    "boundary_shell_fp": 0,
+    "gt_bijective_failed": 0,
+    "max_matched_coord_err": 6.53081161378626e-13
+  },
+  "sample_failures": []
+}

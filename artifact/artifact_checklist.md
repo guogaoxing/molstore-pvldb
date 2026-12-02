@@ -1,0 +1,14 @@
+# PVLDB Vol. 20 Reproducibility Checklist — MolStore & PDBBench
+
+| Requirement | Status | Verification & Artifact Pointer |
+|---|---|---|
+| **Source code publicly buildable** | Verified | Pure C++20/AVX-512 engine (`molstore/`), CMake/Ninja build, zero sudo/Docker (`env/setup_zp_nc01.sh`). |
+| **Deterministic corpus & query manifests** | Verified | `seed=20261126`; nested slices (`1pct`, `5pct`, `10pct`, `25pct`, `50pct`, `100pct`), canonical 120-CCD buffer list (`manifests/buffer_ccds.json`), and SHA-256 verified embeddings (`manifests/manifest_summary.json`). |
+| **Zero-strawman baseline parity** | Verified | 10 fairly tuned baselines (`baselines/`), including both `Parquet-Naive` and Morton-sorted virtual-symmetry `Parquet-Expert`, LF AI `Vortex`, `Lance v2`, `ClickHouse MergeTree`, `PostGIS 3D GiST + pgvector`, official RCSB gzip-6 `BinaryCIF`, `Zstd-Sharded`, `Zarr v3`, and `WebDataset / .pt`. |
+| **Bit-exact lossless fidelity audit** | Verified | `tests/audit_reports/m2_lossless_100pct.json`: 27,161 / 27,161 entries (361.8M atoms, 100% of 5–6 dec entries) pass with `0` ULP error across coords, B-factors, occupancies, and `anisotrop`. |
+| **Virtual assembly & SE(3) pushdown audit** | Verified | `tests/audit_reports/m2_assembly_100pct.json`: 2,050 / 2,050 assemblies pass ($\le 0.0008660\ang$ exact wwPDB 3-dec bound, 0% exception rate), 6,150 / 6,150 sphere queries (`0 FN / 0 FP`). |
+| **Cold-stream anisotrop isolation** | Verified | `tests/audit_reports/m2_aniso_isolation_100pct.json`: `0 / 1,168,109` resident pages touched across all 128 `anisotrop_*.mstr` containers during 500 coordinate fetches. |
+| **Hardware-verified cold-cache audit (100% + NFS)** | Verified | `tests/audit_reports/m2_final_cold_cache_audit.json`: `PASS` across `1,370` audited records (`857` verified cold incl. `34/34` `zp-nc02` 50 Gbps NFSv4.2, `0` failures, `0` placeholders; 715 unique 5-trial configs = 3,575 measured trials under `results/final_100pct/`). |
+| **100%-scale cross-engine parity** | Verified | `tests/audit_reports/m2_final_query_parity_100pct.json`: 100% bit-exact SHA-256 across lossless engines (`Q2, Q4a, Q4b, Q5, Q8, Q11` Recall@50=1.000, all 11 skew deciles) + empirical proof BinaryCIF drops 2 real `Q8` boundary atoms (`147,689` vs `147,691`). |
+| **Zero hand-typed numbers & PVLDB layout** | Verified | `paper/scripts/generate_macros_and_figs.py` emits `378` verified macros (`0` `\TBD`), auto-generated LaTeX tables, and 8 vector PDFs; `paper/main.pdf` compiles cleanly (`0` errors, `0` warnings, `0` overfull hboxes $>5\text{pt}$, 13 pages total, Acknowledgments on Page 12 = strictly $\le 12.0$ pages body before References). |
+| **Multi-scale one-command execution** | Verified | `artifact/reproduce.sh --scale 1pct|10pct|100pct` runs build, audits, benchmarks, figure generation, and PDF compilation. |

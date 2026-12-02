@@ -1,0 +1,1550 @@
+{
+  "seed": 20261126,
+  "radius_angstrom": 25.0,
+  "pdb_ids": [
+    "9fqr",
+    "8glv",
+    "9e5c",
+    "8ckb",
+    "9mjn",
+    "9y6s",
+    "8j07",
+    "7y7a",
+    "3j3q",
+    "8qo1",
+    "8qo0",
+    "3j3y",
+    "8iyj",
+    "9ijj",
+    "9mkb",
+    "8otz",
+    "9d5n",
+    "7y5e",
+    "9e78",
+    "7sqc",
+    "6u42",
+    "8sf7",
+    "8g2z",
+    "8g3d",
+    "8i7r",
+    "7rro",
+    "4p3r",
+    "8snb",
+    "7ung",
+    "6x63",
+    "9e2g",
+    "4pth",
+    "5y6p",
+    "9cpb",
+    "8rqe",
+    "9cpc",
+    "7y4l",
+    "6qvk",
+    "6qz0",
+    "6kgx",
+    "2ku2",
+    "6qyd",
+    "6q3g",
+    "8to0",
+    "7ezx",
+    "4cbo",
+    "8g4l",
+    "5vyc",
+    "1htq",
+    "7n6g",
+    "6ncl",
+    "1m4x",
+    "5vku",
+    "6q1f",
+    "5zz8",
+    "6w19",
+    "6cgr",
+    "6nhj",
+    "7bw6",
+    "7bsi",
+    "6b43",
+    "7fj1",
+    "6lgl",
+    "6lgn",
+    "7fj3",
+    "5zap",
+    "9r78",
+    "7rd1",
+    "8rbs",
+    "9c1g",
+    "10ic",
+    "8y6v",
+    "6qi5",
+    "7x30",
+    "7tau",
+    "7s78",
+    "9sob",
+    "3k1q",
+    "4v7q",
+    "6b1t",
+    "6cgv",
+    "6z7n",
+    "8roq",
+    "3zif",
+    "5zvt",
+    "3iyl",
+    "4v4u",
+    "6h82",
+    "7r5k",
+    "7r5j",
+    "8olc",
+    "8olb",
+    "6h9c",
+    "9hcj",
+    "6qt9",
+    "4v3p",
+    "8w9p",
+    "7vs5",
+    "4f5x",
+    "8giu"
+  ],
+  "slice_1pct_pdb_ids": [
+    "9fqr",
+    "8glv",
+    "9e5c",
+    "8ckb",
+    "9mjn",
+    "9y6s",
+    "8j07",
+    "7y7a",
+    "3j3q",
+    "8qo1",
+    "8qo0",
+    "3j3y",
+    "8iyj",
+    "9ijj",
+    "9mkb",
+    "8otz",
+    "9d5n",
+    "7y5e",
+    "9e78",
+    "7sqc",
+    "6ncl",
+    "1m4x",
+    "5vku",
+    "6q1f",
+    "5zz8",
+    "6w19",
+    "6cgr",
+    "6nhj",
+    "7bw6",
+    "7bsi",
+    "6b43",
+    "7fj1",
+    "6lgl",
+    "6lgn",
+    "7fj3",
+    "5zap",
+    "9r78",
+    "7rd1",
+    "8rbs",
+    "9c1g"
+  ],
+  "targets": [
+    {
+      "entry_id": 237441,
+      "pdb_id": "9fqr",
+      "asym_bytes": 533122192,
+      "asm1_bytes": 567783210,
+      "n_atoms_asym": 4527463,
+      "in_slice_1pct": true,
+      "center": [
+        504.981,
+        469.509,
+        762.22
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 213584,
+      "pdb_id": "8glv",
+      "asym_bytes": 453418140,
+      "asm1_bytes": 489060906,
+      "n_atoms_asym": 3968189,
+      "in_slice_1pct": true,
+      "center": [
+        251.709,
+        502.467,
+        759.253
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 235503,
+      "pdb_id": "9e5c",
+      "asym_bytes": 445658661,
+      "asm1_bytes": 480775837,
+      "n_atoms_asym": 3895227,
+      "in_slice_1pct": true,
+      "center": [
+        306.683,
+        515.655,
+        726.928
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 208660,
+      "pdb_id": "8ckb",
+      "asym_bytes": 439423611,
+      "asm1_bytes": 474058421,
+      "n_atoms_asym": 3871365,
+      "in_slice_1pct": true,
+      "center": [
+        778.699,
+        726.141,
+        948.358
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 244927,
+      "pdb_id": "9mjn",
+      "asym_bytes": 401620904,
+      "asm1_bytes": 435807545,
+      "n_atoms_asym": 3819839,
+      "in_slice_1pct": true,
+      "center": [
+        1438.492,
+        1349.472,
+        1799.7
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 252492,
+      "pdb_id": "9y6s",
+      "asym_bytes": 395689358,
+      "asm1_bytes": 424558161,
+      "n_atoms_asym": 3422719,
+      "in_slice_1pct": true,
+      "center": [
+        294.276,
+        364.664,
+        531.841
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 216220,
+      "pdb_id": "8j07",
+      "asym_bytes": 353362726,
+      "asm1_bytes": 381278813,
+      "n_atoms_asym": 3163608,
+      "in_slice_1pct": true,
+      "center": [
+        422.449,
+        466.316,
+        564.723
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 203458,
+      "pdb_id": "7y7a",
+      "asym_bytes": 272733211,
+      "asm1_bytes": 294922075,
+      "n_atoms_asym": 2499256,
+      "in_slice_1pct": true,
+      "center": [
+        501.788,
+        401.397,
+        514.07
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 68769,
+      "pdb_id": "3j3q",
+      "asym_bytes": 241803672,
+      "asm1_bytes": 261329299,
+      "n_atoms_asym": 2440800,
+      "in_slice_1pct": true,
+      "center": [
+        507.395,
+        455.104,
+        479.806
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 220731,
+      "pdb_id": "8qo1",
+      "asym_bytes": 213779388,
+      "asm1_bytes": 224170823,
+      "n_atoms_asym": 2050193,
+      "in_slice_1pct": true,
+      "center": [
+        595.47,
+        555.575,
+        602.457
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 220730,
+      "pdb_id": "8qo0",
+      "asym_bytes": 213721246,
+      "asm1_bytes": 224104567,
+      "n_atoms_asym": 2049537,
+      "in_slice_1pct": true,
+      "center": [
+        625.342,
+        590.791,
+        524.255
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 68777,
+      "pdb_id": "3j3y",
+      "asym_bytes": 209388174,
+      "asm1_bytes": 228764804,
+      "n_atoms_asym": 2116800,
+      "in_slice_1pct": true,
+      "center": [
+        549.887,
+        504.172,
+        571.808
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 216167,
+      "pdb_id": "8iyj",
+      "asym_bytes": 178501506,
+      "asm1_bytes": 193185828,
+      "n_atoms_asym": 1650085,
+      "in_slice_1pct": true,
+      "center": [
+        480.553,
+        435.52,
+        458.924
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 240686,
+      "pdb_id": "9ijj",
+      "asym_bytes": 171825841,
+      "asm1_bytes": 185950216,
+      "n_atoms_asym": 1637265,
+      "in_slice_1pct": true,
+      "center": [
+        485.088,
+        520.604,
+        534.715
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 244947,
+      "pdb_id": "9mkb",
+      "asym_bytes": 165245125,
+      "asm1_bytes": 179084745,
+      "n_atoms_asym": 1533268,
+      "in_slice_1pct": true,
+      "center": [
+        381.889,
+        323.291,
+        226.038
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 218493,
+      "pdb_id": "8otz",
+      "asym_bytes": 162453337,
+      "asm1_bytes": 174745616,
+      "n_atoms_asym": 1456841,
+      "in_slice_1pct": true,
+      "center": [
+        383.81,
+        344.216,
+        338.438
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 234352,
+      "pdb_id": "9d5n",
+      "asym_bytes": 160401069,
+      "asm1_bytes": 173818735,
+      "n_atoms_asym": 1449349,
+      "in_slice_1pct": true,
+      "center": [
+        297.921,
+        316.306,
+        175.256
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 203393,
+      "pdb_id": "7y5e",
+      "asym_bytes": 150960427,
+      "asm1_bytes": 154426800,
+      "n_atoms_asym": 1264616,
+      "in_slice_1pct": true,
+      "center": [
+        263.181,
+        309.006,
+        347.889
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 235569,
+      "pdb_id": "9e78",
+      "asym_bytes": 150580037,
+      "asm1_bytes": 162700479,
+      "n_atoms_asym": 1371722,
+      "in_slice_1pct": true,
+      "center": [
+        381.579,
+        306.003,
+        427.479
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 197030,
+      "pdb_id": "7sqc",
+      "asym_bytes": 148764742,
+      "asm1_bytes": 151359139,
+      "n_atoms_asym": 1218816,
+      "in_slice_1pct": true,
+      "center": [
+        535.128,
+        291.956,
+        386.949
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 168023,
+      "pdb_id": "6u42",
+      "asym_bytes": 147879406,
+      "asm1_bytes": 160252853,
+      "n_atoms_asym": 1358547,
+      "in_slice_1pct": false,
+      "center": [
+        315.847,
+        377.201,
+        293.228
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 222832,
+      "pdb_id": "8sf7",
+      "asym_bytes": 144921530,
+      "asm1_bytes": 157077038,
+      "n_atoms_asym": 1334198,
+      "in_slice_1pct": false,
+      "center": [
+        359.351,
+        307.02,
+        318.967
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 212947,
+      "pdb_id": "8g2z",
+      "asym_bytes": 143799141,
+      "asm1_bytes": 156153822,
+      "n_atoms_asym": 1325153,
+      "in_slice_1pct": false,
+      "center": [
+        415.114,
+        333.72,
+        341.39
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 212960,
+      "pdb_id": "8g3d",
+      "asym_bytes": 143724517,
+      "asm1_bytes": 156092401,
+      "n_atoms_asym": 1324599,
+      "in_slice_1pct": false,
+      "center": [
+        321.099,
+        399.9,
+        334.007
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 215354,
+      "pdb_id": "8i7r",
+      "asym_bytes": 143631197,
+      "asm1_bytes": 154983545,
+      "n_atoms_asym": 1283344,
+      "in_slice_1pct": false,
+      "center": [
+        258.422,
+        295.945,
+        353.836
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 195843,
+      "pdb_id": "7rro",
+      "asym_bytes": 142386165,
+      "asm1_bytes": 153309019,
+      "n_atoms_asym": 1276281,
+      "in_slice_1pct": false,
+      "center": [
+        320.061,
+        340.367,
+        319.017
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 103814,
+      "pdb_id": "4p3r",
+      "asym_bytes": 140164212,
+      "asm1_bytes": 620807,
+      "n_atoms_asym": 699653,
+      "in_slice_1pct": false,
+      "center": [
+        10.705,
+        5.165,
+        -15.673
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 223110,
+      "pdb_id": "8snb",
+      "asym_bytes": 139075116,
+      "asm1_bytes": 150294109,
+      "n_atoms_asym": 1270897,
+      "in_slice_1pct": false,
+      "center": [
+        343.378,
+        350.906,
+        351.606
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 199343,
+      "pdb_id": "7ung",
+      "asym_bytes": 136067965,
+      "asm1_bytes": 147114052,
+      "n_atoms_asym": 1265783,
+      "in_slice_1pct": false,
+      "center": [
+        356.953,
+        324.538,
+        425.718
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 171711,
+      "pdb_id": "6x63",
+      "asym_bytes": 133819694,
+      "asm1_bytes": 146758249,
+      "n_atoms_asym": 1359288,
+      "in_slice_1pct": false,
+      "center": [
+        48.38,
+        -21.879,
+        -4.997
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 235416,
+      "pdb_id": "9e2g",
+      "asym_bytes": 132818078,
+      "asm1_bytes": 143842646,
+      "n_atoms_asym": 1215524,
+      "in_slice_1pct": false,
+      "center": [
+        186.058,
+        168.595,
+        294.981
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 104653,
+      "pdb_id": "4pth",
+      "asym_bytes": 129096849,
+      "asm1_bytes": 586004,
+      "n_atoms_asym": 699880,
+      "in_slice_1pct": false,
+      "center": [
+        27.356,
+        47.698,
+        19.399
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 141995,
+      "pdb_id": "5y6p",
+      "asym_bytes": 128328911,
+      "asm1_bytes": 139842496,
+      "n_atoms_asym": 1234811,
+      "in_slice_1pct": false,
+      "center": [
+        349.101,
+        320.572,
+        404.48
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 233830,
+      "pdb_id": "9cpb",
+      "asym_bytes": 127693718,
+      "asm1_bytes": 137043628,
+      "n_atoms_asym": 1132145,
+      "in_slice_1pct": false,
+      "center": [
+        390.614,
+        370.577,
+        393.543
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 222040,
+      "pdb_id": "8rqe",
+      "asym_bytes": 127002260,
+      "asm1_bytes": 137316157,
+      "n_atoms_asym": 1224397,
+      "in_slice_1pct": false,
+      "center": [
+        166.228,
+        289.399,
+        762.831
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 233831,
+      "pdb_id": "9cpc",
+      "asym_bytes": 123248211,
+      "asm1_bytes": 132784717,
+      "n_atoms_asym": 1114625,
+      "in_slice_1pct": false,
+      "center": [
+        312.069,
+        337.874,
+        288.047
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 203367,
+      "pdb_id": "7y4l",
+      "asym_bytes": 121473687,
+      "asm1_bytes": 124371590,
+      "n_atoms_asym": 1032373,
+      "in_slice_1pct": false,
+      "center": [
+        379.941,
+        330.008,
+        266.287
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 164044,
+      "pdb_id": "6qvk",
+      "asym_bytes": 118600696,
+      "asm1_bytes": 129436803,
+      "n_atoms_asym": 1161605,
+      "in_slice_1pct": false,
+      "center": [
+        70.395,
+        47.575,
+        -55.522
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 164160,
+      "pdb_id": "6qz0",
+      "asym_bytes": 118274310,
+      "asm1_bytes": 129422102,
+      "n_atoms_asym": 1161565,
+      "in_slice_1pct": false,
+      "center": [
+        60.662,
+        -40.527,
+        23.02
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 156471,
+      "pdb_id": "6kgx",
+      "asym_bytes": 118060406,
+      "asm1_bytes": 121058498,
+      "n_atoms_asym": 1014295,
+      "in_slice_1pct": false,
+      "center": [
+        371.866,
+        352.651,
+        330.317
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 43533,
+      "pdb_id": "2ku2",
+      "asym_bytes": 117828431,
+      "asm1_bytes": 2618711,
+      "n_atoms_asym": 1290100,
+      "in_slice_1pct": false,
+      "center": [
+        96.379,
+        85.078,
+        131.129
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 164138,
+      "pdb_id": "6qyd",
+      "asym_bytes": 115050745,
+      "asm1_bytes": 125887358,
+      "n_atoms_asym": 1161205,
+      "in_slice_1pct": false,
+      "center": [
+        392.743,
+        431.197,
+        433.381
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 163100,
+      "pdb_id": "6q3g",
+      "asym_bytes": 112474508,
+      "asm1_bytes": 120257067,
+      "n_atoms_asym": 1074183,
+      "in_slice_1pct": false,
+      "center": [
+        39.51,
+        -29.112,
+        115.941
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 224313,
+      "pdb_id": "8to0",
+      "asym_bytes": 107088222,
+      "asm1_bytes": 79331382,
+      "n_atoms_asym": 673884,
+      "in_slice_1pct": false,
+      "center": [
+        305.477,
+        324.301,
+        312.686
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 181060,
+      "pdb_id": "7ezx",
+      "asym_bytes": 106005292,
+      "asm1_bytes": 108841222,
+      "n_atoms_asym": 944670,
+      "in_slice_1pct": false,
+      "center": [
+        338.909,
+        304.856,
+        295.929
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 88570,
+      "pdb_id": "4cbo",
+      "asym_bytes": 101377395,
+      "asm1_bytes": 747831,
+      "n_atoms_asym": 546299,
+      "in_slice_1pct": false,
+      "center": [
+        -14.91,
+        22.259,
+        -37.961
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 213004,
+      "pdb_id": "8g4l",
+      "asym_bytes": 99765727,
+      "asm1_bytes": 98231905,
+      "n_atoms_asym": 828952,
+      "in_slice_1pct": false,
+      "center": [
+        386.395,
+        429.305,
+        474.23
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 139409,
+      "pdb_id": "5vyc",
+      "asym_bytes": 98533107,
+      "asm1_bytes": 17639128,
+      "n_atoms_asym": 470574,
+      "in_slice_1pct": false,
+      "center": [
+        -28.232,
+        155.777,
+        -26.281
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 9831,
+      "pdb_id": "1htq",
+      "asym_bytes": 98101898,
+      "asm1_bytes": 5592226,
+      "n_atoms_asym": 978720,
+      "in_slice_1pct": false,
+      "center": [
+        109.234,
+        32.772,
+        63.055
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 190208,
+      "pdb_id": "7n6g",
+      "asym_bytes": 97111606,
+      "asm1_bytes": 97209628,
+      "n_atoms_asym": 793756,
+      "in_slice_1pct": false,
+      "center": [
+        680.2,
+        506.515,
+        410.827
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 159770,
+      "pdb_id": "6ncl",
+      "asym_bytes": 30518559,
+      "asm1_bytes": 2209748768,
+      "n_atoms_asym": 305842,
+      "in_slice_1pct": true,
+      "center": [
+        302.377,
+        444.978,
+        527.128
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 14777,
+      "pdb_id": "1m4x",
+      "asym_bytes": 960429,
+      "asm1_bytes": 2009247450,
+      "n_atoms_asym": 9693,
+      "in_slice_1pct": true,
+      "center": [
+        539.431,
+        588.118,
+        63.166
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 138964,
+      "pdb_id": "5vku",
+      "asym_bytes": 24941323,
+      "asm1_bytes": 1796850082,
+      "n_atoms_asym": 248627,
+      "in_slice_1pct": true,
+      "center": [
+        -38.965,
+        317.438,
+        398.04
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 163032,
+      "pdb_id": "6q1f",
+      "asym_bytes": 24524079,
+      "asm1_bytes": 1746956722,
+      "n_atoms_asym": 238552,
+      "in_slice_1pct": true,
+      "center": [
+        -103.648,
+        160.958,
+        446.275
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 143962,
+      "pdb_id": "5zz8",
+      "asym_bytes": 23031733,
+      "asm1_bytes": 1661379857,
+      "n_atoms_asym": 218714,
+      "in_slice_1pct": true,
+      "center": [
+        685.44,
+        671.567,
+        1376.036
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 170352,
+      "pdb_id": "6w19",
+      "asym_bytes": 22968955,
+      "asm1_bytes": 1634628319,
+      "n_atoms_asym": 225047,
+      "in_slice_1pct": true,
+      "center": [
+        -100.064,
+        -117.49,
+        477.933
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 146912,
+      "pdb_id": "6cgr",
+      "asym_bytes": 23041285,
+      "asm1_bytes": 1616212573,
+      "n_atoms_asym": 219702,
+      "in_slice_1pct": true,
+      "center": [
+        -95.099,
+        -96.697,
+        463.358
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 159944,
+      "pdb_id": "6nhj",
+      "asym_bytes": 22602868,
+      "asm1_bytes": 1596382661,
+      "n_atoms_asym": 218639,
+      "in_slice_1pct": true,
+      "center": [
+        -112.824,
+        -109.465,
+        518.779
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 177512,
+      "pdb_id": "7bw6",
+      "asym_bytes": 23320199,
+      "asm1_bytes": 1572967143,
+      "n_atoms_asym": 208818,
+      "in_slice_1pct": true,
+      "center": [
+        124.582,
+        347.435,
+        287.964
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 177389,
+      "pdb_id": "7bsi",
+      "asym_bytes": 21652548,
+      "asm1_bytes": 1555553946,
+      "n_atoms_asym": 214157,
+      "in_slice_1pct": true,
+      "center": [
+        540.598,
+        512.995,
+        1128.536
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 145287,
+      "pdb_id": "6b43",
+      "asym_bytes": 21652499,
+      "asm1_bytes": 1554667639,
+      "n_atoms_asym": 214334,
+      "in_slice_1pct": true,
+      "center": [
+        -96.992,
+        125.446,
+        504.742
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 181680,
+      "pdb_id": "7fj1",
+      "asym_bytes": 21127642,
+      "asm1_bytes": 1531302826,
+      "n_atoms_asym": 210927,
+      "in_slice_1pct": true,
+      "center": [
+        393.328,
+        286.092,
+        705.612
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 157592,
+      "pdb_id": "6lgl",
+      "asym_bytes": 21473452,
+      "asm1_bytes": 1520075879,
+      "n_atoms_asym": 208346,
+      "in_slice_1pct": true,
+      "center": [
+        526.876,
+        1164.83,
+        957.997
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 157594,
+      "pdb_id": "6lgn",
+      "asym_bytes": 21448445,
+      "asm1_bytes": 1517723581,
+      "n_atoms_asym": 207987,
+      "in_slice_1pct": true,
+      "center": [
+        500.495,
+        1134.484,
+        990.197
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 181682,
+      "pdb_id": "7fj3",
+      "asym_bytes": 20890347,
+      "asm1_bytes": 1497422220,
+      "n_atoms_asym": 205888,
+      "in_slice_1pct": true,
+      "center": [
+        608.642,
+        561.14,
+        1160.501
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 143221,
+      "pdb_id": "5zap",
+      "asym_bytes": 21397651,
+      "asm1_bytes": 1496279191,
+      "n_atoms_asym": 205925,
+      "in_slice_1pct": true,
+      "center": [
+        395.118,
+        953.341,
+        430.679
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 249199,
+      "pdb_id": "9r78",
+      "asym_bytes": 19588990,
+      "asm1_bytes": 1392384518,
+      "n_atoms_asym": 198096,
+      "in_slice_1pct": true,
+      "center": [
+        607.943,
+        831.095,
+        896.783
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 195363,
+      "pdb_id": "7rd1",
+      "asym_bytes": 19425391,
+      "asm1_bytes": 1380545566,
+      "n_atoms_asym": 197782,
+      "in_slice_1pct": true,
+      "center": [
+        877.187,
+        1188.402,
+        1198.072
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 221545,
+      "pdb_id": "8rbs",
+      "asym_bytes": 25377043,
+      "asm1_bytes": 1238202275,
+      "n_atoms_asym": 164605,
+      "in_slice_1pct": true,
+      "center": [
+        1281.578,
+        1373.747,
+        1808.805
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 233064,
+      "pdb_id": "9c1g",
+      "asym_bytes": 17714634,
+      "asm1_bytes": 1190146964,
+      "n_atoms_asym": 162885,
+      "in_slice_1pct": true,
+      "center": [
+        751.171,
+        834.678,
+        803.119
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 61,
+      "pdb_id": "10ic",
+      "asym_bytes": 16081800,
+      "asm1_bytes": 1121736061,
+      "n_atoms_asym": 162885,
+      "in_slice_1pct": false,
+      "center": [
+        683.832,
+        836.172,
+        759.79
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 229527,
+      "pdb_id": "8y6v",
+      "asym_bytes": 14317078,
+      "asm1_bytes": 1004816879,
+      "n_atoms_asym": 138685,
+      "in_slice_1pct": false,
+      "center": [
+        -135.059,
+        184.805,
+        597.372
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 163588,
+      "pdb_id": "6qi5",
+      "asym_bytes": 11395858,
+      "asm1_bytes": 763459724,
+      "n_atoms_asym": 106009,
+      "in_slice_1pct": false,
+      "center": [
+        307.508,
+        -14.245,
+        230.223
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 202161,
+      "pdb_id": "7x30",
+      "asym_bytes": 10443824,
+      "asm1_bytes": 749176422,
+      "n_atoms_asym": 105389,
+      "in_slice_1pct": false,
+      "center": [
+        384.645,
+        379.895,
+        131.237
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 197700,
+      "pdb_id": "7tau",
+      "asym_bytes": 10459858,
+      "asm1_bytes": 747101779,
+      "n_atoms_asym": 105672,
+      "in_slice_1pct": false,
+      "center": [
+        41.015,
+        84.509,
+        360.306
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 196374,
+      "pdb_id": "7s78",
+      "asym_bytes": 10390297,
+      "asm1_bytes": 742377303,
+      "n_atoms_asym": 104715,
+      "in_slice_1pct": false,
+      "center": [
+        30.076,
+        41.793,
+        364.675
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 250090,
+      "pdb_id": "9sob",
+      "asym_bytes": 42738235,
+      "asm1_bytes": 735115403,
+      "n_atoms_asym": 402561,
+      "in_slice_1pct": false,
+      "center": [
+        1245.019,
+        1026.46,
+        738.413
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 69405,
+      "pdb_id": "3k1q",
+      "asym_bytes": 10491718,
+      "asm1_bytes": 711978906,
+      "n_atoms_asym": 101798,
+      "in_slice_1pct": false,
+      "center": [
+        95.09,
+        20.753,
+        317.729
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 109293,
+      "pdb_id": "4v7q",
+      "asym_bytes": 9931782,
+      "asm1_bytes": 708421521,
+      "n_atoms_asym": 97287,
+      "in_slice_1pct": false,
+      "center": [
+        90.262,
+        286.975,
+        151.231
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 145207,
+      "pdb_id": "6b1t",
+      "asym_bytes": 9741225,
+      "asm1_bytes": 699920089,
+      "n_atoms_asym": 100134,
+      "in_slice_1pct": false,
+      "center": [
+        44.361,
+        102.388,
+        345.301
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 146916,
+      "pdb_id": "6cgv",
+      "asym_bytes": 9692879,
+      "asm1_bytes": 693447329,
+      "n_atoms_asym": 99723,
+      "in_slice_1pct": false,
+      "center": [
+        53.146,
+        327.95,
+        -145.661
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 174217,
+      "pdb_id": "6z7n",
+      "asym_bytes": 9771490,
+      "asm1_bytes": 678679948,
+      "n_atoms_asym": 94362,
+      "in_slice_1pct": false,
+      "center": [
+        720.542,
+        734.737,
+        939.711
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 221985,
+      "pdb_id": "8roq",
+      "asym_bytes": 9315377,
+      "asm1_bytes": 673480513,
+      "n_atoms_asym": 97638,
+      "in_slice_1pct": false,
+      "center": [
+        -91.204,
+        63.53,
+        378.437
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 85139,
+      "pdb_id": "3zif",
+      "asym_bytes": 9068499,
+      "asm1_bytes": 657104033,
+      "n_atoms_asym": 94377,
+      "in_slice_1pct": false,
+      "center": [
+        65.411,
+        35.451,
+        389.39
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 143869,
+      "pdb_id": "5zvt",
+      "asym_bytes": 9168061,
+      "asm1_bytes": 647022876,
+      "n_atoms_asym": 87645,
+      "in_slice_1pct": false,
+      "center": [
+        45.726,
+        63.839,
+        260.948
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 68653,
+      "pdb_id": "3iyl",
+      "asym_bytes": 8815369,
+      "asm1_bytes": 610835191,
+      "n_atoms_asym": 80985,
+      "in_slice_1pct": false,
+      "center": [
+        42.963,
+        35.558,
+        292.48
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 109191,
+      "pdb_id": "4v4u",
+      "asym_bytes": 10180035,
+      "asm1_bytes": 608030442,
+      "n_atoms_asym": 101329,
+      "in_slice_1pct": false,
+      "center": [
+        -147.508,
+        -46.784,
+        342.984
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 152711,
+      "pdb_id": "6h82",
+      "asym_bytes": 8330884,
+      "asm1_bytes": 599591961,
+      "n_atoms_asym": 86022,
+      "in_slice_1pct": false,
+      "center": [
+        260.363,
+        101.199,
+        -226.866
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 195119,
+      "pdb_id": "7r5k",
+      "asym_bytes": 66319231,
+      "asm1_bytes": 597112586,
+      "n_atoms_asym": 617133,
+      "in_slice_1pct": false,
+      "center": [
+        448.666,
+        996.634,
+        965.582
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 195118,
+      "pdb_id": "7r5j",
+      "asym_bytes": 66315910,
+      "asm1_bytes": 597112329,
+      "n_atoms_asym": 617133,
+      "in_slice_1pct": false,
+      "center": [
+        546.93,
+        1221.696,
+        946.187
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 218194,
+      "pdb_id": "8olc",
+      "asym_bytes": 8264468,
+      "asm1_bytes": 593528354,
+      "n_atoms_asym": 82143,
+      "in_slice_1pct": false,
+      "center": [
+        84.596,
+        256.031,
+        151.154
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 218193,
+      "pdb_id": "8olb",
+      "asym_bytes": 8257645,
+      "asm1_bytes": 593078015,
+      "n_atoms_asym": 82097,
+      "in_slice_1pct": false,
+      "center": [
+        130.988,
+        221.619,
+        164.159
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 152757,
+      "pdb_id": "6h9c",
+      "asym_bytes": 8198531,
+      "asm1_bytes": 589578046,
+      "n_atoms_asym": 84790,
+      "in_slice_1pct": false,
+      "center": [
+        243.712,
+        118.867,
+        -236.534
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 239398,
+      "pdb_id": "9hcj",
+      "asym_bytes": 63188474,
+      "asm1_bytes": 562252879,
+      "n_atoms_asym": 579851,
+      "in_slice_1pct": false,
+      "center": [
+        748.562,
+        1429.679,
+        790.707
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 163965,
+      "pdb_id": "6qt9",
+      "asym_bytes": 7842031,
+      "asm1_bytes": 555892688,
+      "n_atoms_asym": 82012,
+      "in_slice_1pct": false,
+      "center": [
+        557.929,
+        429.979,
+        871.919
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 109152,
+      "pdb_id": "4v3p",
+      "asym_bytes": 24822022,
+      "asm1_bytes": 553112269,
+      "n_atoms_asym": 195694,
+      "in_slice_1pct": false,
+      "center": [
+        -700.101,
+        -702.947,
+        -374.458
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 227373,
+      "pdb_id": "8w9p",
+      "asym_bytes": 7521986,
+      "asm1_bytes": 527575023,
+      "n_atoms_asym": 76359,
+      "in_slice_1pct": false,
+      "center": [
+        528.272,
+        440.449,
+        830.223
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 200671,
+      "pdb_id": "7vs5",
+      "asym_bytes": 79868648,
+      "asm1_bytes": 457094985,
+      "n_atoms_asym": 781038,
+      "in_slice_1pct": false,
+      "center": [
+        -235.855,
+        10.738,
+        -12.493
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 91979,
+      "pdb_id": "4f5x",
+      "asym_bytes": 6345328,
+      "asm1_bytes": 447806508,
+      "n_atoms_asym": 62014,
+      "in_slice_1pct": false,
+      "center": [
+        359.817,
+        62.497,
+        462.514
+      ],
+      "radius": 25.0
+    },
+    {
+      "entry_id": 213482,
+      "pdb_id": "8giu",
+      "asym_bytes": 6277866,
+      "asm1_bytes": 445257259,
+      "n_atoms_asym": 66298,
+      "in_slice_1pct": false,
+      "center": [
+        400.532,
+        357.463,
+        206.527
+      ],
+      "radius": 25.0
+    }
+  ]
+}

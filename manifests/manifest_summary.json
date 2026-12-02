@@ -1,0 +1,168 @@
+{
+  "seed": 20261126,
+  "total_asym_entries": 253119,
+  "total_assembly_files": 361049,
+  "total_asym_bytes": 373088177377,
+  "total_assembly_bytes": 551453244392,
+  "total_asym_atoms_exact": 2983760336,
+  "total_anisotrop_rows_exact": 500997297,
+  "corpus_high_prec_5_6dec_entries": 17141,
+  "corpus_multimodel_entries": 13743,
+  "corpus_has_anisotrop_entries": 82695,
+  "corpus_multi_asm_expanded_entries": 39807,
+  "method_counts": {
+    "X-RAY": 204029,
+    "EM": 33730,
+    "NMR": 14819,
+    "ELECTRON_CRYST": 288,
+    "OTHER": 136,
+    "NEUTRON": 117
+  },
+  "modality_counts": {
+    "PL": 131661,
+    "PP": 40424,
+    "PEPP": 36798,
+    "ABAG": 12474,
+    "MONO": 10388,
+    "PDNA": 8628,
+    "PRNA": 7640,
+    "OTHER": 2411,
+    "DNA_SM": 1505,
+    "RNA_SM": 1190
+  },
+  "slices": {
+    "slice_1pct": {
+      "entries": 2531,
+      "asym_bytes": 9681864330,
+      "assembly_bytes": 42027182180,
+      "asym_atoms": 83655794,
+      "high_prec_5_6dec": 416,
+      "multimodel": 263,
+      "multi_asm_expanded": 568,
+      "has_anisotrop": 886,
+      "decile_counts": {
+        "d0": 213,
+        "d1": 235,
+        "d2": 238,
+        "d3": 245,
+        "d4": 238,
+        "d5": 264,
+        "d6": 264,
+        "d7": 248,
+        "d8": 262,
+        "d9": 324
+      }
+    },
+    "slice_5pct": {
+      "entries": 12656,
+      "asym_bytes": 28059470081,
+      "assembly_bytes": 84416773707,
+      "asym_atoms": 233424766,
+      "high_prec_5_6dec": 1118,
+      "multimodel": 787,
+      "multi_asm_expanded": 2186,
+      "has_anisotrop": 4221,
+      "decile_counts": {
+        "d0": 1221,
+        "d1": 1243,
+        "d2": 1245,
+        "d3": 1252,
+        "d4": 1245,
+        "d5": 1270,
+        "d6": 1270,
+        "d7": 1255,
+        "d8": 1269,
+        "d9": 1386
+      }
+    },
+    "slice_10pct": {
+      "entries": 25312,
+      "asym_bytes": 46480107868,
+      "assembly_bytes": 108418795540,
+      "asym_atoms": 380254423,
+      "high_prec_5_6dec": 1976,
+      "multimodel": 1478,
+      "multi_asm_expanded": 4168,
+      "has_anisotrop": 8432,
+      "decile_counts": {
+        "d0": 2489,
+        "d1": 2510,
+        "d2": 2512,
+        "d3": 2518,
+        "d4": 2512,
+        "d5": 2535,
+        "d6": 2535,
+        "d7": 2521,
+        "d8": 2535,
+        "d9": 2645
+      }
+    },
+    "slice_25pct": {
+      "entries": 63280,
+      "asym_bytes": 101457775240,
+      "assembly_bytes": 180744558720,
+      "asym_atoms": 818756257,
+      "high_prec_5_6dec": 4564,
+      "multimodel": 3479,
+      "multi_asm_expanded": 10111,
+      "has_anisotrop": 20908,
+      "decile_counts": {
+        "d0": 6293,
+        "d1": 6310,
+        "d2": 6312,
+        "d3": 6317,
+        "d4": 6312,
+        "d5": 6331,
+        "d6": 6331,
+        "d7": 6320,
+        "d8": 6331,
+        "d9": 6423
+      }
+    },
+    "slice_50pct": {
+      "entries": 126560,
+      "asym_bytes": 192641485162,
+      "assembly_bytes": 306109439995,
+      "asym_atoms": 1544877316,
+      "high_prec_5_6dec": 8843,
+      "multimodel": 6840,
+      "multi_asm_expanded": 19988,
+      "has_anisotrop": 41586,
+      "decile_counts": {
+        "d0": 12633,
+        "d1": 12644,
+        "d2": 12645,
+        "d3": 12649,
+        "d4": 12645,
+        "d5": 12658,
+        "d6": 12658,
+        "d7": 12651,
+        "d8": 12658,
+        "d9": 12719
+      }
+    },
+    "slice_100pct": {
+      "entries": 253119,
+      "asym_bytes": 373088177377,
+      "assembly_bytes": 551453244392,
+      "asym_atoms": 2983760336,
+      "high_prec_5_6dec": 17141,
+      "multimodel": 13743,
+      "multi_asm_expanded": 39807,
+      "has_anisotrop": 82695,
+      "decile_counts": {
+        "d0": 25312,
+        "d1": 25312,
+        "d2": 25312,
+        "d3": 25312,
+        "d4": 25312,
+        "d5": 25312,
+        "d6": 25312,
+        "d7": 25312,
+        "d8": 25312,
+        "d9": 25311
+      }
+    }
+  },
+  "embeddings_sha256": "9bb3f4320ed44f877cb4078a8ccaee396b91b10eab9feb26e247f6b9b9f38bdc"
+}

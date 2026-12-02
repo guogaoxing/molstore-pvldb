@@ -1,0 +1,82 @@
+\section{\bench{} \& Experimental Methodology}
+\label{sec:benchmark}
+
+To evaluate \sys{} without strawman baselines, toy queries, or unverified cache claims, we construct \bench{}, a real-workload macromolecular database benchmark grounded directly in production structural-AI and bioinformatics pipelines.
+
+\begin{table*}[t]
+  \centering
+  \caption{\bench{} Workload Suite: 12 Real-Workload Analytical/Spatial Queries (Q1--Q11) and 3 Structural-AI Training Pipelines (ML1--ML3).}
+  \label{tab:workloads}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Class} & \textbf{ID} & \textbf{Real Pipeline Semantics} & \textbf{Primary Database Stress Point} \\
+    \midrule
+    \multirow{3}{*}{I. Metadata OLAP}
+      & Q1 & Eligibility filter (\texttt{X-RAY/EM}, res $\le 3.5\ang$, date $\le$ 2024-12-31) + \texttt{GROUP BY} & Header-only pruning (avoids 48.7\% wasted parses) \\
+      & Q2 & 8-modality classification (\texttt{PL}, \texttt{PP}, \texttt{ABAG}, \texttt{PEPP}, \texttt{PDNA}, \texttt{PRNA}, \texttt{RNA\_SM}, \texttt{DNA\_SM}) & Entity + 120-CCD buffer exclusion + coord check \\
+      & Q3 & SEQRES vs.\ resolved backbone (\texttt{N,CA,C}) + \texttt{mod\_residue} (\texttt{MSE}$\to$\texttt{MET}) audit & Multi-category join + backbone-only projection \\
+    \midrule
+    \multirow{3}{*}{II. Point Retrieval}
+      & Q4a & Random batch lookup of 1,000 PDB IDs: full lossless \texttt{\_atom\_site} & Random-access read amp.\ vs.\ row-group size \\
+      & Q4b & Random batch lookup of 1,000 PDB IDs: model-1 backbone (\texttt{N,CA,C,O}) only & Partial-prefix \texttt{pread} \& atom-role tiering \\
+      & Q5 & 500-entry round-trip (incl.\ 5--6 dec, multi-model NMR, cold \texttt{anisotrop}) & 0-ULP adaptive precision \& cold stream fetch \\
+    \midrule
+    \multirow{3}{*}{III. 3D Spatial}
+      & Q6 & Ligand binding-pocket extraction ($<6.0\ang$ heavy atoms around non-buffer ligands) & 3D \texttt{ST\_3DDWithin}; exposes 2D MBR Z-axis failure \\
+      & Q7 & Chemically typed cross-chain NCI join (salt $\le 4\ang$, H-bond $\le 3.5\ang$, $\pi$--$\pi$ $\le 5.5\ang$, S--S $\le 2.4\ang$) & Multi-predicate typed 3D spatial self-join \\
+      & Q8 & $25\ang$ spherical catalytic/epitope crop inside Top-100 mega-complexes (\eg, \texttt{9fqr}, \texttt{6ncl}) & 3D Morton tile pruning vs.\ mega-object full scan \\
+    \midrule
+    \multirow{2}{*}{IV. Symmetry}
+      & Q9 & Primary assembly contact qualification ($2\le M<352$, $\ge 3$ \texttt{CA} $<8\ang$, $\ge 1$ heavy $<5\ang$) & Coarse Tier-0 $\to$ fine Tier-1/2 + orbit pruning \\
+      & Q10 & Symmetry-mate ligand pockets ($<6.0\ang$ from non-identity copies) & Isolates $\se$ $T_k^{-1}$ pushdown vs.\ 551~GB asm scan \\
+    \midrule
+    \multirow{2}{*}{V. Hybrid + AI}
+      & Q11 & Hybrid SQL (\texttt{X-RAY}, res $\le 2.5\ang$, \texttt{ABAG}) + Top-50 256-d ANN + interface crop & Hybrid relational + vector + 3D late materialization \\
+      & ML1--3 & Shuffled epochs: ProteinMPNN \texttt{[L,4,3]} (ML1), 512-res interface crop (ML2), all-atom pocket (ML3) & High-IOPS tensor streaming + RTX~6000D GPU util. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\para{Real-Workload Taxonomy (Table~\ref{tab:workloads})}
+Every query in \bench{} mirrors a production bioinformatics operation over a canonical 8-table schema (\texttt{entries}, \texttt{entities}, \texttt{chains}, \texttt{mod\_residues}, \texttt{symmetry\_ops}, \texttt{atoms}, \texttt{assembly\_atoms}, \texttt{anisotrop}) with deterministic query parameter manifests (\texttt{seed=20261126}) and strictly nested corpus slices (\texttt{1pct} = 2,531 entries / 83.7M atoms; \texttt{5pct} = 12,656; \texttt{10pct} = 25,312 / 380.3M atoms; \texttt{25pct} = 63,280; \texttt{50pct} = 126,560; \texttt{100pct} = \CorpusAsymFiles{} entries / \CorpusAsymAtomsB{}B asymmetric + \CorpusAsmAtomsB{}B assembly atoms).
+The \texttt{1pct} slice deterministically includes the Top-20 largest asymmetric and assembly entries (\texttt{9fqr}, \texttt{6ncl}, \texttt{9c1g}), 416 high-precision entries, 263 multi-model NMR ensembles, and 886 anisotropic entries so every pathology is stressed even in rapid reproducibility runs.
+
+\para{Zero-Strawman Fair-Tuning Parity Matrix (11 Systems)}
+We benchmark \sys{} against \textbf{10 fairly tuned baselines} spanning every relevant data paradigm, summarized in Table~\ref{tab:baselines}.
+Critically, we include \emph{both} naive Parquet (standard materialized-assembly dump) \emph{and} an expert-tuned \texttt{Parquet-Expert} sorted by \texttt{(pdb\_id, morton3d)} with 65K-row 3D-AABB row groups, \texttt{BYTE\_STREAM\_SPLIT} encoding, and DuckDB virtual-assembly SQL macros---ensuring our evaluation tests whether \sys{}'s co-designed storage and $\se$ primitives outperform the strongest general-purpose tuning achievable today.
+All engines execute identical logical predicates and undergo automated cross-engine row-count and numeric-checksum parity verification before benchmarking.
+
+\begin{table}[t]
+  \centering
+  \caption{Fair-Tuning Parity Matrix Across All 11 Evaluated Systems.}
+  \label{tab:baselines}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{System} & \textbf{Paradigm} & \textbf{Expert Tuning Applied} \\
+    \midrule
+    \texttt{Raw mmCIF} & Archival text & Multi-threaded C++ Gemmi~0.7.5 binary \\
+    \texttt{Zstd-Shard} & Sharded text & 256~MB Zstd-L3 frames + Parquet index \\
+    \texttt{BinaryCIF} & Bio-binary & Official RCSB gzip-6 (\texttt{biotite} v0.3.0) \\
+    \texttt{Parquet-N} & Columnar & Lossless f64 Zstd, 122K RG, DuckDB~2.0.1 \\
+    \texttt{Parquet-E} & Expert OLAP & \texttt{(pdb\_id,morton3d)}, 65K RG, BSS, virt.\ SQL \\
+    \texttt{Vortex} & Cascaded col. & LF AI Vortex~0.95 (FastLanes/ALP) + DuckDB \\
+    \texttt{Lance v2} & AI Lakehouse & Structural enc., BTREE/BITMAP + IVF-PQ \\
+    \texttt{ClickHouse} & OLAP Server & \texttt{MergeTree(pdb\_id,morton3d)}, Delta+ZSTD \\
+    \texttt{PostGIS 3D} & Spatial DB & PG~18.7 + 3D GiST (\texttt{\&\&\&}) + \texttt{pgvector} \\
+    \texttt{Zarr v3/WDS} & Array / ML & Sharded CSR Zarr~v3; WebDataset; 700K \texttt{.pt} \\
+    \textbf{\sys{}} & \textbf{Domain DB} & \textbf{C++20/AVX-512, \codec{}, 2-Tier, $\se$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\para{Hardware Platform \& Hardware-Verified Cold-Cache Protocol}
+Primary runs use a dual-socket AMD EPYC 9575F (128 cores / 256 threads, AVX-512, 2 NUMA nodes, 1.5~TiB RAM, 8$\times$ NVIDIA RTX~6000D 85.6~GiB), storing databases on local PCIe Gen4 Samsung PM9A3 3.84~TB NVMe (\texttt{/n1\_ssd3}) with archival PDB read-only on a separate PM9A3 (\texttt{/n1\_ssd2}); the network ablation runs on an identical peer (\texttt{zp-nc02}) mounting \texttt{/n1\_ssd3} over 50~Gbps NFSv4.2 (\texttt{rsize/wsize=1\,MiB}).
+Because RAM exceeds the 861~GiB corpus and unprivileged users lack \texttt{drop\_caches}, \texttt{ColdCacheController} enforces three checks per cold trial (5 trials/config; median, IQR, p95):
+(1)~\emph{Eviction:} \texttt{os.sync()} + parallel \texttt{posix\_fadvise(..., DONTNEED)} (plus daemon stop/evict/restart for PostGIS/ClickHouse);
+(2)~\emph{CVE-2019-5489-Aware \texttt{mincore(2)}:} checks \texttt{os.access(fp, os.W\_OK)} to confirm 0\% residency on writable \texttt{/n1\_ssd3} databases;
+(3)~\emph{Physical I/O:} snapshots \texttt{/proc/self/io} (and daemon PIDs), \texttt{/sys/block/nvme*/stat}, and \texttt{/proc/self/mountstats} (NFSv4.2) to assert real disk reads and compute read amplification.
+Thread scaling ($w\in\{1..128\}$) pins cores via \texttt{sched\_setaffinity} (NUMA~0 first); ML runs use verified-idle RTX~6000D GPUs (0\% util, $<500$~MiB VRAM).

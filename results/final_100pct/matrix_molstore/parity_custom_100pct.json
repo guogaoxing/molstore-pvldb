@@ -1,0 +1,150 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q1",
+      "ref_row_count": 64,
+      "ref_sha256": "3db45532b198cce87cd65080d19dd2e49ef6c50628c89953281725a6c61e33c8",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q10",
+      "ref_row_count": 16343,
+      "ref_sha256": "11ef33ab79c99783c05db449872aa0f51475a5525dcd66ac2ecbafa7e72aec0c",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q11",
+      "ref_row_count": 50,
+      "ref_sha256": "8edb302a238f8276f6b24629822b514fab78939cba63fe5a23377e4636d9f1a9",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q2",
+      "ref_row_count": 8,
+      "ref_sha256": "e1e1a6ab8118343d8e55b9448f5472c8856c83823c826911e96f93536768aaab",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q3",
+      "ref_row_count": 1114227,
+      "ref_sha256": "132881fd02f5648cc69b7a11597a7f21b65b5c9ea878615716a6a13d3445106a",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4a",
+      "ref_row_count": 1000,
+      "ref_sha256": "ce91d76849bf0b92f73bd20278d0d1f945b95add3d2031c2ed7d4a5de1b48903",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q4b",
+      "ref_row_count": 983,
+      "ref_sha256": "99b8b319658e3a0cdc20b24ae52f7f7a8c1c4e865564ee1b7b8a36f6ecd44bb0",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q5",
+      "ref_row_count": 500,
+      "ref_sha256": "6f087f64e4294f21a62c14dfa71de7672de1f955eeec1fc986ce714d1e274a53",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q6",
+      "ref_row_count": 720413,
+      "ref_sha256": "8774529697330e610e267ef828caadee3fa3596d21686c61ec533669295964a8",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q7",
+      "ref_row_count": 153380,
+      "ref_sha256": "d79b821f6c071407d0e341c713dd870d9c7b5d5ac940468b796bc8207fba7b05",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q8",
+      "ref_row_count": 82,
+      "ref_sha256": "81f3f84f1a2bc9e25e452cebbfba7d96f63bf5136cf1aff413520888f6d050a1",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    },
+    {
+      "engines_checked": [
+        "molstore"
+      ],
+      "mismatches": [],
+      "passed": true,
+      "query_id": "Q9",
+      "ref_row_count": 149406,
+      "ref_sha256": "0deb99378d563f88f57dae78df1066bd4cfc5c1839ddb242c26513ea33f835bc",
+      "reference_engine": "molstore",
+      "slice": "100pct"
+    }
+  ],
+  "reference_engine": "parquet_naive"
+}

@@ -1,0 +1,10 @@
+{
+  "db_dir": "/n1_ssd3/users/gaoxing.guo/pdb_pvldb/engines/molstore/slice_1pct",
+  "checked": 200,
+  "elapsed_sec": 50.888,
+  "status_counts": {
+    "exact_match": 200
+  },
+  "max_dev_exact_angstrom": 0.0008526591049355194,
+  "sample_mismatches": []
+}

@@ -1,0 +1,13 @@
+{
+  "entries_sampled": 2000,
+  "atoms_benchmarked": 11710972,
+  "avx512_available": true,
+  "codecs": [
+    {"codec": "Raw_float64", "raw_bytes": 281063328, "compressed_bytes": 281063328, "ratio": 1.0000, "bytes_per_atom": 24.0000, "encode_gb_s": 27.2010, "decode_f64_gb_s": 27.2010, "decode_f32_gb_s": 27.2010, "max_abs_error": 0.0000e+00, "ulp_mismatches": 0, "gt_1e4_mismatches": 0},
+    {"codec": "Zstd_L3_float64", "raw_bytes": 281063328, "compressed_bytes": 119405299, "ratio": 2.3539, "bytes_per_atom": 10.1960, "encode_gb_s": 0.2571, "decode_f64_gb_s": 0.9991, "decode_f32_gb_s": 0.9991, "max_abs_error": 0.0000e+00, "ulp_mismatches": 0, "gt_1e4_mismatches": 0},
+    {"codec": "BinaryCIF_x1000_Zstd", "raw_bytes": 281063328, "compressed_bytes": 61539781, "ratio": 4.5672, "bytes_per_atom": 5.2549, "encode_gb_s": 1.5093, "decode_f64_gb_s": 3.6385, "decode_f32_gb_s": 3.6385, "max_abs_error": 5.0000e-04, "ulp_mismatches": 1799865, "gt_1e4_mismatches": 1449693},
+    {"codec": "ALP_Adaptive_FOR", "raw_bytes": 281063328, "compressed_bytes": 72540496, "ratio": 3.8746, "bytes_per_atom": 6.1942, "encode_gb_s": 0.2926, "decode_f64_gb_s": 33.9727, "decode_f32_gb_s": 33.9727, "max_abs_error": 0.0000e+00, "ulp_mismatches": 0, "gt_1e4_mismatches": 0},
+    {"codec": "CA_StarDelta_Scalar", "raw_bytes": 281063328, "compressed_bytes": 64496222, "ratio": 4.3578, "bytes_per_atom": 5.5073, "encode_gb_s": 0.2405, "decode_f64_gb_s": 9.4537, "decode_f32_gb_s": 10.3202, "max_abs_error": 0.0000e+00, "ulp_mismatches": 0, "gt_1e4_mismatches": 0},
+    {"codec": "CA_StarDelta_AVX512", "raw_bytes": 281063328, "compressed_bytes": 64496222, "ratio": 4.3578, "bytes_per_atom": 5.5073, "encode_gb_s": 0.2405, "decode_f64_gb_s": 9.9187, "decode_f32_gb_s": 11.3259, "max_abs_error": 0.0000e+00, "ulp_mismatches": 0, "gt_1e4_mismatches": 0}
+  ]
+}

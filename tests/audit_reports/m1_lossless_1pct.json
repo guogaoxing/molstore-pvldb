@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "elapsed_sec": 46.11,
+  "slice": "1pct",
+  "n_entries_audited": 2531,
+  "total_atoms_audited": 83655794,
+  "coverage": {
+    "n_high_precision_gt3dec": 458,
+    "n_multi_model_nmr": 263,
+    "n_with_hetatm": 2157,
+    "n_with_nucleic": 190,
+    "n_with_anisotrop_verified": 886
+  },
+  "molstore_bit_exact_stats": {
+    "n_passed": 2531,
+    "n_failed": 0,
+    "max_coord_ulp": 0,
+    "max_coord_abs": 0.0,
+    "max_bfac_ulp": 0,
+    "max_occ_ulp": 0,
+    "max_aniso_ulp": 0
+  },
+  "bcif_precision_loss_summary": {
+    "n_bcif_audited": 2531,
+    "n_row_mismatch": 0,
+    "n_entries_coord_corrupted": 416,
+    "pct_entries_coord_corrupted": 16.436,
+    "total_atoms_coord_corrupted": 3868404,
+    "max_coord_abs_err_angstrom": 0.0005000000001018634,
+    "n_entries_bfac_corrupted": 455,
+    "max_bfac_abs_err": 0.005000000000052296
+  },
+  "sample_failures": []
+}

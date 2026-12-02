@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "results_dir": "c:\\Users\\guo\\Desktop\\Geminicoding\\molstore_pvldb\\results\\parity_1pct_m1",
+  "n_records_audited": 192,
+  "cold_records_audited": 192,
+  "cold_records_verified": 192,
+  "placeholder_hits": 0,
+  "n_failures": 0,
+  "n_warnings": 0,
+  "baseline_tuning_audit": {},
+  "failures": [],
+  "warnings": []
+}

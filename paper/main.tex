@@ -1,0 +1,123 @@
+% PVLDB Vol. 20 (VLDB 2027) Regular Research Track — Single-Blind Submission
+% Strict page budget: <= 12 pages body (including appendices/acknowledgements); unlimited references.
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/guogaoxing/molstore-pvldb}
+
+% Additional publication packages (avoid option clashes with acmart v2.19)
+\usepackage{mathtools}
+\usepackage{subcaption}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{balance}
+\usepackage{microtype}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}{Definition}
+
+% Consistent typography & system macros
+\newcommand{\sys}{\textsc{MolStore}}
+\newcommand{\bench}{\textsc{PDBBench}}
+\newcommand{\codec}{\texttt{CA-StarDelta}}
+\newcommand{\mstr}{\texttt{MSTR}}
+\newcommand{\ang}{\,\text{\AA}}
+\newcommand{\se}{\mathrm{SE}(3)}
+\newcommand{\so}{\mathrm{SO}(3)}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\etal}{\textit{et~al.}}
+\newcommand{\para}[1]{\par\vskip 1.5pt\noindent\textbf{#1.}\hspace{0.32em}}
+
+% Allow clean line breaks after underscores in code identifiers (eliminates overfull hboxes)
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\sloppy
+
+% Clean, PVLDB-compliant non-negative float & caption spacing (no negative skips or \vspace hacks)
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1pt}
+\setlength{\dbltextfloatsep}{6.5pt plus 1.5pt minus 1pt}
+\setlength{\dblfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1pt}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\textfraction}{0.06}
+
+% Standard compact list spacing
+\setlist[itemize]{leftmargin=1.15em, topsep=1.5pt, itemsep=0.8pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.25em, topsep=1.5pt, itemsep=0.8pt, parsep=0pt}
+
+% Auto-generated verified empirical macros (ZERO hand-typed numbers!)
+\input{generated_macros}
+
+\begin{document}
+
+\title{\sys{}: A Symmetry-Aware, Skew-Adaptive Columnar Storage and Query Engine for Full-Scale 3D Macromolecular Corpora}
+
+% Single-blind author/affiliation block (PVLDB Vol. 20 requires author names & affiliations on page 1)
+\author{Gaoxing Guo}
+\affiliation{%
+  \institution{Research Institute of Intelligent Complex Systems, Fudan University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{22210700110@m.fudan.edu.cn}
+
+\author{Siqi Sun}
+\authornote{Corresponding author.}
+\affiliation{%
+  \institution{Research Institute of Intelligent Complex Systems, Fudan University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{siqisun@fudan.edu.cn}
+
+\begin{abstract}
+Structural biology and biomolecular AI now query and train over the full Protein Data Bank (PDB), yet data management remains trapped on archival ASCII mmCIF files or ad-hoc tensor dumps.
+We present the first full-scale empirical systems characterization of the 2026 PDB (\CorpusTotalGB{}~GB, \CorpusTotalFiles{} files, \CorpusTotalAtomsB{}B atoms), exposing five coupled pathologies: (i)~a \CorpusAsmSharePct{}\% (\CorpusAsmGB{}~GB) \emph{materialized assembly tax} replaceable by \CorpusSymMetaGB{}~GB of rigid symmetry operators (\CorpusSymMetaRatio{}$\times$); (ii)~a \emph{5--6 decimal precision trap} (\CorpusHighPrecPct{}\% of coordinates across \CorpusHighPrecEntries{} entries, \CorpusHighPrecEntriesPct{}\% of PDB) where official RCSB BinaryCIF corrupts \BcifFullLossyCoordsM{}M coordinates and \BcifFullLossyBfacM{}M B-factors, paired with \CorpusAnisoGB{}~GB of cold anisotropic tensors; (iii)~\CorpusSkewRatio{}$\times$ heavy-tail skew; (iv)~a 95\% CPU parse wall (\ProbeParseSlowdownCold{}$\times$ slower than NVMe) with 2D-only spatial indexes; and (v)~an OLAP-vs-ML duality duplicating \LegacyPtFilesK{}K tiny \texttt{.pt} files.
+
+We design \sys{}, a C++20/AVX-512 columnar engine combining: (1)~\emph{Virtual Assembly Algebra} with perturbation-bounded exact $\se$ cofactor-inverse pushdown and orbit deduplication; (2)~\codec{}, a 0-ULP adaptive-exponent residue-anchored star-delta AVX-512 codec with atom-role tiering and isolated cold streams; (3)~a \emph{Skew-Adaptive Two-Tier Layout} pairing 4\,KB single-\texttt{pread} micro-frames ($<$64K atoms) with 3D Morton tiles; and (4)~zero-copy Arrow/DuckDB SQL, 3D spatial joins, and PyTorch packing.
+On 100\% PDB, \sys{} stores the canonical structured asymmetric-unit schema (\texttt{\_atom\_site}, \texttt{\_atom\_site\_anisotrop}, and symmetry catalog; non-query archival text headers remain outside the relational schema) in \MolStoreTotalGB{}~GB (\MolStoreBytesPerAtom{}~B/atom)---\MolStoreVsPqExpertSizeX{}$\times$ smaller than Morton Parquet-Expert (\ParquetExpertGB{}~GB, \ParquetExpertBpa{}~B/atom), \MolStoreRatioAsym{}$\times$ than raw asym mmCIFs (\CorpusAsymGB{}~GB), and \MolStoreRatioTotal{}$\times$ vs.\ the \CorpusTotalGB{}~GB corpus by virtualizing \CorpusAsmGB{}~GB of assemblies via rigid $\se$ semantics (within wwPDB's $0.000866\ang$ rounding bound).
+Audits verify 0-ULP bit-exactness (\AuditLosslessEntries{} entries, \AuditLosslessAtomsM{}M atoms) and exact per-atom symmetry-copy multiset equality (0~FN/FP/dup) across \AuditAsmSphereQueries{} $\se$ sphere queries (incl.\ \AuditAsmBoundaryQueries{} $\pm 10^{-4}\ang$ boundary probes), yielding \HeadlineSpeedupColdMin{}--\HeadlineSpeedupColdMax{} cold speedups over Parquet-Expert (\HeadlineSpeedupQEight{} Q8, \HeadlineSpeedupQNine{} Q9, \HeadlineSpeedupQTen{} Q10; \HeadlineNfsSpeedup{} on 50G NFSv4.2) and \HeadlineMLOneSpeedup{}--\MLThreeVsPqEX{} GPU dataloading speedups across 11 engines on \bench{}.
+\end{abstract}
+
+\maketitle
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+\input{sections/sec1_intro}
+\input{sections/sec2_characterization}
+\input{sections/sec3_storage_codec}
+\input{sections/sec4_symmetry_spatial}
+\input{sections/sec5_execution_bridge}
+\input{sections/sec6_benchmark}
+\input{sections/sec7_evaluation}
+\input{sections/sec8_related_work}
+\input{sections/sec9_discussion}
+
+\begin{acks}
+Supported by institutional HPC resources. We thank wwPDB and the Gemmi, DuckDB, Vortex, Lance, ClickHouse, and PostGIS communities.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

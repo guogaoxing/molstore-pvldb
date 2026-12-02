@@ -1,0 +1,101 @@
+\section{Storage Architecture \& \codec{} Codec}
+\label{sec:storage}
+
+Figure~\ref{fig:arch} illustrates the \sys{} (\mstr{} v1) storage architecture.
+A \sys{} database directory comprises four physically separated, immutable file groups:
+(i)~a single \texttt{mmap}-resident binary catalog \texttt{catalog.mstr} (\MolStoreCatalogGB{}~GB at 100\% PDB),
+(ii)~Tier-A micro-frame containers \texttt{tier\_a\_*.mstr} (\MolStoreTierAGB{}~GB),
+(iii)~Tier-B spatially tiled containers \texttt{tier\_b\_*.mstr} (\MolStoreTierBGB{}~GB), and
+(iv)~isolated cold anisotropic tensor containers \texttt{anisotrop\_*.mstr} (\MolStoreAnisoGB{}~GB).
+All multi-threaded reads issue lock-free positional \texttt{pread()} syscalls over shared container file descriptors.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_architecture.pdf}
+  \Description{Vector scientific chart.}
+  \caption{\sys{} (\mstr{} v1) system architecture. A \MolStoreCatalogGB{}~GB \texttt{mmap} catalog resolves metadata, modality, and $\se$ AABB pruning in RAM; Skew-Adaptive Two-Tier containers pair 4\,KB-aligned single-\texttt{pread} Tier-A micro-frames with 3D Morton Tier-B spatial tiles; inside each frame/tile, hierarchical atom-role streams expose a contiguous \texttt{tier01\_prefix\_len} backbone slice compressed with our 0-ULP AVX-512 \codec{} codec.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{\texttt{mmap}-Resident Catalog \& O(1) Directory}
+\label{sec:catalog}
+
+To eliminate wasted parses (\CurationWastedPct{}\%) and enable zero-I/O metadata/symmetry pruning, \texttt{catalog.mstr} begins with a 256-byte \texttt{CatalogHeader} followed by 8-byte aligned fixed-width arrays mapped directly into RAM:
+\begin{itemize}
+  \item \texttt{EntryDir[N]} (128~B, \MolStoreEntryDirMB{}~MB for \CorpusAsymFiles{} entries) + power-of-2 FNV-1a hash index on \texttt{pdb\_id}: method, resolution (m\AA), release date, 8-bit modality mask (\texttt{PL}, \texttt{PP}, \texttt{ABAG}, \texttt{PEPP}, \texttt{PDNA}, \texttt{PRNA}, \texttt{RNA\_SM}, \texttt{DNA\_SM}), container ID, 4\,KB-aligned \texttt{frame\_offset}/\texttt{length}, \texttt{tier01\_prefix\_len}, tier counts, and entry 3D AABB.
+  \item \texttt{ChainMeta} (64~B, \MolStoreNumChainsM{}M rows): polymer type, SEQRES/resolved counts, and chain 3D AABB for in-RAM $\se$ pruning.
+  \item \texttt{EntityMeta} (32~B, \MolStoreNumEntitiesM{}M), \texttt{ModResMeta} (40~B, \MolStoreNumModResK{}K), and \texttt{HetAtmSummary} (56~B, \MolStoreNumHetSumM{}M): per-ligand heavy-atom count, 120-CCD buffer flag, and ligand 3D AABB.
+  \item \texttt{SymOp} (120~B, \MolStoreNumSymOpsK{}K pre-composed \texttt{float64} $(R_k,t_k)$), \texttt{AsmSpec} (40~B, \AuditAsmSpecsTotal{} assemblies), \texttt{AsmInstance} (8~B, \AuditAsmInstTotalM{}M pairs; \MolStoreSymBinGB{}~GB binary total), and \texttt{AnisotropDir} (24~B, \CorpusAnisoEntries{} cold pointers).
+\end{itemize}
+Mapping the 100\% catalog takes \MolStoreMmapOpenMs{}~ms; Q1, Q2, and Q11 pre-filtering execute entirely in RAM without touching coordinate containers.
+
+\subsection{Skew-Adaptive Two-Tier Physical Layout}
+\label{sec:twotier}
+
+To resolve the \CorpusSkewRatio{}$\times$ heavy-tail conflict between high-IOPS ML random access and mega-complex spatial sub-volume pruning, \sys{} partitions entries at an empirical threshold $\tau = 65{,}536$ atoms ($\approx$1~MB compressed):
+
+\para{Tier-A: 4\,KB-Aligned Micro-Packed Frames ($N_{\text{atoms}} < \tau$)}
+Capturing \MolStoreTierAEntries{} entries (\MolStoreTierAPct{}\% of PDB, \MolStoreTierAGB{}~GB across 128 containers capped at 256~MB target), each Tier-A entry is serialized as a self-contained micro-frame aligned to a 4,096-byte NVMe sector boundary.
+A random complex fetch (Q4, ML1--ML3) executes in a \emph{single} \texttt{pread(fd, buf, frame\_len, frame\_offset)}---zero cross-entry row-group read amplification and zero small-file inode/metadata thrashing.
+Moreover, because streams are ordered by structural tier (\S\ref{sec:tiering}), backbone-only queries issue a single truncated \texttt{pread} of length \texttt{tier01\_prefix\_len}, skipping sidechains, ligands, waters, B-factors, and auxiliary columns at the NVMe block boundary.
+
+\para{Tier-B: 3D Morton Residue-Granular Spatial Tiles ($N_{\text{atoms}} \ge \tau$)}
+The remaining \MolStoreTierBEntries{} mega-complexes (\MolStoreTierBPct{}\% of entries, yet \MolStoreTierBCoordSharePct{}\% of coordinate container bytes at \MolStoreTierBGB{}~GB) cannot be read monolithically during pocket or spherical sub-volume queries (Q8, Q10).
+\sys{} encodes every residue's Tier-0 anchor $(x,y,z)$ into a 63-bit 3D Morton (Z-order) key~\cite{morton1966computer} (21 bits/axis normalized to the entry's 3D AABB, accelerated via BMI2 \texttt{\_pdep\_u64}), sorts residues in Z-order while keeping all atoms of each residue together (preserving star-delta locality!), and packs contiguous chunks targeting $6{,}144$ atoms per spatial tile.
+At each Tier-B entry's \texttt{frame\_offset} sits a compact 32-byte \texttt{TierBHeader}, a shared \texttt{LocalDict}, and an array of 64-byte \texttt{SpatialTileDir} descriptors storing each tile's file offset, length, \texttt{tier01\_prefix\_len}, exact 3D AABB, 64-bit \texttt{chain\_bitmap}, and 64-bit 2-hash \texttt{comp\_bloom64} filter over residue/ligand CCD names.
+During a 3D spherical or ligand query, \sys{} reads only the tiny tile directory, prunes non-overlapping tiles in all three dimensions ($X, Y, Z$), and issues targeted \texttt{pread} calls solely for surviving tiles.
+
+\para{Cold Stream Isolation}
+All \CorpusAnisoRowsM{}M \texttt{\_atom\_site\_anisotrop} rows (\CorpusAnisoEntries{} entries) are Zstd-compressed into dedicated \texttt{anisotrop\_*.mstr} containers (\MolStoreAnisoGB{}~GB) referenced solely via \texttt{AnisotropDir}.
+Coordinate and ML scans never open or fault a single page of these files, verified via \texttt{mincore(2)} (\S\ref{sec:eval}).
+
+\subsection{Hierarchical Atom-Role Tiering}
+\label{sec:tiering}
+
+Inside every Tier-A frame and Tier-B tile, a 136-byte \texttt{FrameHeader} indexes ten contiguous sub-streams (\texttt{StreamSpan[10]}):
+(0)~\texttt{LocalDict} (per-entry compact string dictionary for residue, atom, element, chain, altloc, insertion code, and exact raw formal-charge strings),
+(1)~\texttt{ChainTable},
+(2)~\texttt{ResidueTable} (24~B/residue recording \texttt{anchor\_tier0\_idx} and Tier-1/2 atom counts),
+(3)~\textbf{Tier-0 Anchors} (\texttt{CA} for proteins; \texttt{P}/\texttt{C4'} for nucleic acids),
+(4)~\textbf{Tier-1 Backbone} (\texttt{N,C,O} for proteins; \texttt{O5',C5',C3',O3'} for nucleic acids)---\emph{ending the \texttt{tier01\_prefix\_len} boundary}---followed by
+(5)~\textbf{Tier-2 Sidechains},
+(6)~\textbf{Tier-3 Non-Water HETATMs},
+(7)~\textbf{Tier-4 Waters (\texttt{HOH/DOD})},
+(8)~\textbf{B-factors \& Occupancies}, and
+(9)~\textbf{Auxiliary Columns} (sparse \texttt{alt\_id}, \texttt{ins\_code}, \texttt{formal\_charge}, \texttt{auth\_*} overrides, \texttt{atom\_site.id}, \texttt{model\_num}, and \texttt{orig\_row\_idx}).
+A 1-bit \texttt{is\_primary\_alt} flag packed alongside Tier-0--3 descriptors lets spatial queries (Q6, Q7, Q9, Q10) filter primary alternate locations (\texttt{NULL/''/'A'}) without reading Stream~9, while \texttt{orig\_row\_idx} restores the exact original mmCIF row order on demand for 100\% lossless round-trips (Q5).
+
+\subsection{Adaptive-Exponent AVX-512 \codec{} Codec}
+\label{sec:codec}
+
+General-purpose float codecs either destroy precision on 5--6 decimal PDB entries (BinaryCIF), stall on serial entropy decoding (Zstd at \CodecZstdDecGBS{}~GB/s), or ignore covalent molecular geometry (ALP~\cite{afroozeh2024alp} FOR encodes absolute coordinates spanning up to $522\ang$, wasting 3--5 bits/coord).
+\sys{} introduces \codec{}, operating over 512-value blocks ($32 \times 16$-lane AVX-512 vectors, zero word-padding waste) in Structure-of-Arrays $(x,y,z)$ layout:
+
+\para{Step 1: Per-Block Adaptive Decimal Exponent Selection}
+Inspired by ALP~\cite{afroozeh2024alp}, for each 512-value block we evaluate candidate decimal exponents $e \in \{3, 5, 6\}$ for coordinates (and $e \in \{2, 3, 5\}$ for B-factors).
+A double $v$ quantizes bit-exactly at exponent $e$ iff $\mathrm{bits}(\mathrm{double}(\mathrm{llround}(v \cdot 10^e)) / 10^e) = \mathrm{bits}(v)$.
+We greedily select the smallest $e$ with $\le 1\%$ exceptions (hitting $e=3$ on 90.35\% of blocks and $e \in \{5,6\}$ on the 9.65\% high-precision blocks), falling back to raw \texttt{float64} if $>40\%$ exceptions occur.
+Any remaining non-exact values are recorded in a sparse IEEE-754 exception patch list $(\mathrm{uint16\_t\;idx}, \mathrm{uint64\_t\;bits})$ with inline delta $0$ so outliers never inflate block bit-width.
+Across all $8.95\text{B}$ scalar coordinates of the 100\% PDB corpus, only \MolStoreCoordExcCount{} (\MolStoreCoordExcPct{}\%) trigger IEEE-754 patches---guaranteeing \textbf{0-ULP bit-exact reconstruction}.
+
+\para{Step 2: Residue-Anchored Star-Delta vs.\ Sequential Delta}
+Tier-0 anchors (\texttt{CA/P}), HETATMs, and waters use sequential integer deltas $d_i = q_i - q_{i-1}$ (capturing $\approx 3.8\ang$ $\mathrm{CA}$--$\mathrm{CA}$ peptide spacing).
+Crucially, \textbf{Tier-1 backbone (\texttt{N,C,O}) and Tier-2 sidechain atoms}---representing \MolStoreStarDeltaPolyPct{}\% of all polymer atoms---are encoded as \emph{independent star-deltas} relative to their parent residue's Tier-0 anchor:
+\begin{equation}
+  d_i = q_i - \mathrm{RNE}(a_{p(i)} \cdot 10^e),
+  \label{eq:stardelta}
+\end{equation}
+where $a_{p(i)}$ is the parent residue's decoded anchor coordinate and $\mathrm{RNE}$ denotes IEEE-754 round-to-nearest-even (\texttt{\_mm\_cvtsd\_si32}).
+Because every sidechain atom lies within $\le 7.5\ang$ of its parent \texttt{CA} (typically $\le 1.5\ang$ for \texttt{N,C,O}), star-deltas achieve tightly bounded bit-widths (12--14 bits at $e=3$) while \textbf{completely eliminating cross-residue sequential dependencies}: all 16 lanes of an AVX-512 register decode in parallel, and arbitrary residue subsets decode in $O(1)$ without prefix-summing prior residues.
+
+\para{Step 3: Quantile-Trimmed FOR \& 16-Lane AVX-512 Bit-Packing}
+Covalent chain breaks or disordered loops occasionally inject a single large jump ($>50\ang$) into a 512-value block, which would inflate naive frame-of-reference (FOR) bit-width for all 512 lanes.
+\codec{} evaluates symmetric outlier trim counts $k \in \{0,1,2,4,8,16,24\}$ over sorted block deltas, minimizing exact byte cost $\mathrm{BP16}(n, w) + 10 \cdot n_{\text{out}}$ by patching the $n_{\text{out}}$ outlier deltas into a compact $(\mathrm{uint16\_t}, \mathrm{int64\_t})$ patch array.
+In-range deltas $u_i = d_i - d_{\min} \in [0, 2^w-1]$ are vertically interleaved across 16 parallel 32-bit lanes (FastLanes-style~\cite{afroozeh2023fastlanes}), enabling branchless 512-bit SIMD unpack (\texttt{\_mm512\_srli\_epi32} / \texttt{\_mm512\_or\_si512}), 16-wide integer addition with cached residue anchors, and vectorized conversion to exact \texttt{float64} (\texttt{\_mm512\_div\_pd}) or direct ML-ready \texttt{float32} (\texttt{\_mm512\_mul\_ps}).
+
+\para{Lossless Non-Coordinate Codecs}
+Occupancy (\CorpusOccOnePct{}\% equal to $1.00$) uses exact 64-bit IEEE-754 RLE; B-factors use adaptive sequential delta ($e \in \{2,3,5\}$); sparse optional columns (\texttt{alt\_id}, \texttt{ins\_code}, \texttt{formal\_charge}, $<0.7\%$ non-null) store only non-default indices and values; and integer sequence/row indices (\texttt{auth\_seq\_id}, \texttt{label\_seq\_id}, \texttt{orig\_row\_idx}) use \textbf{bijective modular $\Z/2^{32}\Z$ delta + ZigZag} encoding:
+\[
+  \Delta u_i = (u_i - u_{i-1}) \bmod 2^{32}, \quad z_i = (\Delta u_i \ll 1) \oplus (-(\Delta u_i \gg 31)),
+\]
+followed by 16-lane AVX-512 bit-packing. Operating strictly in $\Z/2^{32}\Z$ guarantees 100\% bit-exact round-trips even across negative residue numbers (\texttt{auth\_seq\_id} $<0$) and \texttt{INT32\_MIN} null sentinels without overflow UB.

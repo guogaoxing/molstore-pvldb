@@ -1,0 +1,484 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{anyfontsize}
+\usepackage[tt=false]{libertine}
+\usepackage[varqu,varl,scale=0.92]{inconsolata}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds, decorations.pathreplacing, shapes.geometric}
+
+% --- Cohesive PVLDB / SIGMOD Systems Palette (restrained 2-hue + cold accent) ---
+\definecolor{navyDark}{HTML}{1B365D}
+\definecolor{navyMid}{HTML}{335C85}
+\definecolor{navyFill}{HTML}{F2F6FA}
+\definecolor{navyTint}{HTML}{DCE7F3}
+
+\definecolor{tealDark}{HTML}{0E625B}
+\definecolor{tealMid}{HTML}{1F8A7E}
+\definecolor{tealFill}{HTML}{EFF8F7}
+\definecolor{tealTint}{HTML}{D4EFEA}
+
+\definecolor{amberDark}{HTML}{92400E}
+\definecolor{amberMid}{HTML}{B45309}
+\definecolor{amberFill}{HTML}{FEF8F0}
+\definecolor{amberTint}{HTML}{FDE7C8}
+
+\definecolor{crimson}{HTML}{B91C1C}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{slateLine}{HTML}{94A3B8}
+\definecolor{panelBg}{HTML}{F8FAFC}
+\definecolor{panelBorder}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.08cm, y=1.05cm,
+  font=\sffamily\fontsize{6.6}{7.8}\selectfont,
+  >=Stealth,
+  card/.style={
+    draw=#1, line width=0.65pt, rounded corners=2.6pt,
+    fill=white, inner sep=0pt
+  },
+  subcard/.style={
+    draw=#1, line width=0.5pt, rounded corners=1.8pt,
+    inner sep=0pt
+  },
+  flow/.style={
+    ->, line width=0.85pt, draw=navyDark, rounded corners=2pt
+  },
+  tflow/.style={
+    ->, line width=0.85pt, draw=tealDark, rounded corners=2pt
+  },
+  dflow/.style={
+    ->, line width=0.7pt, draw=muted, densely dashed, rounded corners=2pt
+  },
+  tag/.style={
+    font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont,
+    inner xsep=2.6pt, inner ysep=1.2pt, rounded corners=1.3pt
+  },
+  hdr/.style={
+    font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=ink
+  },
+  subtxt/.style={
+    font=\sffamily\fontsize{5.9}{7.1}\selectfont, text=muted
+  }
+]
+
+% ==========================================================================
+% CANVAS: ~19.2 cm wide x 8.7 cm tall (scales cleanly to \textwidth = 17.78 cm)
+% Crisp, zero-overlap, SIGMOD/PVLDB Best-Paper visual hierarchy
+% ==========================================================================
+
+% Subtle rotated layer rail labels on left margin
+\node[rotate=90, anchor=center, font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=slateLine]
+  at (-0.30, 7.83) {EXECUTION};
+\node[rotate=90, anchor=center, font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=slateLine]
+  at (-0.30, 4.28) {STORAGE (\texttt{MSTR})};
+\node[rotate=90, anchor=center, font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=slateLine]
+  at (-0.30, 1.22) {FRAME / CODEC};
+
+% ==========================================================================
+% BAND 1 (TOP): INGESTION -> SYMMETRY & SPATIAL ENGINE -> EXECUTION BRIDGE
+% y = 5.75 .. 8.15
+% ==========================================================================
+
+% --- 1A. LPT Parallel Ingestor (x = 0.00 .. 3.65) ---
+\draw[card=navyMid, fill=panelBg] (0.00, 6.63) rectangle (3.65, 9.00);
+\fill[navyDark, rounded corners=2pt] (0.00, 8.60) rectangle (3.65, 9.00);
+\fill[navyDark] (0.00, 8.60) rectangle (3.65, 8.72);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.9}{7.8}\selectfont, text=white]
+  at (0.14, 8.80) {LPT Parallel Ingestor};
+\node[anchor=east, tag, fill=navyTint, text=navyDark]
+  at (3.54, 8.80) {186.6\,s};
+
+% Mini stacked raw CIF icons
+\foreach \dx/\dy in {0.10/0.10, 0.05/0.05, 0.00/0.00} {
+  \draw[draw=slateLine, fill=white, line width=0.45pt, rounded corners=0.8pt]
+    (0.16+\dx, 7.60+\dy) rectangle (1.16+\dx, 8.30+\dy);
+}
+\node[align=center, font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=navyDark]
+  at (0.66, 8.04) {253K \texttt{.cif}};
+\node[align=center, font=\sffamily\fontsize{5.2}{6.0}\selectfont, text=muted]
+  at (0.66, 7.78) {373\,GB asym};
+\draw[->, line width=0.65pt, draw=navyMid] (1.29, 7.96) -- (1.56, 7.96);
+
+% In-process parser mini box
+\draw[subcard=navyMid, fill=white] (1.60, 7.54) rectangle (3.52, 8.44);
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{6.0}{6.9}\selectfont, text=ink]
+  at (1.68, 8.37) {C++20 Gemmi 0.7.5};
+\node[anchor=north west, font=\sffamily\fontsize{5.5}{6.7}\selectfont, text=muted, align=left]
+  at (1.68, 8.10) {Size-desc LPT queue\\0-ULP + \texttt{SymOp} parse};
+
+% Bottom callout bar inside ingestor
+\draw[draw=panelBorder, fill=white, rounded corners=1.4pt, line width=0.45pt]
+  (0.14, 6.76) rectangle (3.52, 7.40);
+\node[align=center, font=\sffamily\fontsize{5.8}{6.9}\selectfont, text=ink]
+  at (1.83, 7.08) {\textbf{924.5\,GB} PDB $\to$ \textbf{48.25\,GB} (\textbf{19.16$\times$})\\
+  \color{muted}\fontsize{5.3}{6.2}\selectfont 551.5\,GB assemblies virtualized (0\% patch)};
+
+% --- 1B. Virtual Symmetry & 3D Spatial Engine (x = 4.05 .. 11.15) ---
+\draw[card=tealDark, fill=tealFill!50!white] (4.05, 6.63) rectangle (11.15, 9.00);
+\fill[tealDark, rounded corners=2pt] (4.05, 8.60) rectangle (11.15, 9.00);
+\fill[tealDark] (4.05, 8.60) rectangle (11.15, 8.72);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.9}{7.8}\selectfont, text=white]
+  at (4.19, 8.80) {Virtual Symmetry Algebra \& 3D Spatial Engine};
+\node[anchor=east, tag, fill=tealTint, text=tealDark]
+  at (11.04, 8.80) {Theorem 1};
+
+% Left schematic inside 1B: SE(3) inverse pushdown geometric diagram (x=4.18..7.35)
+\draw[draw=tealMid!60, fill=white, rounded corners=1.6pt, line width=0.5pt]
+  (4.18, 6.76) rectangle (7.35, 8.48);
+\node[anchor=north, font=\sffamily\bfseries\fontsize{5.8}{6.5}\selectfont, text=tealDark]
+  at (5.76, 8.42) {Exact $\mathrm{SE}(3)$ Inverse Pushdown};
+
+% Assembly space ball (left side of mini-diagram, shifted cleanly below title)
+\draw[draw=slateLine, densely dotted, line width=0.55pt] (4.82, 7.36) circle (0.39);
+\fill[crimson!12, draw=crimson, line width=0.55pt, densely dashed] (4.92, 7.43) circle (0.16);
+\fill[crimson] (4.92, 7.43) circle (0.028);
+\node[font=\sffamily\fontsize{5.1}{5.6}\selectfont, text=crimson] at (4.92, 7.74) {$(q, r)$};
+\node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=muted] at (4.82, 6.87) {Assembly $T_k(X)$};
+
+% Curved inverse arrow T_k^-1 cleanly in whitespace between balls
+\draw[->, line width=0.75pt, draw=tealDark]
+  (5.14, 7.56) to[bend left=20] node[above, yshift=1.0pt, font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=tealDark] {$R_k^{-1}(q-t_k)$} (6.24, 7.56);
+
+% Asymmetric AABB wireframe + hit ball (right side of mini-diagram)
+\draw[draw=navyMid, fill=navyFill, line width=0.55pt] (6.08, 7.06) rectangle (6.92, 7.68);
+\draw[draw=navyMid!70, line width=0.45pt] (6.08, 7.68) -- (6.28, 7.83) -- (7.12, 7.83) -- (6.92, 7.68);
+\draw[draw=navyMid!70, line width=0.45pt] (7.12, 7.83) -- (7.12, 7.21) -- (6.92, 7.06);
+\fill[tealMid!22, draw=tealDark, line width=0.55pt] (6.40, 7.44) circle (0.18);
+\fill[tealDark] (6.40, 7.44) circle (0.028);
+\node[font=\sffamily\fontsize{5.1}{5.7}\selectfont, text=tealDark] at (6.68, 7.17) {$r_{\text{safe}}$};
+\node[font=\sffamily\fontsize{5.1}{5.8}\selectfont, text=navyDark] at (6.58, 6.87) {Asym 3D AABB};
+
+% Right operator stack inside 1B (x=7.48..11.02)
+\draw[subcard=tealMid!65, fill=white] (7.48, 7.94) rectangle (11.02, 8.48);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont, text=ink]
+  at (7.57, 8.32) {1.\,In-RAM AABB \& Orbit Dedup};
+\node[anchor=west, font=\sffamily\fontsize{5.3}{6.1}\selectfont, text=muted]
+  at (7.57, 8.08) {Point-group $T_i^{-1}T_j$ pruning (0.12\,GB ops)};
+
+\draw[subcard=tealMid!65, fill=white] (7.48, 7.35) rectangle (11.02, 7.87);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont, text=ink]
+  at (7.57, 7.71) {2.\,Exact Cofactor $R_k^{-1}$ Filter-Refine};
+\node[anchor=west, font=\sffamily\fontsize{5.3}{6.1}\selectfont, text=muted]
+  at (7.57, 7.48) {$r_{\text{safe}}{=}1.001r{+}0.05\,\text{\AA}$ (0 FN/FP, 6.15K q.)};
+
+\draw[subcard=tealMid!65, fill=white] (7.48, 6.76) rectangle (11.02, 7.28);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont, text=ink]
+  at (7.57, 7.12) {3.\,AVX-512 \texttt{SpatialHashGrid3D}};
+\node[anchor=west, font=\sffamily\fontsize{5.3}{6.1}\selectfont, text=muted]
+  at (7.57, 6.89) {Coarse Tier-0 \texttt{CA} $\to$ Tier-1/2 pockets \& NCIs};
+
+% --- 1C. Zero-Copy Execution Bridge & Consumers (x = 11.55 .. 17.80) ---
+\draw[card=navyDark, fill=navyFill!55!white] (11.55, 6.63) rectangle (17.80, 9.00);
+\fill[navyDark, rounded corners=2pt] (11.55, 8.60) rectangle (17.80, 9.00);
+\fill[navyDark] (11.55, 8.60) rectangle (17.80, 8.72);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.9}{7.8}\selectfont, text=white]
+  at (11.69, 8.80) {Zero-Copy Execution Bridge};
+\node[anchor=east, tag, fill=navyTint, text=navyDark]
+  at (17.69, 8.80) {Arrow C ABI};
+
+% Vertical Arrow C Data Stream bus on left of 1C
+\draw[subcard=navyMid, fill=navyTint!75!white] (11.68, 6.76) rectangle (12.92, 8.48);
+\node[align=center, font=\sffamily\bfseries\fontsize{6.0}{7.0}\selectfont, text=navyDark]
+  at (12.30, 7.94) {Arrow C\\Stream};
+\draw[draw=navyMid!60, line width=0.45pt] (11.78, 7.60) -- (12.82, 7.60);
+\node[align=center, font=\sffamily\fontsize{5.3}{6.4}\selectfont, text=muted]
+  at (12.30, 7.18) {Predicate,\\Tier \&\\AABB Push};
+
+% 3 Consumer cards on right of 1C
+\draw[subcard=navyMid, fill=white] (13.24, 7.95) rectangle (17.66, 8.48);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=ink]
+  at (13.34, 8.32) {DuckDB 2.0.1 SQL Engine};
+\node[anchor=west, font=\sffamily\fontsize{5.3}{6.1}\selectfont, text=muted]
+  at (13.34, 8.09) {\texttt{entries\_arrow()} / \texttt{atoms\_arrow()} (Q1--Q5, Q11)};
+
+\draw[subcard=tealMid, fill=white] (13.24, 7.35) rectangle (17.66, 7.88);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=ink]
+  at (13.34, 7.72) {Vectorized 3D Spatial \& Symmetry API};
+\node[anchor=west, font=\sffamily\fontsize{5.3}{6.1}\selectfont, text=muted]
+  at (13.34, 7.49) {Ligand pockets (Q6), typed NCIs (Q7), Q8--Q10};
+
+\draw[subcard=amberMid, fill=amberFill!55!white] (13.24, 6.76) rectangle (17.66, 7.28);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=ink]
+  at (13.34, 7.12) {PyTorch Zero-\texttt{.pt} DataLoader};
+\node[anchor=west, font=\sffamily\fontsize{5.3}{6.1}\selectfont, text=muted]
+  at (13.34, 6.89) {Direct \texttt{[L,4,3]} AVX-512 pack (ML1--ML3; 0 \texttt{.pt})};
+
+% Clean arrows inside 1C
+\foreach \y in {8.21, 7.61, 7.02} {
+  \draw[->, line width=0.65pt, draw=navyDark] (12.92, \y) -- (13.22, \y);
+}
+
+% Top horizontal bus arrows 1A -> 1B -> 1C
+\draw[flow] (3.65, 7.80) -- (4.03, 7.80);
+\draw[tflow] (11.15, 7.80) -- (11.53, 7.80);
+
+% ==========================================================================
+% BAND 2 (MIDDLE): FOUR PHYSICALLY ISOLATED STORAGE TIERS (MSTR v1, 48.25 GB)
+% y = 2.95 .. 5.20
+% ==========================================================================
+
+% --- 2A. catalog.mstr (x = 0.00 .. 4.18) ---
+\draw[card=navyMid, fill=white] (0.00, 3.14) rectangle (4.18, 5.36);
+\fill[navyFill, rounded corners=2pt] (0.00, 4.96) rectangle (4.18, 5.36);
+\draw[draw=navyMid!50, line width=0.45pt] (0.00, 4.96) -- (4.18, 4.96);
+\node[anchor=west, hdr] at (0.12, 5.16) {\texttt{catalog.mstr}};
+\node[anchor=east, tag, fill=navyTint, text=navyDark] at (4.06, 5.16) {0.84\,GB $\cdot$ mmap};
+
+% Mini memory-mapped fixed-width array strip inside 2A
+\foreach \x/\w/\lbl/\c in {%
+  0.14/0.54/{Hash}/{navyTint},%
+  0.68/0.96/{EntryDir}/{navyFill},%
+  1.64/0.62/{Chain}/{navyTint},%
+  2.26/0.56/{Het}/{navyFill},%
+  2.82/0.68/{SymOp}/{tealTint},%
+  3.50/0.54/{Aniso}/{amberTint}%
+} {
+  \draw[draw=navyMid!65, fill=\c, line width=0.4pt] (\x, 4.40) rectangle (\x+\w, 4.80);
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=ink] at (\x+\w/2, 4.60) {\lbl};
+}
+\node[anchor=north west, subtxt, align=left] at (0.12, 4.28)
+  {$O(1)$ FNV-1a hash + 128\,B \texttt{EntryDir} (32.4\,MB)\\
+   4.25M chains, 3.07M ligands, 455K \texttt{SymOp}\\
+   \textbf{\color{navyDark}Zero disk I/O for Q1, Q2, Q11 filter}};
+
+% --- 2B. Tier-A Micro-Packed Frames (x = 4.50 .. 8.88) ---
+\draw[card=navyDark, fill=white] (4.50, 3.14) rectangle (8.88, 5.36);
+\fill[navyFill, rounded corners=2pt] (4.50, 4.96) rectangle (8.88, 5.36);
+\draw[draw=navyDark!50, line width=0.45pt] (4.50, 4.96) -- (8.88, 4.96);
+\node[anchor=west, hdr] at (4.62, 5.16) {Tier-A Micro-Frames};
+\node[anchor=east, tag, fill=navyTint, text=navyDark] at (8.76, 5.16) {28.79\,GB $\cdot$ 97.7\%};
+
+% Mini 4KB-aligned sector strip inside 2B
+\draw[draw=navyMid!70, fill=panelBg, line width=0.45pt] (4.64, 4.40) rectangle (8.74, 4.78);
+\fill[navyTint] (4.65, 4.41) rectangle (5.46, 4.77);
+\draw[draw=navyDark, line width=0.45pt] (5.46, 4.40) -- (5.46, 4.78);
+\draw[draw=navyMid!60, line width=0.4pt] (6.48, 4.40) -- (6.48, 4.78);
+\fill[navyTint] (6.49, 4.41) rectangle (7.26, 4.77);
+\draw[draw=navyDark, line width=0.45pt] (7.26, 4.40) -- (7.26, 4.78);
+\draw[draw=navyMid!60, line width=0.4pt] (8.12, 4.40) -- (8.12, 4.78);
+\node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=navyDark] at (5.05, 4.59) {T0+T1};
+\node[font=\sffamily\fontsize{5.1}{5.7}\selectfont, text=muted] at (5.97, 4.59) {T2--Aux};
+\node[font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=navyDark] at (6.87, 4.59) {T0+T1};
+\node[font=\sffamily\fontsize{5.1}{5.7}\selectfont, text=muted] at (7.69, 4.59) {T2--Aux};
+\node[font=\sffamily\fontsize{5.2}{5.7}\selectfont, text=muted] at (8.43, 4.59) {$\cdots$};
+\foreach \x in {4.64, 6.48, 8.12} {
+  \draw[draw=navyDark, line width=0.6pt] (\x, 4.78) -- (\x, 4.85);
+}
+\node[anchor=west, font=\sffamily\fontsize{4.9}{5.3}\selectfont, text=navyMid] at (4.68, 4.86) {4\,KB};
+\node[anchor=west, font=\sffamily\fontsize{4.9}{5.3}\selectfont, text=navyMid] at (6.52, 4.86) {4\,KB};
+
+\node[anchor=north west, subtxt, align=left] at (4.62, 4.28)
+  {247,229 entries ($N_{\text{atoms}} < 64\text{K}$), 256\,MB bins\\
+   4\,KB NVMe sector-aligned entry frames\\
+   \textbf{\color{navyDark}Single \texttt{pread()} $O(1)$ full/backbone fetch}};
+
+% --- 2C. Tier-B 3D Morton Spatial Tiles (x = 9.20 .. 13.85) ---
+\draw[card=tealDark, fill=white] (9.20, 3.14) rectangle (13.85, 5.36);
+\fill[tealFill, rounded corners=2pt] (9.20, 4.96) rectangle (13.85, 5.36);
+\draw[draw=tealDark!50, line width=0.45pt] (9.20, 4.96) -- (13.85, 4.96);
+\node[anchor=west, hdr] at (9.32, 5.16) {Tier-B 3D Morton Tiles};
+\node[anchor=east, tag, fill=tealTint, text=tealDark] at (13.73, 5.16) {13.84\,GB $\cdot$ 5,890};
+
+% Real 3D isometric voxel grid schematic on left of 2C
+\begin{scope}[shift={(9.38, 3.44)}, scale=0.33]
+  \draw[draw=slateLine, fill=panelBg, line width=0.45pt] (0,0) rectangle (3,3);
+  \fill[tealTint, draw=tealDark, line width=0.55pt] (1,1) rectangle (2,2);
+  \fill[tealTint, draw=tealDark, line width=0.55pt] (2,1) rectangle (3,2);
+  \foreach \i in {1,2} {
+    \draw[draw=slateLine, line width=0.35pt] (\i,0) -- (\i,3);
+    \draw[draw=slateLine, line width=0.35pt] (0,\i) -- (3,\i);
+  }
+  \draw[draw=slateLine, fill=navyFill!60!white, line width=0.45pt]
+    (0,3) -- (1.05,3.85) -- (4.05,3.85) -- (3,3) -- cycle;
+  \foreach \i in {1,2} {
+    \draw[draw=slateLine, line width=0.3pt] (\i,3) -- (\i+1.05,3.85);
+    \draw[draw=slateLine, line width=0.3pt] (0.35*\i,3+0.283*\i) -- (3+0.35*\i,3+0.283*\i);
+  }
+  \draw[draw=slateLine, fill=panelBg!80!slateLine, line width=0.45pt]
+    (3,0) -- (4.05,0.85) -- (4.05,3.85) -- (3,3) -- cycle;
+  \fill[tealMid!35, draw=tealDark, line width=0.5pt]
+    (3,1) -- (3.35,1.283) -- (3.35,2.283) -- (3,2) -- cycle;
+  \foreach \i in {1,2} {
+    \draw[draw=slateLine, line width=0.3pt] (3,\i) -- (4.05,\i+0.85);
+    \draw[draw=slateLine, line width=0.3pt] (3+0.35*\i,0.283*\i) -- (3+0.35*\i,3+0.283*\i);
+  }
+  \draw[draw=crimson, fill=crimson!14, line width=0.65pt, densely dashed] (2.15, 1.55) circle (0.72);
+  \fill[crimson] (2.15, 1.55) circle (0.10);
+\end{scope}
+\node[font=\sffamily\bfseries\fontsize{5.1}{5.6}\selectfont, text=tealDark] at (10.02, 3.27) {97.4\% pruned};
+
+\node[anchor=north west, subtxt, align=left] at (10.92, 4.84)
+  {Mega-entries ($N_{\text{atoms}} \ge 64\text{K}$)\\
+   63-bit Z-order (\texttt{\_pdep\_u64})\\
+   Residue tiles ($\sim$6K atoms)\\
+   64\,B \texttt{TileDir}: 3D AABB,\\
+   \texttt{chain\_bitmap} + \texttt{bloom64}\\
+   \textbf{\color{tealDark}3D $X/Y/Z$ volume pruning}};
+
+% --- 2D. Cold Anisotrop Stream (x = 14.17 .. 17.80) ---
+\draw[card=amberMid, densely dashed, fill=amberFill!45!white] (14.17, 3.14) rectangle (17.80, 5.36);
+\fill[amberTint!70!white, rounded corners=2pt] (14.17, 4.96) rectangle (17.80, 5.36);
+\draw[draw=amberMid!60, line width=0.45pt] (14.17, 4.96) -- (17.80, 4.96);
+\node[anchor=west, hdr, text=amberDark] at (14.29, 5.16) {Cold \texttt{anisotrop}};
+\node[anchor=east, tag, fill=amberDark, text=white] at (17.68, 5.16) {4.78\,GB};
+
+\foreach \x/\lbl in {%
+  14.30/{aniso\_0},%
+  15.45/{aniso\_1},%
+  16.60/{$\cdots$\,127}%
+} {
+  \draw[draw=amberMid!70, fill=white, rounded corners=1.2pt, line width=0.45pt]
+    (\x, 4.42) rectangle (\x+1.06, 4.78);
+  \node[font=\ttfamily\fontsize{5.2}{5.8}\selectfont, text=amberDark] at (\x+0.53, 4.60) {\lbl};
+}
+\node[anchor=north west, subtxt, align=left] at (14.29, 4.28)
+  {82,695 entries / 501.0M rows\\
+   118.8\,GB raw $\to$ Zstd cold files\\
+   \textbf{\color{amberDark}0 / 1.17M pages (\texttt{mincore})}\\
+   Faulted solely on Q5 demand};
+
+% ==========================================================================
+% SPACIOUS ROUTING HIGHWAY BETWEEN BAND 1 (y=6.63) & BAND 2 (y=5.36)
+% Height = 1.27 units (~1.33 cm): Lower Navy Write Bus (y=5.76),
+% Upper Teal Read Rail (y=6.28), White Halo Crossing Bridges, Inline Pills!
+% ==========================================================================
+% --- Layer 1: Navy Ingest Write Bus (lower rail y = 5.76) ---
+\fill[navyDark] (1.83, 6.63) circle (0.048);
+\draw[line width=0.85pt, draw=navyDark] (1.83, 6.63) -- (1.83, 5.76);
+\draw[flow] (1.83, 5.76) -- (1.83, 5.38);
+\draw[line width=0.85pt, draw=navyDark] (1.83, 5.76) -- (15.98, 5.76);
+\foreach \jx in {1.83, 5.55, 10.35} {
+  \fill[navyDark] (\jx, 5.76) circle (0.042);
+}
+\draw[flow] (5.55, 5.76) -- (5.55, 5.38);
+\draw[flow] (10.35, 5.76) -- (10.35, 5.38);
+\fill[amberMid] (15.98, 5.76) circle (0.042);
+\draw[dflow, draw=amberMid, line width=0.85pt] (15.98, 5.76) -- (15.98, 5.38);
+
+% --- Layer 2: White Halo Bridges where vertical read lines cross Navy y=5.76 ---
+\foreach \bx in {3.20, 7.55, 12.10, 14.78} {
+  \draw[draw=white, line width=3.4pt] (\bx, 5.62) -- (\bx, 5.90);
+}
+
+% --- Layer 3: Teal Query Read Paths (upper rail y = 6.28 -> into 1B at y = 6.61) ---
+\fill[tealDark] (3.20, 5.36) circle (0.048);
+\draw[tflow, line width=0.9pt, rounded corners=3pt] (3.20, 5.36) -- (3.20, 6.28) -- (5.15, 6.28) -- (5.15, 6.61);
+\fill[tealDark] (7.55, 5.36) circle (0.048);
+\draw[tflow, line width=0.9pt] (7.55, 5.36) -- (7.55, 6.61);
+\fill[tealDark] (12.10, 5.36) circle (0.048);
+\draw[tflow, line width=0.9pt, rounded corners=3pt] (12.10, 5.36) -- (12.10, 6.28) -- (9.95, 6.28) -- (9.95, 6.61);
+
+% --- Layer 4: Amber Q5 Demand-Fault Path (2D -> 1C, isolated on right) ---
+\fill[amberMid] (14.78, 5.36) circle (0.048);
+\draw[dflow, draw=amberMid, line width=0.9pt] (14.78, 5.36) -- (14.78, 6.61);
+
+% --- Crisp Inline Pill Labels on Routing Highway ---
+\node[draw=navyMid!70, fill=navyFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=navyDark] at (8.95, 5.76) {Ingest Write Bus (48.25\,GB)};
+\node[draw=tealMid!70, fill=tealFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=tealDark] at (4.18, 6.28) {\texttt{mmap} AABB / SymOp};
+\node[anchor=west, draw=tealMid!70, fill=tealFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=tealDark] at (7.72, 6.22) {Single \texttt{pread()}};
+\node[draw=tealMid!70, fill=tealFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=tealDark] at (11.02, 6.28) {Pruned Morton Tiles};
+\node[anchor=west, draw=amberMid!75, fill=amberFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=amberDark] at (14.94, 6.22) {Q5 Demand Fault};
+
+% ==========================================================================
+% BAND 3 (BOTTOM): ANATOMY OF A FRAME / TILE + CA-STARDELTA AVX-512 CODEC
+% y = 0.00 .. 2.48  (Zoom corridor y = 2.48 .. 3.14, h = 0.66 units)
+% ==========================================================================
+\fill[navyDark] (6.69, 3.14) circle (0.045);
+\draw[->, draw=navyDark, densely dashed, line width=0.75pt] (6.69, 3.14) -- (6.69, 2.50);
+\node[anchor=west, draw=navyMid!65, fill=navyFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.1pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=navyDark] at (6.84, 2.82) {Internal Frame Layout (Tier-A)};
+\fill[tealDark] (11.52, 3.14) circle (0.045);
+\draw[->, draw=tealDark, densely dashed, line width=0.75pt] (11.52, 3.14) -- (11.52, 2.50);
+\node[anchor=west, draw=tealMid!65, fill=tealFill, rounded corners=1.5pt, line width=0.4pt, inner xsep=3pt, inner ysep=1.1pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=tealDark] at (11.67, 2.82) {Internal Tile Layout (Tier-B)};
+\draw[draw=navyMid!75, densely dashed, line width=0.7pt, rounded corners=3pt, fill=panelBg]
+  (0.00, 0.00) rectangle (17.80, 2.48);
+\node[anchor=west, font=\sffamily\bfseries\fontsize{7.0}{8.0}\selectfont, text=navyDark]
+  at (0.18, 2.27) {Inside Each Tier-A Frame / Tier-B Tile: Hierarchical Atom-Role Streams \& 0-ULP AVX-512 \texttt{CA-StarDelta} Codec};
+\node[anchor=east, tag, fill=tealTint, text=tealDark]
+  at (17.65, 2.27) {512-val SoA blocks $\cdot$ 0-ULP exact};
+
+% --- Left 61% (x = 0.16 .. 10.90): Contiguous 10-Stream Frame Byte Layout ---
+\foreach \x/\w/\t/\s/\bc/\fc in {%
+  0.16/1.62/{Header + Dict}/{136\,B hdr\\LocalDict\\24\,B/res}/{slateLine}/{white},%
+  1.83/1.72/{Tier-0: \texttt{CA/P}}/{Seq-Delta\\$e{\in}\{3,5,6\}$\\Anchors}/{navyDark}/{navyFill},%
+  3.60/1.72/{Tier-1: \texttt{N,C,O}}/{Star-Delta\\from \texttt{CA}\\Backbone}/{navyDark}/{navyTint!65!white},%
+  5.37/1.80/{Tier-2: Sidechain}/{Star-Delta\\from \texttt{CA}\\0 cross-res}/{tealDark}/{tealFill},%
+  7.22/1.74/{Tier-3/4: \texttt{HET/H2O}}/{Decoupled\\Skip on\\polymer}/{amberMid}/{amberFill},%
+  9.01/1.86/{B-fac/Occ + Aux}/{RLE Occ\\Mod-$\mathbb{Z}_{32}$\\\texttt{orig\_row\_idx}}/{slateLine}/{white}%
+} {
+  \draw[draw=\bc, fill=\fc, line width=0.55pt, rounded corners=1.8pt]
+    (\x, 0.66) rectangle (\x+\w, 2.04);
+  \node[anchor=north, font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=ink]
+    at (\x+\w/2, 1.98) {\t};
+  \draw[draw=\bc!45, line width=0.35pt] (\x+0.10, 1.66) -- (\x+\w-0.10, 1.66);
+  \node[anchor=center, align=center, font=\sffamily\fontsize{5.6}{6.6}\selectfont, text=muted]
+    at (\x+\w/2, 1.14) {\s};
+}
+
+% Clean non-overlapping under-braces
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, draw=navyDark, line width=0.8pt]
+  (0.18, 0.58) -- (5.30, 0.58)
+  node[midway, below=4.5pt, font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=navyDark]
+  {\texttt{tier01\_prefix\_len}: single partial \texttt{pread()} (Q4b, Q9, ML1/2)};
+
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, draw=muted, line width=0.6pt]
+  (5.42, 0.58) -- (10.85, 0.58)
+  node[midway, below=4.5pt, font=\sffamily\fontsize{5.7}{6.5}\selectfont, text=muted]
+  {Skipped on backbone; lazy load for Q4a, Q5--Q7, ML3};
+
+% --- Right 37% (x = 11.12 .. 17.64): CA-StarDelta Geometric Topology + AVX-512 Register ---
+\draw[draw=tealMid!70, fill=white, rounded corners=2pt, line width=0.55pt]
+  (11.12, 0.14) rectangle (17.64, 2.04);
+
+% Top sub-diagram: Peptide CA Star-Delta graph (y = 0.96 .. 1.98)
+\node[anchor=north west, font=\sffamily\bfseries\fontsize{5.8}{6.5}\selectfont, text=tealDark]
+  at (11.24, 1.99) {Residue-Anchored Star-Delta (0 cross-res dep.)};
+
+% Sleek compact CA backbone nodes shifted down cleanly below title
+\node[circle, draw=navyDark, fill=navyTint, minimum size=13pt, inner sep=0.5pt, font=\sffamily\bfseries\fontsize{5.1}{5.5}\selectfont, text=navyDark]
+  (ca0) at (11.68, 1.16) {$\text{CA}_{r-1}$};
+\node[circle, draw=tealDark, fill=tealDark, minimum size=13pt, inner sep=0.5pt, font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont, text=white]
+  (ca1) at (13.34, 1.16) {$\text{CA}_r$};
+\node[circle, draw=navyDark, fill=navyTint, minimum size=13pt, inner sep=0.5pt, font=\sffamily\bfseries\fontsize{5.1}{5.5}\selectfont, text=navyDark]
+  (ca2) at (14.92, 1.16) {$\text{CA}_{r+1}$};
+
+\draw[->, line width=0.75pt, draw=navyDark] (ca0) -- node[below, yshift=0.5pt, font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=navyDark] {$\Delta_{\text{seq}}$ ($\approx 3.8\text{\AA}$)} (ca1);
+\draw[->, line width=0.75pt, draw=navyDark] (ca1) -- node[below, yshift=0.5pt, font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=navyDark] {$\Delta_{\text{seq}}$} (ca2);
+
+% Star rays cleanly radiating below the y=1.80 title
+\foreach \ang/\dist/\lbl/\sty in {%
+  148/0.54/{N}/{navyMid},%
+  112/0.46/{C}/{navyMid},%
+  72/0.46/{O}/{navyMid},%
+  38/0.58/{$\text{C}_\beta$}/{tealMid},%
+  20/0.94/{$\text{SC}_k$}/{tealMid}%
+} {
+  \coordinate (p) at ($(ca1) + (\ang:\dist)$);
+  \draw[->, line width=0.55pt, draw=\sty] (ca1) -- (p);
+  \node[circle, draw=\sty, fill=white, minimum size=9pt, inner sep=0.4pt, font=\sffamily\bfseries\fontsize{4.7}{5.1}\selectfont, text=\sty] at (p) {\lbl};
+}
+
+% Right annotations cleanly separated from ca2 and header
+\node[anchor=west, align=left, font=\sffamily\fontsize{5.3}{6.3}\selectfont, text=tealDark]
+  at (15.56, 1.32) {Star $\delta_a \le 7.5\text{\AA}$\\12--14 bit/coord\\0.0012\% f64 patch};
+
+% Divider inside codec box
+\draw[draw=panelBorder, line width=0.45pt] (11.24, 0.86) -- (17.52, 0.86);
+
+% Bottom sub-diagram: 16-lane AVX-512 SIMD unpack bar
+\node[anchor=west, font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=navyDark]
+  at (11.24, 0.72) {AVX-512 16-Lane Unpack (\texttt{zmm})};
+\node[anchor=east, font=\sffamily\bfseries\fontsize{5.6}{6.4}\selectfont, text=tealDark]
+  at (17.52, 0.72) {5.51\,B/at $\cdot$ 11.3\,GB/s (\texttt{f32})};
+
+% Draw 16 crisp SIMD lanes
+\foreach \i in {0,...,15} {
+  \pgfmathsetmacro{\lx}{11.26 + \i * 0.391}
+  \draw[draw=navyMid!75, fill=navyFill, line width=0.4pt] (\lx, 0.24) rectangle (\lx+0.355, 0.56);
+  \node[font=\ttfamily\fontsize{4.7}{5.1}\selectfont, text=navyDark] at (\lx+0.177, 0.40) {\i};
+}
+
+\end{tikzpicture}
+\end{document}

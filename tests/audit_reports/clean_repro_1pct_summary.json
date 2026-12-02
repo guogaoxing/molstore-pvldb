@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "scale": "1pct",
+  "clean_slate_empty_base": true,
+  "env_sec": 7,
+  "build_sec": 84,
+  "audit_sec": 240,
+  "total_sec": 331,
+  "lossless": {
+    "status": "PASS",
+    "elapsed_sec": 37.03,
+    "slice": "1pct",
+    "n_entries_audited": 2531,
+    "total_atoms_audited": 83655794,
+    "coverage": {
+      "n_high_precision_gt3dec": 458,
+      "n_multi_model_nmr": 263,
+      "n_with_hetatm": 2157,
+      "n_with_nucleic": 190,
+      "n_with_anisotrop_verified": 886
+    },
+    "molstore_bit_exact_stats": {
+      "n_passed": 2531,
+      "n_failed": 0,
+      "max_coord_ulp": 0,
+      "max_coord_abs": 0.0,
+      "max_bfac_ulp": 0,
+      "max_occ_ulp": 0,
+      "max_aniso_ulp": 0
+    },
+    "bcif_precision_loss_summary": {},
+    "sample_failures": []
+  },
+  "assembly": {
+    "status": "PASS",
+    "elapsed_sec": 201.8,
+    "slice": "1pct",
+    "tol_angstrom": 0.0001,
+    "n_audited": 1999,
+    "n_passed": 1999,
+    "n_failed": 0,
+    "exception_patch_rate_pct": 0.0,
+    "n_patched_in_sample": 0,
+    "global_exception_stats": {
+      "num_entries": 2531,
+      "total_atoms": 83655794,
+      "num_chains": 76499,
+      "num_entities": 12869,
+      "num_modres": 3685,
+      "num_sym_ops": 7508,
+      "num_asm_specs": 3704,
+      "num_asm_instances": 179531,
+      "num_anisotrop_entries": 886,
+      "num_asm_exceptions": 0,
+      "num_tier_a_containers": 44,
+      "num_tier_b_containers": 64,
+      "num_anisotrop_containers": 46
+    },
+    "coord_error_angstrom": {
+      "p50_of_max": 0.0,
+      "p95_of_max": 0.0008447994668155335,
+      "p99_of_max": 0.0008602906485562986,
+      "global_max": 0.0008660254037865226
+    },
+    "se3_sphere_pushdown": {
+      "n_assemblies_checked": 1999,
+      "n_checked": 1999,
+      "n_failed": 0,
+      "identity_multiset_verified_assemblies": 1999,
+      "n_std_queries": 5997,
+      "n_boundary_queries": 3998,
+      "total_queries": 9995,
+      "total_fn": 0,
+      "total_fp": 0,
+      "total_duplicates": 0,
+      "boundary_shell_atoms_1e2": 20854,
+      "boundary_shell_atoms_1e3": 5684,
+      "boundary_shell_fn": 0,
+      "boundary_shell_fp": 0,
+      "gt_bijective_failed": 0,
+      "max_matched_coord_err": 6.53081161378626e-13
+    },
+    "sample_failures": []
+  }
+}

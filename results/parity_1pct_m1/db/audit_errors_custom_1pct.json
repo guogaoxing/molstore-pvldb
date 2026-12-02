@@ -1,0 +1,23 @@
+[
+  {
+    "engine": "parquet_naive",
+    "query_id": "Q11",
+    "cache_mode": "cold",
+    "error": "FAILED COLD IO ASSERTION: auth_read=143941632 B vs expected_min=4096 B (proc=143941632, daemon=0, nvme_corrob=143941632, nfs=0, mincore_after_evict=5.87%, mincore_ok=False, is_daemon=False, is_nfs=False)",
+    "trace": "ack (most recent call last):\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/run_bench.py\", line 99, in run_matrix\n    rec = run_measured_trials(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/metrics.py\", line 261, in run_measured_trials\n    io_audit: IOAuditResult = cold_controller.audit_delta(\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/cold_cache.py\", line 504, in audit_delta\n    raise RuntimeError(note)\nRuntimeError: FAILED COLD IO ASSERTION: auth_read=143941632 B vs expected_min=4096 B (proc=143941632, daemon=0, nvme_corrob=143941632, nfs=0, mincore_after_evict=5.87%, mincore_ok=False, is_daemon=False, is_nfs=False)\n"
+  },
+  {
+    "engine": "parquet_expert",
+    "query_id": "Q11",
+    "cache_mode": "cold",
+    "error": "FAILED COLD IO ASSERTION: auth_read=85053440 B vs expected_min=4096 B (proc=85053440, daemon=0, nvme_corrob=85053440, nfs=0, mincore_after_evict=5.87%, mincore_ok=False, is_daemon=False, is_nfs=False)",
+    "trace": "ceback (most recent call last):\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/run_bench.py\", line 99, in run_matrix\n    rec = run_measured_trials(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/metrics.py\", line 261, in run_measured_trials\n    io_audit: IOAuditResult = cold_controller.audit_delta(\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/cold_cache.py\", line 504, in audit_delta\n    raise RuntimeError(note)\nRuntimeError: FAILED COLD IO ASSERTION: auth_read=85053440 B vs expected_min=4096 B (proc=85053440, daemon=0, nvme_corrob=85053440, nfs=0, mincore_after_evict=5.87%, mincore_ok=False, is_daemon=False, is_nfs=False)\n"
+  },
+  {
+    "engine": "vortex",
+    "query_id": "Q11",
+    "cache_mode": "cold",
+    "error": "FAILED COLD IO ASSERTION: auth_read=948408320 B vs expected_min=4096 B (proc=948408320, daemon=0, nvme_corrob=948408320, nfs=0, mincore_after_evict=5.87%, mincore_ok=False, is_daemon=False, is_nfs=False)",
+    "trace": "ack (most recent call last):\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/run_bench.py\", line 99, in run_matrix\n    rec = run_measured_trials(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/metrics.py\", line 261, in run_measured_trials\n    io_audit: IOAuditResult = cold_controller.audit_delta(\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/n1_ssd3/users/gaoxing.guo/pdb_pvldb/bench_results/harness/bench/cold_cache.py\", line 504, in audit_delta\n    raise RuntimeError(note)\nRuntimeError: FAILED COLD IO ASSERTION: auth_read=948408320 B vs expected_min=4096 B (proc=948408320, daemon=0, nvme_corrob=948408320, nfs=0, mincore_after_evict=5.87%, mincore_ok=False, is_daemon=False, is_nfs=False)\n"
+  }
+]

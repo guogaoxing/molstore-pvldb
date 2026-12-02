@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "elapsed_sec": 410.51,
+  "slice": "1pct",
+  "tol_angstrom": 0.0001,
+  "n_audited": 532,
+  "n_passed": 532,
+  "n_failed": 0,
+  "exception_patch_rate_pct": 0.0,
+  "n_patched_in_sample": 0,
+  "global_exception_stats": {
+    "num_entries": 2531,
+    "total_atoms": 83655794,
+    "num_chains": 76499,
+    "num_entities": 12869,
+    "num_modres": 3685,
+    "num_sym_ops": 7508,
+    "num_asm_specs": 3704,
+    "num_asm_instances": 179531,
+    "num_anisotrop_entries": 886,
+    "num_asm_exceptions": 0,
+    "num_tier_a_containers": 44,
+    "num_tier_b_containers": 64,
+    "num_anisotrop_containers": 46
+  },
+  "coord_error_angstrom": {
+    "p50_of_max": 0.0,
+    "p95_of_max": 0.0008381914916767005,
+    "p99_of_max": 0.0008618204568173552,
+    "global_max": 0.0008660254036983227
+  },
+  "se3_sphere_pushdown": {
+    "n_checked": 532,
+    "n_failed": 0
+  },
+  "sample_failures": []
+}

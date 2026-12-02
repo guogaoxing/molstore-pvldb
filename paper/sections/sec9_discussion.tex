@@ -1,0 +1,14 @@
+\section{Discussion, Generality \& Conclusion}
+\label{sec:conclusion}
+
+\para{Generality Beyond wwPDB}
+\sys{} generalizes to adjacent corpora:
+(1)~\emph{Computed Structures} (AlphaFoldDB~\cite{varadi2024alphafolddb}, ESMAtlas): single-chain models pack into Tier-A 4\,KB frames at \CodecStarBpa{}~B/atom with lossless pLDDT ($\approx 4\times$ smaller than Parquet without Foldcomp's loss);
+(2)~\emph{MD Trajectories}: star-deltas + inter-frame Tier-0 temporal deltas + cold forces;
+(3)~\emph{Crystallography \& MOFs}: space-group operators reuse Theorem~\ref{thm:se3_pushdown} and orbit pruning for supercells.
+
+\para{Limitations \& Future Work}
+\sys{} targets read-heavy archival and weekly-append workloads rather than OLTP updates; delta-compacted segments, GPUDirect warp-parallel \codec{} kernels, and WebAssembly decoders~\cite{gienieczko2025anyblox,zeng2025f3} are natural extensions.
+
+\para{Conclusion}
+Co-designing Virtual Assembly Algebra (exact $\se$ cofactor-inverse pushdown), 0-ULP AVX-512 \codec{} with atom-role tiering, Skew-Adaptive Two-Tier storage, and zero-copy Arrow/PyTorch bridges stores 100\% PDB in \MolStoreTotalGB{}~GB (\MolStoreVsPqExpertSizeX{}$\times$ smaller than Morton Parquet-Expert; \MolStoreRatioTotal{}$\times$ vs.\ the \CorpusTotalGB{}~GB archival corpus), guarantees 0-ULP structured fidelity and exact per-atom $\se$ multiset parity, and delivers \HeadlineSpeedupColdMin{}--\HeadlineSpeedupColdMax{} cold speedups (\HeadlineNfsSpeedup{} over 50G NFSv4.2) and \HeadlineMLOneSpeedup{}--\MLThreeVsPqEX{} GPU training speedups with zero \texttt{.pt} files.
